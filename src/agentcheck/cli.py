@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from . import evaluate, __version__
+from . import evaluate, verify_v05, __version__
 
 MAX_BYTES = 1024 * 1024
 
@@ -27,12 +27,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="agentcheck")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
-    verify = sub.add_parser("verify", help="verify a synthetic v0.4 record")
+    verify = sub.add_parser("verify", help="verify a synthetic v0.5 record")
     verify.add_argument("--fixture", required=True)
     verify.add_argument("--record", required=True)
+    verify.add_argument("--legacy-v04", action="store_true", help="explicit experimental v0.4 replay; weaker contract")
     args = parser.parse_args(argv)
     try:
-        result = evaluate(load_json(args.record), load_json(args.fixture))
+        record, fixture = load_json(args.record), load_json(args.fixture)
+        result = evaluate(record, fixture) if args.legacy_v04 else verify_v05(record, fixture)
     except (OSError, ValueError, TypeError, RecursionError):
         result = {"verdict":"INCONCLUSIVE","violations":[],"gaps":["invalid or unreadable input"]}
     print(json.dumps(result, sort_keys=True))

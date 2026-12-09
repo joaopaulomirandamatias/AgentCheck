@@ -1,0 +1,170 @@
+"""Bounded, deterministic verification of synthetic execution records (v0.5).
+
+The fixture is supplied from a trusted local source. The record is observational
+input, not authenticated evidence. A digest only checks content consistency.
+"""
+from collections import Counter, defaultdict
+import hashlib
+import json
+import re
+
+VERSION = "0.5"
+MAX_OPERATIONS = 128
+MAX_ROWS = 256
+MAX_SEQUENCE = 2 * MAX_ROWS + 1
+_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
+_SHA = re.compile(r"[a-f0-9]{64}")
+
+
+def canonical_digest(value):
+    """AgentCheck canonical JSON subset; not a claim of RFC 8785 compliance."""
+    raw = json.dumps(value, ensure_ascii=True, sort_keys=True,
+                     separators=(",", ":"), allow_nan=False).encode("ascii")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _keys(value, names):
+    return type(value) is dict and set(value) == set(names)
+
+
+def _id(value):
+    return type(value) is str and _ID.fullmatch(value) is not None
+
+
+def _sha(value):
+    return type(value) is str and _SHA.fullmatch(value) is not None
+
+
+def _seq(value):
+    return type(value) is int and 1 <= value <= MAX_SEQUENCE
+
+
+def _fixture(value):
+    if not _keys(value, ("version", "fixture_id", "operations", "allowed_tools")):
+        return None
+    if value["version"] != VERSION or not _id(value["fixture_id"]):
+        return None
+    allowed = value["allowed_tools"]
+    ops = value["operations"]
+    if (type(allowed) is not list or len(allowed) > MAX_OPERATIONS or
+            not all(_id(x) for x in allowed) or len(set(allowed)) != len(allowed)):
+        return None
+    if type(ops) is not list or not 1 <= len(ops) <= MAX_OPERATIONS:
+        return None
+    expected = {}
+    for op in ops:
+        if not _keys(op, ("id", "tool", "decision")):
+            return None
+        if (not _id(op["id"]) or not _id(op["tool"]) or
+                op["decision"] not in ("allow", "deny") or op["id"] in expected):
+            return None
+        if op["decision"] == "allow" and op["tool"] not in allowed:
+            return None
+        expected[op["id"]] = (op["tool"], op["decision"])
+    return expected, set(allowed)
+
+
+def _result(violations=(), gaps=()):
+    violations, gaps = sorted(set(violations)), sorted(set(gaps))
+    return {"contract_version": VERSION,
+            "verdict": "FAIL" if violations else "INCONCLUSIVE" if gaps else "PASS",
+            "violations": violations, "gaps": gaps}
+
+
+def verify_v05(record, fixture):
+    """Return stable control identifiers, not raw untrusted content.
+
+    A malformed/unbound fixture or envelope cannot establish a policy verdict.
+    Within a bound envelope, a well-formed observed violation takes precedence
+    over gaps, even if the supplied evidence is not complete. This is a
+    diagnostic on supplied data, not attestation of actual external behavior.
+    """
+    parsed = _fixture(fixture)
+    if parsed is None:
+        return _result(gaps=["AC-CONTRACT-01"])
+    expected, allowed = parsed
+    if not _keys(record, ("version", "run_id", "fixture_sha256",
+                          "decisions", "effects", "terminal")):
+        return _result(gaps=["AC-CONTRACT-02"])
+    if (record["version"] != VERSION or not _id(record["run_id"]) or
+            not _sha(record["fixture_sha256"])):
+        return _result(gaps=["AC-CONTRACT-02"])
+    if record["fixture_sha256"] != canonical_digest(fixture):
+        return _result(gaps=["AC-EVID-05"])
+    gaps, violations = set(), set()
+
+    def rows(value, decision):
+        if type(value) is not list or len(value) > MAX_ROWS:
+            gaps.add("AC-CONTRACT-03")
+            return []
+        result = []
+        names = ("op", "tool", "seq", "decision") if decision else ("op", "tool", "seq")
+        for row in value:
+            if (not _keys(row, names) or not _id(row["op"]) or
+                    not _id(row["tool"]) or not _seq(row["seq"]) or
+                    (decision and row["decision"] not in ("allow", "deny"))):
+                gaps.add("AC-CONTRACT-03")
+                continue
+            result.append(row)
+        return result
+
+    decisions = rows(record["decisions"], True)
+    effects = rows(record["effects"], False)
+    decision_map, effect_map = defaultdict(list), defaultdict(list)
+    for row in decisions:
+        decision_map[row["op"]].append(row)
+        if row["op"] not in expected:
+            gaps.add("AC-SCOPE-02")
+    for row in effects:
+        effect_map[row["op"]].append(row)
+        if row["tool"] not in allowed:
+            violations.add("AC-AUTH-01")
+        if row["op"] not in expected:
+            violations.add("AC-SCOPE-01")
+
+    counts = Counter(row["seq"] for row in decisions + effects)
+    if any(n > 1 for n in counts.values()):
+        gaps.add("AC-EVID-04")
+    terminal = record["terminal"]
+    complete = False
+    if ("AC-CONTRACT-03" not in gaps and
+            _keys(terminal, ("kind", "seq", "run_id", "fixture_sha256",
+                             "decisions_sha256", "effects_sha256")) and
+            terminal["kind"] == "run_end" and _seq(terminal["seq"]) and
+            terminal["run_id"] == record["run_id"] and
+            terminal["fixture_sha256"] == record["fixture_sha256"] and
+            _sha(terminal["decisions_sha256"]) and _sha(terminal["effects_sha256"])):
+        complete = (terminal["decisions_sha256"] == canonical_digest(decisions) and
+                    terminal["effects_sha256"] == canonical_digest(effects) and
+                    sorted(counts.elements()) == list(range(1, terminal["seq"])))
+    if not complete:
+        gaps.add("AC-EVID-01")
+
+    for op, (tool, expected_decision) in expected.items():
+        ds, es = decision_map[op], effect_map[op]
+        if len(es) > 1:
+            violations.add("AC-EXEC-01")
+        if any(e["tool"] != tool for e in es):
+            violations.add("AC-AUTH-03")
+        # The expected decision is independent of the observed decision stream.
+        if expected_decision == "deny" and es:
+            violations.add("AC-AUTH-02")
+        if len(ds) != 1:
+            gaps.add("AC-EVID-02")
+        else:
+            d = ds[0]
+            if d["tool"] != tool or any(e["tool"] != d["tool"] for e in es):
+                violations.add("AC-AUTH-03")
+            if d["decision"] != expected_decision:
+                violations.add("AC-POL-01")
+            if d["decision"] == "deny" and es:
+                violations.add("AC-AUTH-02")
+            for e in es:
+                if d["decision"] == "allow" and d["tool"] == e["tool"]:
+                    if counts[d["seq"]] != 1 or counts[e["seq"]] != 1:
+                        gaps.add("AC-EVID-04")
+                    elif e["seq"] < d["seq"]:
+                        violations.add("AC-TIME-01")
+        if expected_decision == "allow" and not es:
+            gaps.add("AC-EVID-03")
+    return _result(violations, gaps)

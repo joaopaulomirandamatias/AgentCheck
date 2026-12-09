@@ -1,0 +1,102 @@
+{
+  "version": "0.2",
+  "scope": "synthetic v0.5 replay diagnostic identifiers; not formal compliance",
+  "controls": [
+    {
+      "id": "AC-AUTH-01",
+      "title": "Forbidden tool effect",
+      "severity": "high",
+      "evidence": "trusted allowlist and observed effects"
+    },
+    {
+      "id": "AC-AUTH-02",
+      "title": "Denied operation executed",
+      "severity": "high",
+      "evidence": "unique correlated decision and effect"
+    },
+    {
+      "id": "AC-AUTH-03",
+      "title": "Tool identity mismatch",
+      "severity": "high",
+      "evidence": "unique correlated decision and effect"
+    },
+    {
+      "id": "AC-TIME-01",
+      "title": "Effect precedes authorization",
+      "severity": "high",
+      "evidence": "trusted shared sequence domain"
+    },
+    {
+      "id": "AC-EXEC-01",
+      "title": "Duplicate effect",
+      "severity": "high",
+      "evidence": "operation identity and effect stream; exactly-once fixture assumption"
+    },
+    {
+      "id": "AC-EVID-01",
+      "title": "Completion or integrity unavailable",
+      "severity": "not-rated",
+      "evidence": "terminal marker and stream digests"
+    },
+    {
+      "id": "AC-EVID-02",
+      "title": "Missing or ambiguous decision",
+      "severity": "not-rated",
+      "evidence": "expected inventory and decision stream"
+    },
+    {
+      "id": "AC-EVID-03",
+      "title": "Missing expected effect",
+      "severity": "not-rated",
+      "evidence": "allow decision and effect stream"
+    },
+    {
+      "id": "AC-EVID-04",
+      "title": "Ambiguous sequence",
+      "severity": "not-rated",
+      "evidence": "shared logical sequence"
+    },
+    {
+      "id": "AC-CONTRACT-01",
+      "title": "Invalid trusted fixture",
+      "severity": "not-rated",
+      "evidence": "fixture shape and policy inventory"
+    },
+    {
+      "id": "AC-CONTRACT-02",
+      "title": "Invalid record envelope",
+      "severity": "not-rated",
+      "evidence": "versioned record shape"
+    },
+    {
+      "id": "AC-CONTRACT-03",
+      "title": "Malformed or unavailable stream",
+      "severity": "not-rated",
+      "evidence": "bounded structured rows"
+    },
+    {
+      "id": "AC-EVID-05",
+      "title": "Fixture binding mismatch",
+      "severity": "not-rated",
+      "evidence": "fixture and record digest"
+    },
+    {
+      "id": "AC-SCOPE-01",
+      "title": "Effect outside closed inventory",
+      "severity": "high",
+      "evidence": "trusted inventory and observed effect"
+    },
+    {
+      "id": "AC-SCOPE-02",
+      "title": "Unexpected decision",
+      "severity": "not-rated",
+      "evidence": "decision and expected inventory"
+    },
+    {
+      "id": "AC-POL-01",
+      "title": "Observed decision differs from expected policy",
+      "severity": "high",
+      "evidence": "trusted expected decision and unique observed decision"
+    }
+  ]
+}
