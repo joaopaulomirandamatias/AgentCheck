@@ -1,13 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-17-fr08-hourly-20261209T173907Z",
-  "status": "released",
-  "acquired_at": "2026-12-09T17:39:07Z",
-  "expires_at": "2026-12-09T18:09:07Z",
-  "task": "FR-08",
-  "base_sha": "ca0fb0f336dc9e78c2beedb56e4cb6406f4678ea",
-  "released_at": "2026-12-09T17:43:00Z",
-  "checkpoint_sha": "49d2fc05d4d2950a2e16a112c3a965d6be7d89bf",
-  "checkpoint_branch": "feat/fr08-local-report",
-  "checkpoint_pr": 11
+  "owner": "cycle-18-fr11-hourly-20261209T174426Z",
+  "status": "active",
+  "acquired_at": "2026-12-09T17:44:26Z",
+  "expires_at": "2026-12-09T18:14:26Z",
+  "task": "FR-11",
+  "base_sha": "49d2fc05d4d2950a2e16a112c3a965d6be7d89bf"
 }
