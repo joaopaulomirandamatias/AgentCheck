@@ -1,4 +1,4 @@
-# Current development baseline — cycle 12
+# Current development baseline — cycle 13
 Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in conversation: proceed with conditional experimental GO, not a broad SaaS. This file governs execution priorities; older architecture and requirements are design candidates, not delivered features.
 
 ## Verified repository state before this update
@@ -52,3 +52,6 @@ Eight CI runs green at 28af924f18e0bc431b1a6bd34b5973b0e71b8d6a; Promptfoo 16/16
 
 ## Cycle 12
 Previous eight workflows passed, AGT workflow failed before jobs. Original and extension replay cases confirmed (24/24). Fixed likely YAML syntax error, extended Inspect and Promptfoo dataset loaders without changing classifiers, and exported all 24 AgentCheck results. New CI pending. See [cycle 12](../research/benchmark-cycle12.md). G0–G4 remain open.
+
+## Cycle 13
+24/24 confirmed for all three custom-rule implementations. AGT blocked at unavailable SDK wheel. Experimental package and control catalog added; package CI pending. See [cycle 13](../research/benchmark-cycle13.md) and [Control Pack](../product/control-pack.md). No commercial release or gate closure.
