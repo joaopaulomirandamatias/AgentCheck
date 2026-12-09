@@ -18,3 +18,5 @@ Recover experiment/ac11-agt-pinned-source child of #15. Inspect exact CI build/e
 
 ## Checkpoint 22 superseding next action
 Recover docs/fr08-evidence-bundle-contract child of #16; verify exact-head applicable CI and independent review of the candidate bundle contract (filesystem publication, stored verdict separation, privacy, retest cross-artifact consistency). AGT source feasibility verified; do not rebuild solely to confirm the same cases. Next AC-11 independent eligible slice: frozen native-only case support matrix with explicit unsupported/error cases, setup/LOC evidence and no retroactive classifier tuning. FR-05 v0.6 and bundle runtime remain review-gated. No merge, release or G2 closure.
+
+Candidate shape tests and all three applicable workflows verified on source 3a4cc9c05018ae0c9507e5b3ba410f7c52df1fd3; verify subsequent documentation-only CI. Continue independent AC-11 support matrix or review-driven work, not unapproved runtime contracts.
