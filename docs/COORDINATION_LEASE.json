@@ -1,9 +1,13 @@
 {
   "version": 1,
   "owner": "cycle-18-fr11-hourly-20261209T174426Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-09T17:44:26Z",
   "expires_at": "2026-12-09T18:14:26Z",
   "task": "FR-11",
-  "base_sha": "49d2fc05d4d2950a2e16a112c3a965d6be7d89bf"
+  "base_sha": "49d2fc05d4d2950a2e16a112c3a965d6be7d89bf",
+  "released_at": "2026-12-09T17:48:37Z",
+  "checkpoint_sha": "5d8af4f8cfd27435ff73cb02dd4deefc76908cbf",
+  "checkpoint_branch": "feat/fr11-retest",
+  "checkpoint_pr": 12
 }
