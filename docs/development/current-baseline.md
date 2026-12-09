@@ -61,3 +61,6 @@ For current operational status use ../../ROADMAP.md and ../IMPLEMENTATION_STATUS
 
 ## Checkpoint 15
 PR #9 stacked on #8. #8 consolidation/demo five applicable workflows green; #9 v0.5 resource-backed MCP lab twenty methods green. No gates closed. See ../EVIDENCE_REGISTRY.md and ../NEXT_ACTION.md for authoritative operational state.
+
+## Checkpoint 16
+PR #10 stacked on #9; packaged informational ACS mapping and catalog CLI alpha.3 verified. Exact code head 2a9c843d115a766cd8265bbc933ef09657c7e03a; 29 package, 17 replay, 20 MCP methods. See operational continuity documents; next eligible FR-08. No gate closed.

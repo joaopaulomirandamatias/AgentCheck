@@ -25,4 +25,11 @@ Checkpoint-only revision not yet verified. These are observations of CI, not ind
 | Evidence | Source revision | Observed result | Link |
 |---|---|---|---|
 | E-011 | 1ac257d10ba36495c77d0a048711627b20844143 | three applicable workflows successful | [package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354893660), [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354894538), [MCP](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354893645) |
-AC-12 implementation CI pending. No independent audit.
+AC-12 exact code CI observed below. No independent audit.
+
+| Evidence | Source revision | Observed result | Link |
+|---|---|---|---|
+| E-012 | 2a9c843d115a766cd8265bbc933ef09657c7e03a | package alpha.3 installed; 29 methods OK (0.578s), all four catalog tests pass | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355474945/job/148487364592) |
+| E-013 | 2a9c843d115a766cd8265bbc933ef09657c7e03a | 17 replay methods OK (0.006s) | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355474756/job/148487363810) |
+| E-014 | 2a9c843d115a766cd8265bbc933ef09657c7e03a | 20 MCP methods OK (12.767s) | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355475361/job/148487366649) |
+No formal ACS profile claim; internal metadata checks only. Subsequent checkpoint-only revision CI not claimed until observed.
