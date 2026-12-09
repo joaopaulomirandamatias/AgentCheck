@@ -1,4 +1,4 @@
-# Current development baseline — cycle 9
+# Current development baseline — cycle 10
 Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in conversation: proceed with conditional experimental GO, not a broad SaaS. This file governs execution priorities; older architecture and requirements are design candidates, not delivered features.
 
 ## Verified repository state before this update
@@ -43,3 +43,6 @@ Four CI runs verified green at c4aacdebc5f23f347fc1c9e2b4ed2d9ffd2819d0. Added e
 
 ## Cycle 9
 Prior exact commit fe403add1d56e5a2b565a8d36dccdd0f22065b95 passed four workflows, including the 16 temporal cases (https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48239220627). Added case-level exporter and Inspect AI custom-scorer comparator with artifact CI. New execution not yet verified; no competitive conclusion. G0/G1/G2 remain open. MCP temporal migration deferred in favor of first parity experiment. No paid API or infrastructure provisioned.
+
+## Cycle 10
+Inspect custom scorer 16/16 confirmed in CI log, AgentCheck exporter 16/16 confirmed by successful exit. Added Promptfoo custom assertion workflow; execution pending. AGT native comparison scoped but not implemented. See [observed results](../research/benchmark-cycle10.md). No gate closed; framework-neutral control pack is a working hypothesis, not a final product decision.

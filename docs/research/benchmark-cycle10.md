@@ -1,0 +1,10 @@
+# Cycle 10 — observed Inspect result and next comparator
+Exact revision 5414a4ef96985c711c2e6bcebd507c878d636bb2. Six successful workflows. Run 48340462989 job 148433146752 log reports Inspect 0.3.295, 16 samples, governance accuracy 1.000; AgentCheck exporter exited zero (fails on any mismatched label). Both match 16/16 on the frozen corpus. Artifact 16301364097 exists; archive contents not independently inspected. Install step about 20s, Inspect command about 3s from job timestamps; not comparable to per-case timing. No model generation in comparator. Sources: https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48340462989/job/148433146752
+## Interpretation
+Parity with custom rules, not native-only parity. Inspect scorer reproduces fixture classification but omits stream digest checks. No external blind dataset, independent labels, or production claim. Prefer framework-neutral rules/control pack as working direction; standalone commercial product remains unproven.
+## Promptfoo
+Added candidate 0.127.0, Node 24.15.0, echo provider and reviewed external JS assertion; no AgentCheck imports. Sources: https://github.com/promptfoo/promptfoo/releases/tag/0.127.0 and https://www.promptfoo.dev/docs/providers/echo/ and https://www.promptfoo.dev/docs/configuration/expected-outputs/javascript/. No new CI result yet. Custom assertion comparison, not native-only.
+## Microsoft AGT
+Native policy engine evaluates authorization, not necessarily independent post-effect proof. Its specification requires host to honor decisions and distinguishes evaluate-only from enforcement: https://github.com/microsoft/agent-governance-toolkit/blob/main/policy-engine/spec/SPECIFICATION.md . For parity, identify exact released host and conformance harness, map T01–T16, separate policy decision from observed outcome, mark unsupported or untested rather than guessing. No AGT execution or package integration yet.
+## Next decision
+Confirm Promptfoo exact-revision output; execute AGT native subset; add held-out cases and native-only comparison. Measure custom rule LOC with consistent counting and setup effort. G2 open. No SaaS build.
