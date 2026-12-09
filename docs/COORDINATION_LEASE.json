@@ -1,61 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-22-agt-evidence-bundle-20261209T213828Z",
-  "status": "released",
-  "acquired_at": "2026-12-09T21:38:28Z",
-  "expires_at": "2026-12-09T22:08:28Z",
-  "task": "AC-11 record pinned-source results; FR-08/11 bundle design",
-  "base_sha": "ab93d498cc9faa02f09a6a57dfd4af5f4afdacdf",
-  "released_at": "2026-12-09T21:44:00Z",
-  "checkpoint_sha": "441c4a473d4b927f6a6008c869d3d0fc9e659e2c",
-  "checkpoint_branch": "docs/fr08-evidence-bundle-contract",
-  "checkpoint_pr": 17,
-  "observed_ci": {
-    "source_sha": "3a4cc9c05018ae0c9507e5b3ba410f7c52df1fd3",
-    "package": {
-      "run_id": 48412183585,
-      "job_id": 148690494305,
-      "tests": 72,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48412183515,
-      "job_id": 148690496703,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48412183599,
-      "job_id": 148690493983,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "checkpoint": [
-      {
-        "id": 48412397194,
-        "name": "Experimental package",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "id": 48412396899,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48412396951,
-        "name": "Replay smoke",
-        "status": "completed",
-        "conclusion": "success"
-      }
-    ],
-    "agt_source": {
-      "run_id": 48401872477,
-      "job_id": 148653493981,
-      "conclusion": "success",
-      "custom_allowlist_cases": 2
-    }
-  },
-  "next_action": "Verify exact checkpoint CI if pending; proceed with independent AC-11 frozen native-only case support matrix, setup and custom LOC evidence; FR-05 and bundle runtime require independent contract review. Do not rebuild AGT merely to repeat the two observed cases."
+  "owner": "cycle-23-ac11-native-matrix-20261209T224104Z",
+  "status": "active",
+  "acquired_at": "2026-12-09T22:41:04Z",
+  "expires_at": "2026-12-09T23:11:04Z",
+  "task": "AC-11 frozen comparator coverage and executable validation",
+  "base_sha": "441c4a473d4b927f6a6008c869d3d0fc9e659e2c"
 }
