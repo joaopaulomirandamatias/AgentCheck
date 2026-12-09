@@ -33,3 +33,8 @@ Append-only checkpoints; older cycle evidence remains in docs/research/ and docs
 - Internal follow-up review identified canonical serialization could erase a valid FAIL if another malformed row contained a non-finite value. Preserve verifier diagnostic, omit digests, add gap and regression test; 12 new retest methods total. CI pending exact revised head.
 
 - Draft PR #12 opened against #11. Source head 736ba1425fbe5f22da3ea6e0086f98edc568a068: 51 package methods (12 new), 20 MCP methods passed in GitHub Actions. Replay smoke run 48365901246 still in progress. No PR review on #1/#8/#9/#10/#11/#12 at inspection. No merge, gate closure, license or production claim. Record exact CI for next checkpoint.
+
+## 2026-12-09 — checkpoint 19
+- Confirmed #1/#8–#12 open, no submitted reviews; main unchanged. Exact source and checkpoint PR #12 package/replay/MCP successful. Other automation status lookup returned 404; acquired released cooperative lease by expected-head update. Local git ls-remote failed DNS; no local tests claimed.
+- Internal review found contradictory duplicate decisions bypassed expected-tool/decision checks. Corrected #13 commit c6df3a19d909d6612ed1f0f08d030b66ab8de126; six new contract/report/retest tests passed, total 57 package, 17 replay, 20 MCP methods. No new temporal/deny-effect inference or schema change. See CI jobs in registry.
+- Proposed v0.6 approval/argument contract, review matrix and ADR-0017 in isolated documentation child branch; no runtime changes or fabricated results. Specification requires independent review before implementation. No merge, license/release or gate closure.

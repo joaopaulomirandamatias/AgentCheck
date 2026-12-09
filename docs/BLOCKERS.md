@@ -19,3 +19,5 @@ Checkpoint 17: other automation run status lookup returned action unavailable; c
 FR-08 code CI verified; aggregate PASS is run-scoped, and no per-operation evidence references, signed provenance or retest bundle are provided. Independent security/standards review and AGT blocker unchanged.
 
 Checkpoint 18: FR-05 approval/argument contract not reviewed; FR-11 fixture-scoped comparison is partial and cannot establish runtime configuration equivalence, real-world provenance, per-finding remediation or independent review. No merge or release authorization.
+
+Checkpoint 19: other automation status lookup unavailable (404); cooperative lease used, not absolute exclusion. Local GitHub DNS still fails. FR-05 v0.6 proposal exists, but independent semantics review, diagnostic catalog and executable schemas pending before implementation. No approved production authorization model. No independent PR reviews observed #1/#8–#12.

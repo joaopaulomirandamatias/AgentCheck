@@ -15,3 +15,5 @@ Local product extensions: FR-08 per-control diagnostic coverage and offline HTML
 FR-11 partial: deterministic fixture-scoped retest CLI and tests proposed; exact CI pending. Full configuration equivalence and stable bundle remain open. FR-05 approval/argument contract review pending.
 
 FR-11 retest code package/MCP CI verified (12 new regression methods); remaining applicable replay/checkpoint validation and independent review open. No claim of full FR-11 acceptance.
+
+Checkpoint 19: FR-11 source and checkpoint CI all three applicable workflows successful. AC-09 corrective duplicate-decision precedence implemented and tested (#13: 57 package, 17 replay, 20 MCP). FR-05 candidate v0.6 specification proposed (ADR-0017); independent semantics review required before runtime implementation. No gate closure.
