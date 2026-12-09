@@ -4,11 +4,11 @@
 Local-first independent governance evidence verification, experimental GO under ADR-0015. Implement reviewed eligible tasks, not a generic pentest platform or new policy enforcement engine. No real target, arbitrary remote commands, host Docker socket, production side effects, raw secrets, unauthorized private code import, paid cloud, dashboard, package release or merge without explicit authorization and passing gates. Unknown execution evidence is inconclusive. Do not claim cryptographic authenticity from hashes or independent audit from self-review.
 
 ## Recovery order
-1. Read the current PRs and issues, then the latest stacked development branch (not just main). At this checkpoint PR #1 is the foundation and PR #8 is the AC-09 child. Follow newer eligible stacked PRs if present; never assume a stale SHA is head.
+1. Read the current PRs and issues, then the latest stacked development branch (not just main). At this checkpoint PR #1 is the foundation, PR #8 is the AC-09 child and PR #9 is the AC-10 child of #8. Follow newer eligible stacked PRs if present; never assume a stale SHA is head.
 2. Read ROADMAP.md, docs/IMPLEMENTATION_STATUS.md, docs/EXECUTION_LOG.md, docs/NEXT_ACTION.md, docs/BLOCKERS.md, docs/EVIDENCE_REGISTRY.md, requirements, threat model and ADRs.
 3. Read the coordination lease and follow docs/COORDINATION.md before any write. Use optimistic expected-head protection on ref changes. Do not overwrite work or take an active lease.
 4. Select next eligible task; work in isolated branch, write acceptance tests, run tests and security/contract review, commit and PR, check exact-revision CI, record results and next action. Preserve failing checks; never disable tests to make CI green. If blocked, select independent eligible work.
 5. Keep all seven continuity files current; record actual evidence and distinguish pending, blocked, implemented, verified and approved. Release only own lease on completion or stop.
 
 ## Current work
-AC-09 v0.5 contract is implemented and initial CI verified. Independent G0 review remains open. AC-10 exploratory MCP migration is eligible without declaring G0 closed. See docs/NEXT_ACTION.md. G1–G4, licensing and commercial launch remain open. Historical benchmark comparators must not be silently tuned to validation cases.
+AC-09 v0.5 and canonical package/demo CI verified. AC-10 resource-backed MCP v0.5 CI verified (20 test methods). Independent G0/G1 review remains open; proceed with eligible AC-12 mapping and local reporting while AGT is blocked. See docs/NEXT_ACTION.md. G1–G4, licensing and commercial launch remain open. Historical benchmark comparators must not be silently tuned to validation cases.

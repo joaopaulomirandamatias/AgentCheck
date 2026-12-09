@@ -11,3 +11,12 @@ Use exact source commit and CI run/job. Workflow success is not an independent a
 | E-006 | 62ae6e1f17403a865f1e77207746597170383702 | 9 MCP test methods OK, 4.670s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353146912/job/148478930747) |
 
 All evidence above is from GitHub Actions logs, not a local execution in this session. PR test jobs may check out a GitHub-generated merge ref; source head is recorded in run metadata. Synthetic cases are not independent ground truth. No paid cloud or model use. Pending: CI of subsequent consolidation/demo revision, independent review.
+
+## Checkpoint 15
+| Evidence | Source revision | Observed result | Link |
+|---|---|---|---|
+| E-007 | d90f7256c17685158cb391facd66780c1cfa2947 | 25 package methods OK, including demonstration | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353842024/job/148481466854) |
+| E-008 | d90f7256c17685158cb391facd66780c1cfa2947 | replay, MCP, Inspect and Promptfoo workflows successful | [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353842172), [MCP](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353842177), [Inspect](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353842064), [Promptfoo](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353842268) |
+| E-009 | 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7 | python -m unittest discover -s spikes/mcp_lab -p 'test_*.py' -v; 20 methods OK, 9.620s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354422771/job/148483555780) |
+| E-010 | 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7 | package and replay workflow success | [package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354422398), [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354422574) |
+Checkpoint-only revision not yet verified. These are observations of CI, not independent audit or evidence of production security.

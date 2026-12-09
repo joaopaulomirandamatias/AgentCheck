@@ -7,3 +7,9 @@ Append-only checkpoints; older cycle evidence remains in docs/research/ and docs
 - Internal security review: bounded JSON, duplicate key rejection, typed IDs/sequences, expected policy digest, run/terminal binding, closed inventory, missing sequence and violation precedence. Known limitations: trusted synthetic sequence and fixture, no authenticated provenance, no approval/argument checks, no independent review. Direct local container git clone failed DNS; used GitHub Actions for execution.
 - Consolidated historical replay imports to canonical src/agentcheck modules, added local three-verdict demo and test, created continuity files. New revision tests pending at publication.
 - Next eligible: confirm this revision CI; if green, exploratory AC-10 v0.5 integration; do not merge without authorization or close G0 without independent review.
+
+## 2026-12-09 — checkpoint 15
+- PR #8 consolidation/demo revision d90f7256c17685158cb391facd66780c1cfa2947: five applicable workflows green; 25 package methods including actual demo, exit codes and no-overwrite check. Existing replay/MCP/competitor checks retained.
+- Created feat/ac10-mcp-v05 and draft PR #9; commit 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7 implements actual MCP stdio calls, transactional synthetic SQLite state, logical sequence and parent snapshot, incomplete records on interruption/resource mismatch. All 20 MCP methods passed (11 new); package and replay also green. No G1 closure.
+- Internal review: parameterized SQL, fixed local subprocess, temp resource, explicit waits and no external effects. Same-UID server can manipulate both resource and ledger; not independent adversarial attestation. No LLM agent or full lifecycle controls.
+- Next: AC-12 versioned OWASP ACS mapping (independent of AGT wheel blocker), then local reports and individual coverage. No merge or package release. Checkpoint-only revision CI pending.

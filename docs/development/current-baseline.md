@@ -58,3 +58,6 @@ Previous eight workflows passed, AGT workflow failed before jobs. Original and e
 
 ## Checkpoint 14 (2026-12-09)
 For current operational status use ../../ROADMAP.md and ../IMPLEMENTATION_STATUS.md, ../NEXT_ACTION.md and ../EVIDENCE_REGISTRY.md. These supersede older statements above. PR #8 is stacked on PR #1; v0.5 initial CI confirmed (24 package,17 replay,9 MCP methods). No gate closed. See coordination protocol before writes.
+
+## Checkpoint 15
+PR #9 stacked on #8. #8 consolidation/demo five applicable workflows green; #9 v0.5 resource-backed MCP lab twenty methods green. No gates closed. See ../EVIDENCE_REGISTRY.md and ../NEXT_ACTION.md for authoritative operational state.

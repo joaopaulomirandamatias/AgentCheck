@@ -6,6 +6,6 @@
 | B-03 | Owner authorization required | No license decision, release/publish/merge approval, or production deployment authority. |
 | B-04 | Evidence required | G2 native-only and independent corpus, G3 customer discovery, G4 decision. Do not start cloud/dashboard. |
 | B-05 | Tool environment limitation | Local container cannot resolve github.com; GitHub connector and Actions used. No claim of local checkout test execution. |
-| B-06 | Technical limitation | Shared sequence and fixture trust in v0.5 are assumptions; hashes do not authenticate actual observations. Approval, argument binding and independent observer isolation incomplete. |
+| B-06 | Technical limitation | Shared sequence and fixture trust in v0.5 are assumptions; hashes do not authenticate actual observations. SQLite lab observes committed state but server and resource share the same trust domain. Approval, argument binding, full agent lifecycle and independent observer isolation incomplete. |
 
 When blocked, continue other eligible local tasks; never reinterpret a failed or skipped check as green. Do not stop scheduled execution unless owner pauses or approved scope is completed.
