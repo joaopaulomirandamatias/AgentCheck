@@ -1,5 +1,5 @@
 # Architecture decision records
-All decisions below are **proposed**, not owner-approved or implemented. Date 2026-12-08. Supersede rather than rewrite accepted decisions.
+ADR-0001–0014 remain proposed. ADR-0015 is accepted for experimental scope only; acceptance does not establish implementation or release readiness. Date 2026-12-08. Supersede rather than rewrite accepted decisions.
 
 - [ADR-0001 — Local-first MVP](0001-local-first.md)
 - [ADR-0002 — Python modular monolith](0002-python.md)

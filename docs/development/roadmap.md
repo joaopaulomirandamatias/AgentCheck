@@ -1,4 +1,6 @@
 # Spec-driven roadmap
+
+> Historical product roadmap (design candidates). The approved experimental sequence in [next-cycle.md](next-cycle.md) and [current-baseline.md](current-baseline.md) takes precedence. AC-01–08 are not commitments to build; defer broad implementation pending G0–G4.
 Single developer; estimates are planning assumptions (part-time 15–25 h/week). Local release first, no concurrent SaaS build.
 | Epic | Work / dependency | Acceptance gate |
 |---|---|---|

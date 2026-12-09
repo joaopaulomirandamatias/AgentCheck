@@ -1,5 +1,5 @@
 # Documentation hub
-Baseline 0.1 — proposed, 2026-12-08. Owner: maintainer. All requirements and decisions are prospective until verified by tests.
+Baseline 0.1 — experimental direction approved, 2026-12-08. Start with [current development baseline](development/current-baseline.md). Owner: maintainer. All requirements and decisions are prospective until verified by tests.
 - [Product vision](product/vision.md)
 - [Requirements and acceptance](product/requirements.md)
 - [Architecture](architecture/system.md)
@@ -24,3 +24,4 @@ Requirements specify behavior; ADRs explain choices; executable schemas and test
 - [Reuse follow-up](research/reuse-followup.md)
 - [Next-cycle backlog](development/next-cycle.md)
 - [Offline replay spike](../spikes/replay/README.md)
+- [Historical spike evidence](research/spike-evidence.md)

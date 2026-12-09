@@ -1,19 +1,31 @@
 # AgentCheck
 
-**Don't just trust your agents. Verify them.**
+**Verify the controls. Not just the agent.**
 
-AgentCheck is a proposed local-first governance regression testing toolkit for AI agents using tools and MCP. It evaluates observable execution against declared policies in authorized, isolated test environments.
+Independent, local-first governance regression verification for tool-using AI agents. AgentCheck investigates whether declared authorization decisions agree with observed effects, using authorized synthetic fixtures and conservative verdicts.
 
-**Status:** documentation/design only; no executable release, certification or proven security coverage yet.
+**Status:** conditional GO for experimental validation only. An offline replay spike exists; the historical 10-test result is recorded in [spike evidence](docs/research/spike-evidence.md). G0 remains open. No production release, formal conformance claim, proven competitive advantage or commercial validation.
 
-## Documentation
-Start with [documentation index](docs/README.md), [product requirements](docs/product/requirements.md), [architecture](docs/architecture/system.md) and [ADRs](docs/adr/README.md).
+## Start here
+- [Current baseline and decision gates](docs/development/current-baseline.md)
+- [Competitive benchmark](docs/research/competitive-benchmark.md)
+- [Feasibility](docs/research/feasibility.md)
+- [Documentation index](docs/README.md)
+- [Ordered roadmap](docs/development/next-cycle.md)
+- [Architecture decisions](docs/adr/README.md)
 
-## MVP
-Local CLI, versioned policy and scenario contracts, one instrumented agent adapter, simulated MCP tools, deterministic assertions, evidence bundles, HTML/JSON reports and CI exit codes. Hosted reporting is a later gate.
+## Try the experimental replay
+Requires Python; no external dependencies or model calls.
+```sh
+python -m unittest discover -s spikes/replay -p 'test_*.py' -v
+```
+This is a synthetic prototype, not an MCP integration or security boundary. See [limitations](spikes/replay/README.md).
+
+## Scope
+Build a small verifier and compare with native Promptfoo, Inspect AI and Microsoft AGT capabilities. If no meaningful incremental value is established, pivot to a control pack/plugin or stop. No hosted platform until evidence of demand and release gates.
 
 ## Responsible use
-Only test systems you own or have explicit authorization to test. No production side effects, real secrets or unrestricted network access. A passing suite is not proof of absence of vulnerabilities.
+Only authorized isolated fixtures; no production side effects, real secrets or unrestricted network access. Passing tests do not prove absence of vulnerabilities.
 
 ## License
-No license grant is implied by public visibility. Licensing decision pending owner approval; do not redistribute third-party or private project code without permission.
+Pending explicit owner decision. Public visibility is not a license grant. No private or third-party code redistribution without permission.

@@ -1,0 +1,27 @@
+# Current development baseline — cycle 3
+Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in conversation: proceed with conditional experimental GO, not a broad SaaS. This file governs execution priorities; older architecture and requirements are design candidates, not delivered features.
+
+## Verified repository state before this update
+- PR #1 open; previous head ee167bc050280de8bf58f027c88641eb27b8b788.
+- Documentary review of 10 projects; native competitor experiments not performed.
+- Synthetic replay source and ten unit test cases present; prior execution reported in [historical evidence](../research/spike-evidence.md). No new execution claimed in this documentation cycle.
+- Issues #2–#7 open. No production deployment, real MCP adapter, commercial pilot or approved redistribution license.
+
+## Decision gates
+| Gate | Status | Required evidence | Issue |
+|---|---|---|---|
+| G0 | Partial/open | strict schema; explicit run completion; nonempty expected coverage; known violations not masked; replay and CI evidence | [#2](https://github.com/joaopaulomirandamatias/AgentCheck/issues/2) |
+| G1 | Open | real mock MCP transport; independent effect recorder; denied/allowed/timeout tests | [#3](https://github.com/joaopaulomirandamatias/AgentCheck/issues/3) |
+| G2 | Open | equivalent native Promptfoo, Inspect and AGT fixtures; pinned versions; compare effort and correctness | [#4](https://github.com/joaopaulomirandamatias/AgentCheck/issues/4) |
+| ACS mapping | Open | separately versioned OWASP and Microsoft contracts; unmapped controls explicit | [#5](https://github.com/joaopaulomirandamatias/AgentCheck/issues/5) |
+| G3 | Open | five interviews, three independent trials, one repeat CI adoption target, willingness-to-pay signal | [#6](https://github.com/joaopaulomirandamatias/AgentCheck/issues/6) |
+| G4 | Open | standalone vs plugin vs stop decision; IP/licensing and release review | [#7](https://github.com/joaopaulomirandamatias/AgentCheck/issues/7) |
+
+## Resource limits
+Local-only first. 60–110 hours planning range (central estimate 90 hours), no mandatory cloud/GPU/database. Optional model experiments capped at USD 10 total until reviewed; no spending authorized by this document. No SaaS build until G3 and G4.
+
+## Next implementation slice
+Issue #2 only. Freeze expected fixture inventory; reject malformed/ambiguous contracts; distinguish missing evidence from observed no effect; preserve proven violations when unrelated evidence is incomplete. Add regression cases for empty traces, missing run-end, duplicate identifiers, malformed input, mixed violation/incomplete evidence, and replay determinism. Record actual command, SHA and output. Do not close G0 until criteria are independently reviewable.
+
+## Decision rule
+Proceed if technical evidence and native competitor comparison show incremental value; pivot to a compatible control pack if native tools suffice; stop if no meaningful problem or demand emerges. Do not claim originality, formal compliance or investment readiness prematurely.
