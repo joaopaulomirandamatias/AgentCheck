@@ -21,3 +21,6 @@ FR-08 code CI verified; aggregate PASS is run-scoped, and no per-operation evide
 Checkpoint 18: FR-05 approval/argument contract not reviewed; FR-11 fixture-scoped comparison is partial and cannot establish runtime configuration equivalence, real-world provenance, per-finding remediation or independent review. No merge or release authorization.
 
 Checkpoint 19: other automation status lookup unavailable (404); cooperative lease used, not absolute exclusion. Local GitHub DNS still fails. FR-05 v0.6 proposal exists, but independent semantics review, diagnostic catalog and executable schemas pending before implementation. No approved production authorization model. No independent PR reviews observed #1/#8–#12.
+
+
+Checkpoint 20: cooperative lease acquired; other automation status API still unavailable (404). No independent reviews on #1/#8/#13/#14. CLI FIFO/device rejection reduces T6 risk but does not guarantee bounded latency on remote filesystems or provide hostile-filesystem containment. FR-05 semantics review, AGT dependency, independent provenance, merge/license/release and commercial validation unchanged.

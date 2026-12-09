@@ -24,3 +24,7 @@ FR-11 draft PR #12, code head 736ba1425fbe5f22da3ea6e0086f98edc568a068: 51 packa
 
 ## Checkpoint 19 (2026-12-09)
 PR #12 source 736ba1425fbe5f22da3ea6e0086f98edc568a068 and checkpoint 5d8af4f8cfd27435ff73cb02dd4deefc76908cbf completed package/replay/MCP workflows successfully. #13 corrective source c6df3a19d909d6612ed1f0f08d030b66ab8de126: each well-formed observed decision checked against trusted fixture despite ambiguity; preserve correlation gap, do not infer timing. All six new tests passed; 57 package, 17 replay, 20 MCP methods OK. FR-05 candidate v0.6 proposal/ADR-0017 only, no executable v0.6 or independent review.
+
+
+## Checkpoint 20 (2026-12-09)
+PR #14 design checkpoint 4107a9a7cfe0989e5c070fd4b2c7d335dc3382b8: 57 package, 17 replay, 20 MCP methods passed; no approval review. PR #15 source 5fd61e3f136e1b74feea3bfa495a18a1ddbb7ccf: regular-file-only bounded CLI input for verify/report/retest, pre-open stat, nonblocking POSIX open, descriptor recheck. 64 package methods (7 new) and 17 replay methods passed. MCP lab run 48389128701 completed / success; job 148607741110: Ran 20 tests in 16.025s; OK. Internal review only, no new runtime dependencies, version/wire unchanged, no merge. Checkpoint-only CI pending.

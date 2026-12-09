@@ -18,3 +18,6 @@ Checkpoint 18: FR-11 fixture-scoped retest branch feat/fr11-retest is a child of
 PR #12 is open as draft on #11; recover its live head first. See the latest evidence registry for exact CI and remaining replay/checkpoint validation.
 
 Checkpoint 19: draft #13 fix/v05-ambiguous-decisions corrected duplicate-decision diagnostic precedence, exact CI green. FR-05 v0.6 proposal is in docs/architecture/approval-v06-proposal.md and proposed ADR-0017, on docs/fr05-approval-contract child branch. Follow newest open child PR. Do not implement v0.6 or change default CLI until independent specification review is recorded.
+
+
+Checkpoint 20: PR #15 fix/ac09-bounded-file-input is the child of #14. AC-09 CLI regular-file hardening implemented; consult evidence registry for exact CI. FR-05 v0.6 remains design-only until independent review. Next independent slice: investigate reproducible pinned AGT source build or stable evidence bundle specification within reviewed scope.
