@@ -1,4 +1,4 @@
-# Current development baseline — cycle 10
+# Current development baseline — cycle 11
 Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in conversation: proceed with conditional experimental GO, not a broad SaaS. This file governs execution priorities; older architecture and requirements are design candidates, not delivered features.
 
 ## Verified repository state before this update
@@ -46,3 +46,6 @@ Prior exact commit fe403add1d56e5a2b565a8d36dccdd0f22065b95 passed four workflow
 
 ## Cycle 10
 Inspect custom scorer 16/16 confirmed in CI log, AgentCheck exporter 16/16 confirmed by successful exit. Added Promptfoo custom assertion workflow; execution pending. AGT native comparison scoped but not implemented. See [observed results](../research/benchmark-cycle10.md). No gate closed; framework-neutral control pack is a working hypothesis, not a final product decision.
+
+## Cycle 11
+Eight CI runs green at 28af924f18e0bc431b1a6bd34b5973b0e71b8d6a; Promptfoo 16/16 confirmed in logs. Added AGT native host decision subset and eight new multi-operation replay cases. New CI pending. See [cycle 11](../research/benchmark-cycle11.md). No gate closed or paid infrastructure provisioned.

@@ -1,0 +1,5 @@
+# Microsoft AGT decision subset
+Reviewed upstream commit 2a3d2529f5ab5584dca18af397f9ef13b1dee27e, repository VERSION 5.0.0, Python host package 0.4.0b0, manifest 0.4.0-alpha.1, upstream engine pin 0.4.0-alpha.4. These are distinct versions.
+Run in fresh Python 3.12 environment: pip install --only-binary=:all: -r spikes/benchmark/agt/requirements.txt; python spikes/benchmark/agt/run.py.
+Candidate package availability and API behavior must be confirmed by CI. No fallback to a different version or mocked native runtime. The custom policy callback supplies an allowlist; native host SDK evaluates it. This tests only two pre-tool decisions, not enforcement, effect observation, or the 16-case corpus. A successful result cannot be counted as 2/16 or 16/16 parity. No network targets or model calls.
+Sources: https://github.com/microsoft/agent-governance-toolkit/blob/2a3d2529f5ab5584dca18af397f9ef13b1dee27e/policy-engine/sdk/python/pyproject.toml and /policy-engine/sdk/python/tests/test_native_runtime.py at the same revision.
