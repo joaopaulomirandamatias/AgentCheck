@@ -28,3 +28,6 @@ PR #12 source 736ba1425fbe5f22da3ea6e0086f98edc568a068 and checkpoint 5d8af4f8cf
 
 ## Checkpoint 20 (2026-12-09)
 PR #14 design checkpoint 4107a9a7cfe0989e5c070fd4b2c7d335dc3382b8: 57 package, 17 replay, 20 MCP methods passed; no approval review. PR #15 source 5fd61e3f136e1b74feea3bfa495a18a1ddbb7ccf: regular-file-only bounded CLI input for verify/report/retest, pre-open stat, nonblocking POSIX open, descriptor recheck. 64 package methods (7 new) and 17 replay methods passed. MCP lab run 48389128701 completed / success; job 148607741110: Ran 20 tests in 16.025s; OK. Internal review only, no new runtime dependencies, version/wire unchanged, no merge. Checkpoint-only CI pending.
+
+## Checkpoint 21 (2026-12-09)
+#15 checkpoint c01dced8db47554d09ebf7679086f4d55b28c013 package/replay/MCP workflows successful. Separate AGT pinned-source CI experiment implements locked native SDK build and unchanged two-case evaluation; original wheel experiment preserved. Exact CI pending, no verdicts yet. See docs/research/agt-source-build.md.

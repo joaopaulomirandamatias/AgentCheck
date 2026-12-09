@@ -21,3 +21,5 @@ Checkpoint 19: draft #13 fix/v05-ambiguous-decisions corrected duplicate-decisio
 
 
 Checkpoint 20: PR #15 fix/ac09-bounded-file-input is the child of #14. AC-09 CLI regular-file hardening implemented; consult evidence registry for exact CI. FR-05 v0.6 remains design-only until independent review. Next independent slice: investigate reproducible pinned AGT source build or stable evidence bundle specification within reviewed scope.
+
+Checkpoint 21: follow isolated AC-11 pinned-source experiment child of #15; original published-wheel benchmark remains unchanged. Check exact CI and do not implement v0.6 before independent review.

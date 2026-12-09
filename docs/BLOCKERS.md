@@ -24,3 +24,5 @@ Checkpoint 19: other automation status lookup unavailable (404); cooperative lea
 
 
 Checkpoint 20: cooperative lease acquired; other automation status API still unavailable (404). No independent reviews on #1/#8/#13/#14. CLI FIFO/device rejection reduces T6 risk but does not guarantee bounded latency on remote filesystems or provide hostile-filesystem containment. FR-05 semantics review, AGT dependency, independent provenance, merge/license/release and commercial validation unchanged.
+
+Checkpoint 21: source-build feasibility experiment now exists; original AGT wheel availability blocker remains. Cargo lock and upstream commit pinned; transitive audit and fully reproducible environment not established. Other automation state lookup returned 404; lease acquired cooperatively. No independent review or release authority.
