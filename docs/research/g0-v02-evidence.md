@@ -1,0 +1,4 @@
+# G0 replay v0.2 local evidence
+Python 3.13.5, Linux container. Command in spike directory: python -m unittest discover -v. Output: Ran 4 tests in 0.001s; OK. Four unittest methods include a matrix of 22 named subcases plus determinism, missing and unknown field tests. No network or model calls.
+Tested Git blob IDs: verifier.py 79045ce836957b897190f53e493022dd2289f64b; test_verifier.py 181cc81cdb31d785784e05c8a912685d9dda8186. Compare these against published blob IDs before claiming exact correspondence.
+G0 remains open pending CI, independent review, explicit terminal event and stronger fixture provenance. Invalid envelope/policy yields inconclusive before inspecting effects; valid envelopes preserve known forbidden effects despite missing streams. No temporal, approval, currency, or cancellation verification yet.

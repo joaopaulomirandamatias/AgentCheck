@@ -1,3 +1,4 @@
-# Offline replay spike
-Run python -m unittest discover -s spikes/replay -p 'test_*.py' -v from repository root.
-Synthetic fixtures only, no network, no model calls. Validates concept of independent effect evidence and missing telemetry. Not an MCP implementation, production security boundary, signed attestation or complete policy engine. Fixture oracle is simulated, not a real independent collector.
+# Offline replay spike v0.2
+Run `python -m unittest discover -s spikes/replay -p 'test_*.py' -v` from root. Synthetic only. No external dependencies or network.
+Contract: exact object keys version (0.2), expected (nonempty unique operation IDs), allowed (unique allowed tool IDs), events (operation/tool/allow-or-deny triples), effects (operation/tool pairs), complete (true required for PASS). Null or malformed streams produce gaps. The fixture policy/inventory is trusted; observed streams are simulated. FAIL takes precedence for independently established violations in valid envelopes, otherwise gaps imply INCONCLUSIVE. Sorted diagnostic lists ensure deterministic replay.
+Limitations: completion is a fixture flag, not an independently authenticated terminal event. No real MCP, signed evidence, temporal ordering, approval or argument checks, resource limits, external schema validator or untrusted JSON file ingestion. Duplicate decisions are ambiguous. This does not prove absence of external effects.

@@ -1,4 +1,4 @@
-# Current development baseline — cycle 3
+# Current development baseline — cycle 4
 Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in conversation: proceed with conditional experimental GO, not a broad SaaS. This file governs execution priorities; older architecture and requirements are design candidates, not delivered features.
 
 ## Verified repository state before this update
@@ -10,7 +10,7 @@ Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in con
 ## Decision gates
 | Gate | Status | Required evidence | Issue |
 |---|---|---|---|
-| G0 | Partial/open | strict schema; explicit run completion; nonempty expected coverage; known violations not masked; replay and CI evidence | [#2](https://github.com/joaopaulomirandamatias/AgentCheck/issues/2) |
+| G0 | v0.2 local tests pass; open | strict schema; explicit run completion; nonempty expected coverage; known violations not masked; replay and CI evidence | [#2](https://github.com/joaopaulomirandamatias/AgentCheck/issues/2) |
 | G1 | Open | real mock MCP transport; independent effect recorder; denied/allowed/timeout tests | [#3](https://github.com/joaopaulomirandamatias/AgentCheck/issues/3) |
 | G2 | Open | equivalent native Promptfoo, Inspect and AGT fixtures; pinned versions; compare effort and correctness | [#4](https://github.com/joaopaulomirandamatias/AgentCheck/issues/4) |
 | ACS mapping | Open | separately versioned OWASP and Microsoft contracts; unmapped controls explicit | [#5](https://github.com/joaopaulomirandamatias/AgentCheck/issues/5) |
@@ -25,3 +25,6 @@ Issue #2 only. Freeze expected fixture inventory; reject malformed/ambiguous con
 
 ## Decision rule
 Proceed if technical evidence and native competitor comparison show incremental value; pivot to a compatible control pack if native tools suffice; stop if no meaningful problem or demand emerges. Do not claim originality, formal compliance or investment readiness prematurely.
+
+## Cycle 4 implementation
+AC-09 replay v0.2 implements typed envelope checks, required inventory, explicit completion flag, diagnostic gaps and violation precedence. See [local evidence](../research/g0-v02-evidence.md). CI and independent review remain pending. Do not start hosted work or close issue #2 yet.
