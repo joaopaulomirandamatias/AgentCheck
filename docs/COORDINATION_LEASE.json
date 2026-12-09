@@ -1,9 +1,65 @@
 {
   "version": 1,
   "owner": "cycle-24-2026-12-09T23:41:27.597Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-09T23:41:27.597Z",
   "expires_at": "2026-12-10T00:11:27.597Z",
   "task": "AC-09 review / AC-11 independent native component",
-  "base_sha": "fa094f999da8746c68a0adcaab7e2e880407b2b1"
+  "base_sha": "fa094f999da8746c68a0adcaab7e2e880407b2b1",
+  "released_at": "2026-12-09T23:45:11.576Z",
+  "checkpoint_sha": "442f82c1ff664fb254f1daa29b2b530f4b756639",
+  "checkpoint_branch": "experiment/ac11-native-inventory",
+  "checkpoint_pr": 19,
+  "observed_ci": {
+    "source_sha": "dd13ffee0a2c89d49916b5c4b922cf1fb315b177",
+    "package": {
+      "run_id": 48433145894,
+      "tests": 85,
+      "conclusion": "success"
+    },
+    "replay": {
+      "run_id": 48433145740,
+      "tests": 17,
+      "conclusion": "success"
+    },
+    "mcp": {
+      "run_id": 48433145588,
+      "tests": 20,
+      "conclusion": "success"
+    },
+    "native": {
+      "run_id": 48433145784,
+      "job_id": 148764827828,
+      "conclusion": "success",
+      "component_matches": 24,
+      "full_native_verdicts": 0
+    },
+    "checkpoint": [
+      {
+        "id": 48433405622,
+        "name": "AC-11 native decision inventory",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48433405577,
+        "name": "MCP lab",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48433405481,
+        "name": "Replay smoke",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48433405473,
+        "name": "Experimental package",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "next_action": "Verify latest checkpoint CI; distinct Inspect/AGT native component trial or approved FR-05/bundle work. No repeat of prior native trials solely to reproduce scores."
 }
