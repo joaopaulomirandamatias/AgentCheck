@@ -26,3 +26,10 @@ Append-only checkpoints; older cycle evidence remains in docs/research/ and docs
 - Implemented report v0.1 schema, JSON/HTML renderer, CLI, conservative coverage, unknown diagnostic handling and regression tests. Internal review: no raw IDs/arguments, static escaped HTML/CSP, no output file writes, no network, preserve verdict precedence. No positive credit on incomplete/failed runs; no independent review. Exact CI pending.
 
 - Checkpoint 17 evidence: draft PR #11 code head 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9: package 39 methods (10 new), replay 17, MCP 20 all passed in completed jobs. No local execution claimed. See evidence registry. Next eligible FR-05 argument/approval binding, with versioned design and compatibility tests; no merge, no release, no gate closure. Checkpoint-only CI pending.
+
+## 2026-12-09 — checkpoint 18
+- Observed three successful workflows for FR-08 checkpoint head 49d2fc05d4d2950a2e16a112c3a965d6be7d89bf. Acquired cooperative lease by expected-head update. Chose narrow FR-11 slice because FR-05 approval/argument semantics have no reviewed versioned specification. Recompute both records, require bound same fixture and distinct run IDs, reject positive comparisons with gaps; preserve current FAIL exit code. Internal review only, no local tests claimed. New exact CI pending.
+
+- Internal follow-up review identified canonical serialization could erase a valid FAIL if another malformed row contained a non-finite value. Preserve verifier diagnostic, omit digests, add gap and regression test; 12 new retest methods total. CI pending exact revised head.
+
+- Draft PR #12 opened against #11. Source head 736ba1425fbe5f22da3ea6e0086f98edc568a068: 51 package methods (12 new), 20 MCP methods passed in GitHub Actions. Replay smoke run 48365901246 still in progress. No PR review on #1/#8/#9/#10/#11/#12 at inspection. No merge, gate closure, license or production claim. Record exact CI for next checkpoint.

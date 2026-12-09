@@ -17,3 +17,5 @@ Checkpoint 16: AC-12 package tests passed; source tag verification/independent s
 Checkpoint 17: other automation run status lookup returned action unavailable; cooperative lease acquisition succeeded against released head. No absolute mutual exclusion. FR-08 report is a diagnostic subset; raw evidence attribution, retest bundle and independent provenance remain incomplete. No G0/G1 closure.
 
 FR-08 code CI verified; aggregate PASS is run-scoped, and no per-operation evidence references, signed provenance or retest bundle are provided. Independent security/standards review and AGT blocker unchanged.
+
+Checkpoint 18: FR-05 approval/argument contract not reviewed; FR-11 fixture-scoped comparison is partial and cannot establish runtime configuration equivalence, real-world provenance, per-finding remediation or independent review. No merge or release authorization.

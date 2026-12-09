@@ -6,6 +6,7 @@ from pathlib import Path
 from . import evaluate, verify_v05, __version__
 from .catalog import control_catalog, acs_mapping
 from .reporting import create_report, invalid_input_report, render_html
+from .retest import compare_retest, retest_exit_code
 
 MAX_BYTES = 1024 * 1024
 
@@ -37,12 +38,25 @@ def main(argv=None):
     report.add_argument("--fixture", required=True)
     report.add_argument("--record", required=True)
     report.add_argument("--format", choices=("json", "html"), default="json")
+    retest = sub.add_parser("retest", help="compare distinct synthetic v0.5 runs against the same fixture")
+    for flag in ("before-fixture", "before-record", "after-fixture", "after-record"):
+        retest.add_argument("--" + flag, required=True)
     controls = sub.add_parser("controls", help="show versioned local control metadata")
     controls.add_argument("--mapping", action="store_true", help="show informational ACS mapping, not a conformance result")
     args = parser.parse_args(argv)
     if args.command == "controls":
         print(json.dumps(acs_mapping() if args.mapping else control_catalog(), sort_keys=True))
         return 0
+    if args.command == "retest":
+        def safe_load(path):
+            try:
+                return load_json(path)
+            except (OSError, ValueError, TypeError, RecursionError):
+                return None
+        result = compare_retest(safe_load(args.before_record), safe_load(args.before_fixture),
+                                safe_load(args.after_record), safe_load(args.after_fixture))
+        print(json.dumps(result, sort_keys=True))
+        return retest_exit_code(result)
     if args.command == "report":
         try:
             result = create_report(load_json(args.record), load_json(args.fixture))
