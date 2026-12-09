@@ -1,66 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-23-ac11-native-matrix-20261209T224104Z",
-  "status": "released",
-  "acquired_at": "2026-12-09T22:41:04Z",
-  "expires_at": "2026-12-09T23:11:04Z",
-  "task": "AC-11 frozen comparator coverage and executable validation",
-  "base_sha": "441c4a473d4b927f6a6008c869d3d0fc9e659e2c",
-  "released_at": "2026-12-09T22:46:40Z",
-  "checkpoint_sha": "fa094f999da8746c68a0adcaab7e2e880407b2b1",
-  "checkpoint_branch": "experiment/ac11-native-allowlist",
-  "checkpoint_pr": 18,
-  "observed_ci": {
-    "source_sha": "14ee6558ed3a959f8df0356d562d03e92959fd1e",
-    "package": {
-      "run_id": 48423432973,
-      "tests": 78,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48423432791,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48423432815,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "native": {
-      "run_id": 48423432985,
-      "job_id": 148730566309,
-      "conclusion": "success",
-      "component_matches": 24,
-      "full_native_verdicts": 0,
-      "setup_seconds": 38
-    },
-    "checkpoint": [
-      {
-        "id": 48423814663,
-        "name": "AC-11 native allowlist component",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48423814656,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48423814773,
-        "name": "Experimental package",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "id": 48423814737,
-        "name": "Replay smoke",
-        "status": "completed",
-        "conclusion": "success"
-      }
-    ]
-  },
-  "next_action": "Verify exact documentation checkpoint CI; proceed to distinct native correlation/completeness or Inspect/AGT component experiment. FR-05 and bundle runtime remain independent-review gated. Do not repeat allowlist experiment just to reproduce prior score."
+  "owner": "cycle-24-2026-12-09T23:41:27.597Z",
+  "status": "active",
+  "acquired_at": "2026-12-09T23:41:27.597Z",
+  "expires_at": "2026-12-10T00:11:27.597Z",
+  "task": "AC-09 review / AC-11 independent native component",
+  "base_sha": "fa094f999da8746c68a0adcaab7e2e880407b2b1"
 }
