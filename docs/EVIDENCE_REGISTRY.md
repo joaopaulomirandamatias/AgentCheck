@@ -1,0 +1,13 @@
+# Evidence registry
+Use exact source commit and CI run/job. Workflow success is not an independent audit. Keep historical records; new commits require their own CI.
+
+| Evidence | Source revision | Observed result | Link |
+|---|---|---|---|
+| E-001 | fc8a9eec5cda1059120ef02ad5d2c908e940390d | AgentCheck/Inspect/Promptfoo 24/24 custom-rule parity | [Inspect log](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48349558929/job/148465997100), [Promptfoo log](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48349558915/job/148465997299) |
+| E-002 | 58d9a42fedb8d257a6f81caaebbeeb5de8254619 | alpha.1 wheel installed; 2 package test methods OK | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48351147296/job/148471748871) |
+| E-003 | fc8a9eec5cda1059120ef02ad5d2c908e940390d | AGT install failed: no matching distribution 0.4.0b0 | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48349558892/job/148465997182) |
+| E-004 | 62ae6e1f17403a865f1e77207746597170383702 | alpha.2 installed; python -m unittest discover -s tests -p 'test_*.py' -v; 24 tests OK, 0.148s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353146940/job/148478932850) |
+| E-005 | 62ae6e1f17403a865f1e77207746597170383702 | 17 replay test methods OK, 0.002s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353146858/job/148478930456) |
+| E-006 | 62ae6e1f17403a865f1e77207746597170383702 | 9 MCP test methods OK, 4.670s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48353146912/job/148478930747) |
+
+All evidence above is from GitHub Actions logs, not a local execution in this session. PR test jobs may check out a GitHub-generated merge ref; source head is recorded in run metadata. Synthetic cases are not independent ground truth. No paid cloud or model use. Pending: CI of subsequent consolidation/demo revision, independent review.

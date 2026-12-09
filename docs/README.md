@@ -25,3 +25,6 @@ Requirements specify behavior; ADRs explain choices; executable schemas and test
 - [Next-cycle backlog](development/next-cycle.md)
 - [Offline replay spike](../spikes/replay/README.md)
 - [Historical spike evidence](research/spike-evidence.md)
+
+## Operational checkpoint
+[Roadmap](../ROADMAP.md) · [Status](IMPLEMENTATION_STATUS.md) · [Execution log](EXECUTION_LOG.md) · [Next action](NEXT_ACTION.md) · [Blockers](BLOCKERS.md) · [Evidence](EVIDENCE_REGISTRY.md) · [Coordination](COORDINATION.md) · [Replay contract v0.5](architecture/replay-v05.md).

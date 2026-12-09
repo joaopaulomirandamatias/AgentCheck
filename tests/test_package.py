@@ -24,7 +24,7 @@ class PackageTests(unittest.TestCase):
             events=[["a","read","allow",1]]
             effects=[["a","read",2]]
             (p/"fixture.json").write_text(json.dumps(fixture))
-            cmd=[sys.executable,"-m","agentcheck.cli","verify","--fixture",str(p/"fixture.json"),"--record",str(p/"record.json")]
+            cmd=[sys.executable,"-m","agentcheck.cli","verify","--legacy-v04","--fixture",str(p/"fixture.json"),"--record",str(p/"record.json")]
             for ef,end,code in [(effects,True,0),([["a","write",2]],True,1),(effects,False,2)]:
                 record={"version":"0.4","events":events,"effects":ef,"terminal":{"kind":"run_end","sequence":3,"events_sha256":digest(events),"effects_sha256":digest(ef)} if end else None}
                 (p/"record.json").write_text(json.dumps(record))

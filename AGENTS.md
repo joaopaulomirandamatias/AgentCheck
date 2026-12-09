@@ -1,5 +1,14 @@
-# Engineering guidance
-AgentCheck is local-first governance regression testing, not a general autonomous pentest platform. Implement only reviewed specs. Read docs/README.md, requirements, threat model and ADRs before coding. No arbitrary external targets, no production side effects, no host Docker socket, no secrets in traces. Unknown execution evidence is inconclusive. Preserve separation from private projects. Do not claim tests ran without exact command/results and SHA. Update documentation and tests in each PR.
+# AgentCheck engineering coordination
 
-## Current priority
-Read docs/development/current-baseline.md before changing code. Work on G0 / issue #2 first. No generic runner, dashboard, paid cloud or private-source import. Prefer native competitor adapters if parity evidence supports it. Report known violations even when other evidence is incomplete. Never confuse an empty trace with verified absence of effects.
+## Scope and invariants
+Local-first independent governance evidence verification, experimental GO under ADR-0015. Implement reviewed eligible tasks, not a generic pentest platform or new policy enforcement engine. No real target, arbitrary remote commands, host Docker socket, production side effects, raw secrets, unauthorized private code import, paid cloud, dashboard, package release or merge without explicit authorization and passing gates. Unknown execution evidence is inconclusive. Do not claim cryptographic authenticity from hashes or independent audit from self-review.
+
+## Recovery order
+1. Read the current PRs and issues, then the latest stacked development branch (not just main). At this checkpoint PR #1 is the foundation and PR #8 is the AC-09 child. Follow newer eligible stacked PRs if present; never assume a stale SHA is head.
+2. Read ROADMAP.md, docs/IMPLEMENTATION_STATUS.md, docs/EXECUTION_LOG.md, docs/NEXT_ACTION.md, docs/BLOCKERS.md, docs/EVIDENCE_REGISTRY.md, requirements, threat model and ADRs.
+3. Read the coordination lease and follow docs/COORDINATION.md before any write. Use optimistic expected-head protection on ref changes. Do not overwrite work or take an active lease.
+4. Select next eligible task; work in isolated branch, write acceptance tests, run tests and security/contract review, commit and PR, check exact-revision CI, record results and next action. Preserve failing checks; never disable tests to make CI green. If blocked, select independent eligible work.
+5. Keep all seven continuity files current; record actual evidence and distinguish pending, blocked, implemented, verified and approved. Release only own lease on completion or stop.
+
+## Current work
+AC-09 v0.5 contract is implemented and initial CI verified. Independent G0 review remains open. AC-10 exploratory MCP migration is eligible without declaring G0 closed. See docs/NEXT_ACTION.md. G1–G4, licensing and commercial launch remain open. Historical benchmark comparators must not be silently tuned to validation cases.

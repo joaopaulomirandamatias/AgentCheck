@@ -2,30 +2,41 @@
 
 **Verify the controls. Not just the agent.**
 
-Independent, local-first governance regression verification for tool-using AI agents. AgentCheck investigates whether declared authorization decisions agree with observed effects, using authorized synthetic fixtures and conservative verdicts.
+Independent, local-first governance regression verification for tool-using AI agents. AgentCheck compares trusted expected decisions with observed effects in authorized synthetic fixtures.
 
-**Status:** conditional GO for experimental validation only. An offline replay spike exists; the historical 10-test result is recorded in [spike evidence](docs/research/spike-evidence.md). G0 remains open. No production release, formal conformance claim, proven competitive advantage or commercial validation.
+**Status:** experimental alpha, not a production security boundary or certification. See [implementation status](docs/IMPLEMENTATION_STATUS.md), [roadmap](ROADMAP.md) and [next action](docs/NEXT_ACTION.md). No commercial release or proven competitive advantage.
 
-## Start here
-- [Current baseline and decision gates](docs/development/current-baseline.md)
-- [Competitive benchmark](docs/research/competitive-benchmark.md)
-- [Feasibility](docs/research/feasibility.md)
-- [Documentation index](docs/README.md)
-- [Ordered roadmap](docs/development/next-cycle.md)
-- [Architecture decisions](docs/adr/README.md)
+## Run the local demonstration
 
-## Try the experimental replay
-Requires Python; no external dependencies or model calls.
+Python 3.11+ (CI on 3.12). In an isolated virtual environment:
+
 ```sh
+python -m pip install .
+python examples/create_v05_demo.py demo-output
+agentcheck verify --fixture demo-output/fixture.json --record demo-output/pass.json
+agentcheck verify --fixture demo-output/fixture.json --record demo-output/fail.json
+agentcheck verify --fixture demo-output/fixture.json --record demo-output/inconclusive.json
+```
+
+Expected exit codes: 0 PASS, 1 FAIL, 2 INCONCLUSIVE. Use a new output directory. The last two commands intentionally return nonzero. The v0.5 verifier uses bounded JSON, expected per-operation decisions and logical sequence consistency; legacy v0.4 requires `--legacy-v04`. See [contract](docs/architecture/replay-v05.md).
+
+## Documentation
+- [Documentation hub](docs/README.md)
+- [Architecture and ADRs](docs/adr/README.md)
+- [Evidence registry](docs/EVIDENCE_REGISTRY.md)
+- [Execution log](docs/EXECUTION_LOG.md)
+- [Blockers](docs/BLOCKERS.md)
+- [Control pack](docs/product/control-pack.md)
+- [Feasibility and decision gates](docs/research/feasibility.md)
+- [Research benchmark](docs/research/competitive-benchmark.md)
+
+## Tests
+```sh
+python -m pip install '.[test]'
+python -m unittest discover -s tests -p 'test_*.py' -v
 python -m unittest discover -s spikes/replay -p 'test_*.py' -v
 ```
-This is a synthetic prototype, not an MCP integration or security boundary. See [limitations](spikes/replay/README.md).
+MCP and competitor experiments have separate dependencies and workflows. No required runtime dependencies for local replay.
 
-## Scope
-Build a small verifier and compare with native Promptfoo, Inspect AI and Microsoft AGT capabilities. If no meaningful incremental value is established, pivot to a control pack/plugin or stop. No hosted platform until evidence of demand and release gates.
-
-## Responsible use
-Only authorized isolated fixtures; no production side effects, real secrets or unrestricted network access. Passing tests do not prove absence of vulnerabilities.
-
-## License
-Pending explicit owner decision. Public visibility is not a license grant. No private or third-party code redistribution without permission.
+## Responsible use and license
+Authorized synthetic fixtures only; no production side effects, real secrets or unrestricted network access. Passing tests do not prove absence of vulnerabilities. Public visibility is not a license grant; licensing decision remains pending. No private or third-party source redistribution without permission.

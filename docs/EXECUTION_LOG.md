@@ -1,0 +1,9 @@
+# Execution log
+Append-only checkpoints; older cycle evidence remains in docs/research/ and docs/development/current-baseline.md. Do not record unexecuted tests as passed.
+
+## 2026-12-09 — checkpoint 14
+- Recovered PR #1 head 58d9a42fedb8d257a6f81caaebbeeb5de8254619, issues #2–#7 open, no PR #1 reviews. Package alpha.1 CI green, AGT dependency failure still open.
+- Created coordination/lease and isolated feat/ac09-contract-v05 branch, implemented v0.5 at 62ae6e1f17403a865f1e77207746597170383702. Draft PR #8. 24 package, 17 replay, 9 MCP test methods passed in exact-head CI. See registry.
+- Internal security review: bounded JSON, duplicate key rejection, typed IDs/sequences, expected policy digest, run/terminal binding, closed inventory, missing sequence and violation precedence. Known limitations: trusted synthetic sequence and fixture, no authenticated provenance, no approval/argument checks, no independent review. Direct local container git clone failed DNS; used GitHub Actions for execution.
+- Consolidated historical replay imports to canonical src/agentcheck modules, added local three-verdict demo and test, created continuity files. New revision tests pending at publication.
+- Next eligible: confirm this revision CI; if green, exploratory AC-10 v0.5 integration; do not merge without authorization or close G0 without independent review.

@@ -1,0 +1,11 @@
+# Blockers
+| ID | Status | Evidence / action |
+|---|---|---|
+| B-01 | External dependency blocked | AGT requested agent-control-specification==0.4.0b0 unavailable on CI package index; earlier job 148465997182; do not silently downgrade or disable failing workflow. Review reproducible pinned source build separately. |
+| B-02 | Human/independent review required | No PR #1 reviews at recovery; executor cannot independently audit its own changes. G0/G1 remain open. |
+| B-03 | Owner authorization required | No license decision, release/publish/merge approval, or production deployment authority. |
+| B-04 | Evidence required | G2 native-only and independent corpus, G3 customer discovery, G4 decision. Do not start cloud/dashboard. |
+| B-05 | Tool environment limitation | Local container cannot resolve github.com; GitHub connector and Actions used. No claim of local checkout test execution. |
+| B-06 | Technical limitation | Shared sequence and fixture trust in v0.5 are assumptions; hashes do not authenticate actual observations. Approval, argument binding and independent observer isolation incomplete. |
+
+When blocked, continue other eligible local tasks; never reinterpret a failed or skipped check as green. Do not stop scheduled execution unless owner pauses or approved scope is completed.
