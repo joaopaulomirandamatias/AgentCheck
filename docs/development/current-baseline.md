@@ -31,3 +31,6 @@ AC-09 replay v0.2 implements typed envelope checks, required inventory, explicit
 
 ## Cycle 5
 Previous v0.2 CI verified green twice. v0.3 adds separate trusted fixture and explicit terminal stream digests, eight tests; see [review](../research/g0-v03-review.md). New revision CI and independent review pending. G0 remains open.
+
+## Cycle 6
+v0.3 CI verified green twice. G0 remains open. AC-10 exploratory MCP stdio lab added without advancing the release gate; five integration cases and separate CI workflow, execution pending. See [G1 lab](../research/g1-mcp-lab.md). No paid infrastructure or model use.
