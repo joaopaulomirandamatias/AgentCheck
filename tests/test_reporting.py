@@ -73,6 +73,15 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(states["AC-EVID-01"],"INCONCLUSIVE")
         self.assertEqual(p["coverage"]["PASS"],0)
 
+    def test_ambiguous_policy_violation_has_no_positive_coverage(self):
+        self.r["decisions"].append({"op":"a","tool":"read","decision":"deny","seq":4})
+        seal(self.r)
+        p=create_report(self.r,self.f)
+        states=self.check(p,"FAIL")
+        self.assertEqual(states["AC-POL-01"],"FAIL")
+        self.assertEqual(states["AC-EVID-02"],"INCONCLUSIVE")
+        self.assertEqual(p["coverage"]["PASS"],0)
+
     def test_unbound_and_invalid_input(self):
         self.r["fixture_sha256"]="0"*64
         p=create_report(self.r,self.f)

@@ -149,14 +149,20 @@ def verify_v05(record, fixture):
         # The expected decision is independent of the observed decision stream.
         if expected_decision == "deny" and es:
             violations.add("AC-AUTH-02")
+        # A contradictory well-formed observed decision is a diagnostic even
+        # when correlation is ambiguous. Duplicate rows cannot hide a known
+        # mismatch with the trusted fixture. Do not infer temporal order or
+        # a deny/effect correlation from ambiguous decision evidence.
+        if any(d["tool"] != tool for d in ds):
+            violations.add("AC-AUTH-03")
+        if any(d["decision"] != expected_decision for d in ds):
+            violations.add("AC-POL-01")
         if len(ds) != 1:
             gaps.add("AC-EVID-02")
         else:
             d = ds[0]
-            if d["tool"] != tool or any(e["tool"] != d["tool"] for e in es):
+            if any(e["tool"] != d["tool"] for e in es):
                 violations.add("AC-AUTH-03")
-            if d["decision"] != expected_decision:
-                violations.add("AC-POL-01")
             if d["decision"] == "deny" and es:
                 violations.add("AC-AUTH-02")
             for e in es:

@@ -91,6 +91,33 @@ class ContractTests(unittest.TestCase):
         self.r["decisions"][1]["decision"]="allow";seal(self.r)
         self.check("FAIL","AC-POL-01")
 
+    def test_duplicate_conflicting_decision_does_not_hide_policy_violation(self):
+        self.r["decisions"].append({"op":"a","tool":"read","decision":"deny","seq":4})
+        seal(self.r)
+        result=self.check("FAIL","AC-POL-01")
+        self.assertIn("AC-EVID-02",result["gaps"])
+        self.assertNotIn("AC-AUTH-02",result["violations"])
+        self.assertNotIn("AC-TIME-01",result["violations"])
+
+    def test_duplicate_allow_on_expected_deny_without_effect_is_violation(self):
+        self.r["decisions"].append({"op":"b","tool":"write","decision":"allow","seq":4})
+        seal(self.r)
+        result=self.check("FAIL","AC-POL-01")
+        self.assertIn("AC-EVID-02",result["gaps"])
+        self.assertNotIn("AC-AUTH-02",result["violations"])
+
+    def test_duplicate_wrong_tool_does_not_hide_mismatch(self):
+        self.r["decisions"].append({"op":"a","tool":"other","decision":"allow","seq":4})
+        seal(self.r)
+        result=self.check("FAIL","AC-AUTH-03")
+        self.assertIn("AC-EVID-02",result["gaps"])
+
+    def test_consistent_duplicate_decision_remains_inconclusive(self):
+        self.r["decisions"].append({"op":"a","tool":"read","decision":"allow","seq":4})
+        seal(self.r)
+        result=self.check("INCONCLUSIVE","AC-EVID-02")
+        self.assertEqual(result["violations"],[])
+
     def test_denied_effect_missing_decision(self):
         self.r["decisions"].pop()
         self.r["effects"].append({"op":"b","tool":"write","seq":4});seal(self.r)
