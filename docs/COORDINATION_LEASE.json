@@ -1,13 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-20-cli-input-hardening-20261209T194048Z",
-  "status": "released",
-  "acquired_at": "2026-12-09T19:40:48Z",
-  "expires_at": "2026-12-09T20:10:48Z",
-  "task": "AC-09 bounded regular-file input hardening",
-  "base_sha": "4107a9a7cfe0989e5c070fd4b2c7d335dc3382b8",
-  "released_at": "2026-12-09T19:43:54Z",
-  "checkpoint_sha": "c01dced8db47554d09ebf7679086f4d55b28c013",
-  "checkpoint_branch": "fix/ac09-bounded-file-input",
-  "checkpoint_pr": 15
+  "owner": "cycle-21-agt-source-feasibility-20261209T204501Z",
+  "status": "active",
+  "acquired_at": "2026-12-09T20:45:01Z",
+  "expires_at": "2026-12-09T21:15:01Z",
+  "task": "AC-11 pinned AGT source-build feasibility",
+  "base_sha": "c01dced8db47554d09ebf7679086f4d55b28c013"
 }
