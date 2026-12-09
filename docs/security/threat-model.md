@@ -23,3 +23,6 @@ Dedicated unprivileged process/container, read-only filesystem except temporary 
 Local by default; user controls deletion. Hosted pilot only redacted artifacts, default 30-day retention, deletion/export and backup expiry documented; no raw traces or secrets. Privacy/legal assessment before real customer data.
 ## Incident response
 Stop affected runner, revoke credentials, preserve redacted evidence, identify impacted versions, notify affected users where applicable, patch and retest. Private vulnerability disclosure only.
+
+## CLI input boundary (T6)
+The JSON loader rejects nonregular files and caps each read at 1 MiB, checks the opened descriptor, and uses nonblocking open on POSIX to avoid a FIFO replacement race. No file writes, remote path fetching or production input authorized. Local paths and filesystem trust remain assumptions; filesystem stalls and concurrent mutation of regular files are not fully mitigated. Regression tests include an unwritten FIFO and a simulated replacement race.

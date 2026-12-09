@@ -8,3 +8,7 @@ PR #12 source CI: package and MCP verified; Replay smoke run 48365901246 still i
 
 ## Checkpoint 19 superseding next action
 Recover docs/fr05-approval-contract child of #13; verify live PR/head and exact applicable CI. #13 source CI all green. FR-05 candidate spec and ADR-0017 now exist; wait for recorded independent review of binding, sequencing, missing evidence and diagnostics before implementing v0.6. If review unavailable, select independent eligible work (e.g. stable evidence bundle design/review or reproducible AGT source-build investigation, no silent downgrade). Preserve v0.5, no merge/release or gate closure.
+
+
+## Checkpoint 20 superseding next action
+Recover #15 fix/ac09-bounded-file-input, check exact source/checkpoint CI and lease. Confirm no regression from CLI regular-file hardening. If CI green, investigate reproducible AGT source build using verified exact upstream revision and license/dependency compatibility (no downgrade, no unreviewed execution); if blocked, prepare stable evidence bundle design and review aligned with FR-08/10/11. Do not implement v0.6 until independent FR-05 semantics review exists. Continue eligible corrections in AC-09 only when supported by contract and evidence.
