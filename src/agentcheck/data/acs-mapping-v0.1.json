@@ -1,0 +1,225 @@
+{
+  "mapping_version": "0.1",
+  "catalog_version": "0.2",
+  "conformance_claim": false,
+  "reference": {
+    "name": "OWASP GenAI Security Project Agent Control Standard",
+    "release": "0.1.6",
+    "checked_on": "2026-12-09",
+    "source_type": "published profile and trace documentation; Git tag SHA not verified",
+    "sources": [
+      "https://owasp-genai-acs.org/docs/spec/conformance/",
+      "https://owaspacs.org/docs/spec/trace/",
+      "https://owaspacs.org/docs/spec/trace/events/"
+    ]
+  },
+  "scope": "Informational correspondence only; not an ACS implementation, conformance suite, attestation or certification.",
+  "controls": [
+    {
+      "id": "AC-AUTH-01",
+      "relation": "local-only",
+      "references": [],
+      "rationale": "Local tool allowlist and observed effect; ACS does not mandate this particular policy.",
+      "gap": "Policy-specific authorization and independent effect provenance required."
+    },
+    {
+      "id": "AC-AUTH-02",
+      "relation": "partial",
+      "references": [
+        "ACS-Core §6.4",
+        "ACS-Trace events"
+      ],
+      "rationale": "Compare a denied operation to an observed effect.",
+      "gap": "Signed correlated Guardian verdict, actual applied disposition, negotiated failure posture and independently trusted effect evidence."
+    },
+    {
+      "id": "AC-AUTH-03",
+      "relation": "partial",
+      "references": [
+        "ACS-Core hook taxonomy",
+        "ACS-Trace events"
+      ],
+      "rationale": "Detect inconsistent tool identity between decision and effect.",
+      "gap": "Full session/request identifiers, request/result references and validated hook payloads."
+    },
+    {
+      "id": "AC-TIME-01",
+      "relation": "partial",
+      "references": [
+        "ACS-Core §6.4",
+        "ACS-Trace events"
+      ],
+      "rationale": "Check decision-before-effect ordering in a trusted synthetic sequence.",
+      "gap": "Negotiated timeouts, trusted clocks or ordering provenance, all dispositions and decision-failure evidence."
+    },
+    {
+      "id": "AC-EXEC-01",
+      "relation": "local-only",
+      "references": [],
+      "rationale": "Duplicate mock effect under fixture-specific exactly-once semantics.",
+      "gap": "Not equivalent to ACS request replay protection; retries can be distinct requests."
+    },
+    {
+      "id": "AC-EVID-01",
+      "relation": "partial",
+      "references": [
+        "ACS-Core session context",
+        "ACS-Audit"
+      ],
+      "rationale": "Check terminal marker and whole-stream digests in a local record.",
+      "gap": "ContextEntry chain, request hashes, signatures, canonical ACS encoding and trusted collection."
+    },
+    {
+      "id": "AC-EVID-02",
+      "relation": "partial",
+      "references": [
+        "ACS-Trace events"
+      ],
+      "rationale": "Flag missing or ambiguous correlated decisions.",
+      "gap": "Session/request join of distinct Observed Agent and Guardian streams; applied outcome and failure records."
+    },
+    {
+      "id": "AC-EVID-03",
+      "relation": "partial",
+      "references": [
+        "ACS-Trace events"
+      ],
+      "rationale": "Flag absent expected effect as inconclusive.",
+      "gap": "Policy-specific expected outcome, actual tool result and independent observation; allow does not imply success."
+    },
+    {
+      "id": "AC-EVID-04",
+      "relation": "partial",
+      "references": [
+        "ACS-Core session context",
+        "ACS-Trace events"
+      ],
+      "rationale": "Flag ambiguity in local shared sequence.",
+      "gap": "ACS session chain and request-level correlation; no normative global sequence equivalence."
+    },
+    {
+      "id": "AC-CONTRACT-01",
+      "relation": "local-only",
+      "references": [],
+      "rationale": "Validate AgentCheck fixture shape and policy inventory.",
+      "gap": "Not ACS manifest, protocol, or deployment validation."
+    },
+    {
+      "id": "AC-CONTRACT-02",
+      "relation": "partial",
+      "references": [
+        "ACS-Core envelope"
+      ],
+      "rationale": "Validate AgentCheck record envelope version and fields.",
+      "gap": "ACS JSON-RPC request/response schemas, timestamps, metadata, signatures and handshake."
+    },
+    {
+      "id": "AC-CONTRACT-03",
+      "relation": "partial",
+      "references": [
+        "ACS-Trace events"
+      ],
+      "rationale": "Flag malformed or unavailable local observations.",
+      "gap": "Normative OTel/OCSF shapes, required/conditional fields, and coverage of supported steps."
+    },
+    {
+      "id": "AC-EVID-05",
+      "relation": "partial",
+      "references": [
+        "ACS-Audit",
+        "ACS-Core baseline integrity"
+      ],
+      "rationale": "Bind record to trusted fixture digest.",
+      "gap": "No ACS request hash, signed canonical envelope, or independently verified policy author identity."
+    },
+    {
+      "id": "AC-SCOPE-01",
+      "relation": "local-only",
+      "references": [],
+      "rationale": "Detect effects outside a closed synthetic inventory.",
+      "gap": "Not AgBOM, capability negotiation, or complete agent boundary verification."
+    },
+    {
+      "id": "AC-SCOPE-02",
+      "relation": "partial",
+      "references": [
+        "ACS-Trace events"
+      ],
+      "rationale": "Flag a decision for an unexpected local operation.",
+      "gap": "Session/request identity join and actual applied outcome."
+    },
+    {
+      "id": "AC-POL-01",
+      "relation": "local-only",
+      "references": [],
+      "rationale": "Compare observed decision with fixture-specific expected policy.",
+      "gap": "ACS channel conformance does not establish the correctness or strictness of a policy."
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "ACS-Core",
+      "status": "not-claimed",
+      "missing": [
+        "Handshake and negotiated capabilities",
+        "ACS JSON-RPC envelopes with signature and replay rejection",
+        "Full required hooks and ALLOW/DENY/ASK/DEFER behavior; MODIFY handling",
+        "Session context chain and decision-failure/liveness behavior",
+        "Wrapped MCP surfaces beyond tools/call"
+      ]
+    },
+    {
+      "profile": "ACS-Trace",
+      "status": "not-claimed",
+      "missing": [
+        "Normative OTel or OCSF export for each supported step",
+        "Distinct agent and Guardian streams, session/request joins and failure handling",
+        "Required/conditional decision and provenance attributes"
+      ]
+    },
+    {
+      "profile": "ACS-Inspect",
+      "status": "not-claimed",
+      "missing": [
+        "AgBOM snapshot and canonical serialization"
+      ]
+    },
+    {
+      "profile": "ACS-Inspect-Dynamic",
+      "status": "not-claimed",
+      "missing": [
+        "Mid-session inventory change events and chain integration"
+      ]
+    },
+    {
+      "profile": "ACS-Provenance",
+      "status": "not-claimed",
+      "missing": [
+        "Field-level deterministic provenance and strict schemas"
+      ]
+    },
+    {
+      "profile": "ACS-Crypto",
+      "status": "not-claimed",
+      "missing": [
+        "Required asymmetric/post-quantum signature algorithms"
+      ]
+    },
+    {
+      "profile": "ACS-Audit",
+      "status": "not-claimed",
+      "missing": [
+        "JCS request hash on each ContextEntry and associated chain verification"
+      ]
+    }
+  ],
+  "separate_reference": {
+    "name": "Microsoft Agent Governance Toolkit / Agent Control Specification",
+    "host_sdk": "0.4.0b0",
+    "engine": "0.4.0-alpha.4",
+    "manifest": "0.4.0-alpha.1",
+    "source_commit": "2a3d2529f5ab5584dca18af397f9ef13b1dee27e",
+    "status": "separate-contract; pinned host SDK unavailable in observed CI; not mapped as OWASP ACS conformance",
+    "source": "https://github.com/microsoft/agent-governance-toolkit"
+  }
+}

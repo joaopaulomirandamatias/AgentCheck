@@ -1,5 +1,5 @@
-# Implementation status — checkpoint 15
-Updated 2026-12-09. Experimental scope only. PR #1 foundation; draft #8 AC-09; draft #9 AC-10 stacked on #8. Main remains initialization-only. #8 consolidation head d90f7256c17685158cb391facd66780c1cfa2947 passed five applicable workflows; #9 code head 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7 passed three applicable workflows. Checkpoint-only revision CI pending.
+# Implementation status — checkpoint 16
+Updated 2026-12-09. Experimental scope only. PR #1 foundation; draft #8 AC-09; draft #9 AC-10 stacked on #8. Main remains initialization-only. #8 consolidation head d90f7256c17685158cb391facd66780c1cfa2947 passed five applicable workflows; #9 code head 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7 passed three applicable workflows. Checkpoint #9 revision 1ac257d10ba36495c77d0a048711627b20844143 also passed three applicable workflows. Draft PR #10 (feat/ac12-acs-mapping) code head 2a9c843d115a766cd8265bbc933ef09657c7e03a passed three applicable workflows (29 package, 17 replay, 20 MCP methods). Subsequent checkpoint-only CI must be checked at live head.
 
 | Area | State |
 |---|---|
@@ -10,6 +10,7 @@ Updated 2026-12-09. Experimental scope only. PR #1 foundation; draft #8 AC-09; d
 | FR-02/06/07 | Full scope authorization, privacy and budgets incomplete |
 | FR-08/11 | JSON diagnostic output exists; HTML and comparable retest bundles pending |
 | G2 | 24/24 three custom-rule comparators; native-only/AGT/independent validation open |
+| AC-12 | All 16 diagnostic IDs mapped informationally; seven profiles not claimed; catalog CLI and consistency tests CI green; independent review pending |
 | G3/G4 | Open; no commercial validation or license approval |
 | FR-12–14 | Deferred / not implemented |
 

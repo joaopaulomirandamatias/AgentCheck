@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 from . import evaluate, verify_v05, __version__
+from .catalog import control_catalog, acs_mapping
 
 MAX_BYTES = 1024 * 1024
 
@@ -31,7 +32,12 @@ def main(argv=None):
     verify.add_argument("--fixture", required=True)
     verify.add_argument("--record", required=True)
     verify.add_argument("--legacy-v04", action="store_true", help="explicit experimental v0.4 replay; weaker contract")
+    controls = sub.add_parser("controls", help="show versioned local control metadata")
+    controls.add_argument("--mapping", action="store_true", help="show informational ACS mapping, not a conformance result")
     args = parser.parse_args(argv)
+    if args.command == "controls":
+        print(json.dumps(acs_mapping() if args.mapping else control_catalog(), sort_keys=True))
+        return 0
     try:
         record, fixture = load_json(args.record), load_json(args.fixture)
         result = evaluate(record, fixture) if args.legacy_v04 else verify_v05(record, fixture)
