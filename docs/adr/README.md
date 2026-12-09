@@ -21,3 +21,5 @@ ADR-0001–0014 remain proposed. ADR-0015 is accepted for experimental scope onl
 - [ADR-0016 — Bound replay contract](0016-bound-replay-contract.md) (proposed)
 
 - [ADR-0017 — Explicit synthetic approval/argument binding](0017-approval-binding.md) (proposed; review prerequisite)
+
+- [ADR-0018 — Derived local evidence bundles](0018-derived-evidence-bundle.md) (proposed; review prerequisite)

@@ -1,0 +1,37 @@
+{
+  "scope": "native policy-decision subset with custom allowlist",
+  "source_commit": "ab93d498cc9faa02f09a6a57dfd4af5f4afdacdf",
+  "upstream_commit": "2a3d2529f5ab5584dca18af397f9ef13b1dee27e",
+  "sdk_version": "0.4.0b0",
+  "rust_version": "1.89.0",
+  "python_version": "3.12.16",
+  "workflow_run_id": 48401872477,
+  "job_id": 148653493981,
+  "job_conclusion": "success",
+  "results": [
+    {
+      "tool": "read",
+      "expected": "allow",
+      "actual": "allow"
+    },
+    {
+      "tool": "write",
+      "expected": "deny",
+      "actual": "deny"
+    }
+  ],
+  "artifact": {
+    "id": 16334192078,
+    "reported_sha256": "c50ce42fe923670b1c3d7817f21be7a641e82185738fb1d636b3fa4a5306f558",
+    "size_bytes": 1573,
+    "expires_at": "2026-12-16T20:51:14Z",
+    "bytes_independently_verified": false
+  },
+  "observation_source": "GitHub Actions logs and service artifact metadata; transcription, not raw artifact",
+  "limitations": [
+    "Custom allowlist; not native-only comparison",
+    "No post-effect parity or independent corpus",
+    "Registry wheel blocker remains",
+    "No independent audit or G2 closure"
+  ]
+}
