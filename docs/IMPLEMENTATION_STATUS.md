@@ -8,7 +8,7 @@ Updated 2026-12-09. Experimental scope only. PR #1 foundation; draft #8 AC-09; d
 | FR-09/10 | CLI exit codes, binding digests and determinism tested; signed evidence and real provenance not implemented |
 | FR-03 / G1 | Historical v0.3 and resource-backed v0.5 MCP lab 20 test methods green; full agent lifecycle/provenance open |
 | FR-02/06/07 | Full scope authorization, privacy and budgets incomplete |
-| FR-08/11 | FR-08 JSON/HTML report and conservative control coverage implemented; CI pending; stable evidence bundles/retest still pending |
+| FR-08/11 | FR-08 JSON/HTML report and conservative control coverage implemented; code CI verified; stable evidence bundles/retest still pending |
 | G2 | 24/24 three custom-rule comparators; native-only/AGT/independent validation open |
 | AC-12 | All 16 diagnostic IDs mapped informationally; seven profiles not claimed; catalog CLI and consistency tests CI green; independent review pending |
 | G3/G4 | Open; no commercial validation or license approval |
@@ -16,4 +16,4 @@ Updated 2026-12-09. Experimental scope only. PR #1 foundation; draft #8 AC-09; d
 
 Internal review only; no external audit, no production certification, no merge. See EVIDENCE_REGISTRY.md and BLOCKERS.md.
 
-FR-08 child branch feat/fr08-local-report; report v0.1 schema, HTML escaping, no raw identifiers, diagnostic precedence, explicit NOT_EVALUATED. Internal review only; exact CI pending.
+FR-08 child branch feat/fr08-local-report; report v0.1 schema, HTML escaping, no raw identifiers, diagnostic precedence, explicit NOT_EVALUATED. Code revision 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9: 39 package, 17 replay, 20 MCP test methods passed in GitHub Actions jobs. Internal review only. Checkpoint-only revision CI pending.

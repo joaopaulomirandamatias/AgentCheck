@@ -10,4 +10,4 @@ Current approved direction: conditional experimental GO, local-first. Historical
 | AC-13 / G3 #6 | Pending human/customer participation | Interviews, trials, repeat CI and willingness-to-pay evidence |
 | AC-14 / G4 #7 | Pending G2/G3, licensing and release review | Product vs control pack vs stop; no commercial release by default |
 
-Local product extensions: FR-08 per-control diagnostic coverage and offline HTML/JSON report implemented, CI pending; stable bundle/retest, bounded mock runner and human-approval/argument controls after reviewed specifications. SaaS/cloud and production deployment gated; no unauthorized spend or merge.
+Local product extensions: FR-08 per-control diagnostic coverage and offline HTML/JSON report implemented, code CI verified; stable bundle/retest, bounded mock runner and human-approval/argument controls after reviewed specifications. SaaS/cloud and production deployment gated; no unauthorized spend or merge.

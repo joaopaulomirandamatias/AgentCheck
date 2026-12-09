@@ -24,3 +24,5 @@ Append-only checkpoints; older cycle evidence remains in docs/research/ and docs
 ## 2026-12-09 — checkpoint 17 (implementation)
 - Checkpoint 16 head ca0fb0f336dc9e78c2beedb56e4cb6406f4678ea passed all three applicable workflows. Acquired cooperative lease using expected-head update; isolated FR-08 child branch. Other automation state lookup unavailable; lease was released before acquisition. No overlapping cooperative owner observed.
 - Implemented report v0.1 schema, JSON/HTML renderer, CLI, conservative coverage, unknown diagnostic handling and regression tests. Internal review: no raw IDs/arguments, static escaped HTML/CSP, no output file writes, no network, preserve verdict precedence. No positive credit on incomplete/failed runs; no independent review. Exact CI pending.
+
+- Checkpoint 17 evidence: draft PR #11 code head 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9: package 39 methods (10 new), replay 17, MCP 20 all passed in completed jobs. No local execution claimed. See evidence registry. Next eligible FR-05 argument/approval binding, with versioned design and compatibility tests; no merge, no release, no gate closure. Checkpoint-only CI pending.

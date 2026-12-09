@@ -36,3 +36,8 @@ No formal ACS profile claim; internal metadata checks only. Subsequent checkpoin
 
 ## Checkpoint 17
 E-014: source ca0fb0f336dc9e78c2beedb56e4cb6406f4678ea, three applicable workflows completed successfully: [package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355850811), [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355850784), [MCP](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355851885). Report implementation tests pending exact revision CI; no local run claimed.
+
+| E-015 | 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9 | python -m unittest discover -s tests -p 'test_*.py' -v: 39 methods OK (10 new report methods), 1.097s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48364802748/job/148520769890) |
+| E-016 | 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9 | python -m unittest discover -s spikes/replay -p 'test_*.py' -v: 17 methods OK, 0.003s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48364802738/job/148520769882) |
+| E-017 | 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9 | python -m unittest discover -s spikes/mcp_lab -p 'test_*.py' -v: 20 methods OK, 13.252s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48364802639/job/148520769601) |
+All three jobs completed successfully, source head verified via workflow metadata; PR may use a merge ref. Not an independent audit. Checkpoint-only CI pending.
