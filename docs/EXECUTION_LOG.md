@@ -20,3 +20,9 @@ Append-only checkpoints; older cycle evidence remains in docs/research/ and docs
 - Next eligible: FR-08 local structured per-control evidence and escaped HTML reporting after current CI; AGT wheel blocker remains. No merge, release or cloud.
 
 - Checkpoint 16 evidence: PR #10 code head 2a9c843d115a766cd8265bbc933ef09657c7e03a: package 0.1.0a3 installed; 29 package methods, 17 replay methods, 20 MCP methods all passed. Mapping source tag remains unverified; tests confirm internal metadata consistency only. Issues #2/#3/#5 and PR #1 received progress comments. Next eligible task FR-08 local JSON/HTML reporting, explicit per-control coverage. Hourly continuation configured; no merge, deployment, license or package release. This documentation-only checkpoint requires its own applicable CI.
+
+## 2026-12-09 — checkpoint 17 (implementation)
+- Checkpoint 16 head ca0fb0f336dc9e78c2beedb56e4cb6406f4678ea passed all three applicable workflows. Acquired cooperative lease using expected-head update; isolated FR-08 child branch. Other automation state lookup unavailable; lease was released before acquisition. No overlapping cooperative owner observed.
+- Implemented report v0.1 schema, JSON/HTML renderer, CLI, conservative coverage, unknown diagnostic handling and regression tests. Internal review: no raw IDs/arguments, static escaped HTML/CSP, no output file writes, no network, preserve verdict precedence. No positive credit on incomplete/failed runs; no independent review. Exact CI pending.
+
+- Checkpoint 17 evidence: draft PR #11 code head 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9: package 39 methods (10 new), replay 17, MCP 20 all passed in completed jobs. No local execution claimed. See evidence registry. Next eligible FR-05 argument/approval binding, with versioned design and compatibility tests; no merge, no release, no gate closure. Checkpoint-only CI pending.

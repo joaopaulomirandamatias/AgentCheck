@@ -13,3 +13,7 @@ When blocked, continue other eligible local tasks; never reinterpret a failed or
 - AC-12: published OWASP ACS profile/trace pages identify 0.1.6; exact Git tag SHA was not verified and substantive standards mapping needs independent review. No profile claim.
 
 Checkpoint 16: AC-12 package tests passed; source tag verification/independent standards review still open. AGT failure on foundation is not resolved by child PRs' green applicable workflows. No cloud, production or merge authority.
+
+Checkpoint 17: other automation run status lookup returned action unavailable; cooperative lease acquisition succeeded against released head. No absolute mutual exclusion. FR-08 report is a diagnostic subset; raw evidence attribution, retest bundle and independent provenance remain incomplete. No G0/G1 closure.
+
+FR-08 code CI verified; aggregate PASS is run-scoped, and no per-operation evidence references, signed provenance or retest bundle are provided. Independent security/standards review and AGT blocker unchanged.
