@@ -28,3 +28,6 @@ Proceed if technical evidence and native competitor comparison show incremental 
 
 ## Cycle 4 implementation
 AC-09 replay v0.2 implements typed envelope checks, required inventory, explicit completion flag, diagnostic gaps and violation precedence. See [local evidence](../research/g0-v02-evidence.md). CI and independent review remain pending. Do not start hosted work or close issue #2 yet.
+
+## Cycle 5
+Previous v0.2 CI verified green twice. v0.3 adds separate trusted fixture and explicit terminal stream digests, eight tests; see [review](../research/g0-v03-review.md). New revision CI and independent review pending. G0 remains open.
