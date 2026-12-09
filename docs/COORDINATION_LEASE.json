@@ -1,9 +1,13 @@
 {
   "version": 1,
   "owner": "cycle-14-ac09-initial",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-09T16:42:10Z",
   "expires_at": "2026-12-09T17:15:00Z",
   "task": "AC-09",
-  "base_sha": "58d9a42fedb8d257a6f81caaebbeeb5de8254619"
+  "base_sha": "58d9a42fedb8d257a6f81caaebbeeb5de8254619",
+  "released_at": "2026-12-09T16:58:01Z",
+  "checkpoint_sha": "ca0fb0f336dc9e78c2beedb56e4cb6406f4678ea",
+  "checkpoint_branch": "feat/ac12-acs-mapping",
+  "checkpoint_pr": 10
 }
