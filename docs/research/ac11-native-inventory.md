@@ -1,0 +1,9 @@
+# AC-11 native decision-inventory component (checkpoint 24)
+
+Distinct from the prior effect allowlist trial: native declarative JSON Schema checks the inventory of well-shaped decision rows against each trusted fixture, without custom verdict logic. Exact cardinality plus contains for every expected operation implies exactly one row per expected operation, in any order. The schema is generated from the trusted expected operation IDs, not the full expected verdict or observed rows. The frozen corpus and historical comparators remain untouched.
+
+Predeclared acceptance: 24 unchanged cases; 16 component accepts and 8 component rejects (T06, T12, T13, T15, T16, V04, V05, V06); zero errors; exact result inventory and payload type identity; no full native governance verdicts. Component rejection does not establish an actual violation. Passing this component does not establish valid decisions, effect correlation, completion, logical ordering, integrity or provenance. T04 passes the inventory despite a forbidden-by-decision effect. Native comparator grade is read from export; unit tests of schemas and synthetic exports are not competitor evidence.
+
+Pinned comparator Promptfoo 0.127.0, Node 24.15.0, no custom native grader, no model/API calls, echo only, sharing disabled. Measure setup and harness LOC; npm transitive dependencies not locked. No runtime AgentCheck change or new dependency. Internal review only. Exact CI pending.
+
+Run: python3 experiments/ac11-inventory/trial.py generate inventory-results/config.json; native Promptfoo eval as in workflow; python3 experiments/ac11-inventory/trial.py collect inventory-results/raw.json. Schema dialect candidate Draft 7; actual pinned native compatibility must be verified from CI. Do not alter expectations or frozen inputs to force agreement.

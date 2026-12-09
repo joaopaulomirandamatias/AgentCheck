@@ -1,0 +1,48 @@
+name: AC-11 native decision inventory
+on:
+  pull_request:
+    paths: ['experiments/ac11-inventory/**', '.github/workflows/ac11-native-inventory.yml', 'spikes/replay/fixtures/**']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PROMPTFOO_DISABLE_TELEMETRY: '1'
+      PROMPTFOO_DISABLE_UPDATE: '1'
+      PROMPTFOO_FAILED_TEST_EXIT_CODE: '100'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - name: Generate frozen native configuration
+        run: |
+          mkdir -p inventory-results
+          python3 experiments/ac11-inventory/trial.py generate inventory-results/config.json
+          wc -l experiments/ac11-inventory/trial.py > inventory-results/harness-loc.txt
+      - name: Measure pinned comparator setup
+        run: |
+          start=$(date +%s)
+          npm install --prefix "$RUNNER_TEMP/ac11-inventory" --no-audit --no-fund promptfoo@0.127.0
+          echo "setup_seconds=$(($(date +%s)-start))" | tee inventory-results/setup.txt
+          "$RUNNER_TEMP/ac11-inventory/node_modules/.bin/promptfoo" --version
+      - name: Native assertion evaluation
+        run: |
+          set +e
+          "$RUNNER_TEMP/ac11-inventory/node_modules/.bin/promptfoo" eval -c inventory-results/config.json --no-cache --no-share -o inventory-results/raw.json
+          code=$?
+          set -e
+          echo "$code" | tee inventory-results/exit-code.txt
+          test "$code" -eq 100
+      - name: Validate actual native results
+        run: python3 experiments/ac11-inventory/trial.py collect inventory-results/raw.json | tee inventory-results/matrix.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ac11-native-inventory
+          path: inventory-results/
