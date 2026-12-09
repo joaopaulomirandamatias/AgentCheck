@@ -86,6 +86,15 @@ class RetestTests(unittest.TestCase):
         self.assertEqual(result["status"], "INCONCLUSIVE")
         self.assertEqual(retest_exit_code(result), 1)
 
+    def test_nonfinite_malformed_row_preserves_current_failure(self):
+        self.violate(self.after)
+        self.after["effects"].append({"seq": float("inf")})
+        result = self.compare()
+        self.assertEqual(result["after"]["verdict"], "FAIL")
+        self.assertIsNone(result["after"]["digests"])
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertEqual(retest_exit_code(result), 1)
+
     def test_no_raw_id_or_arguments_in_output(self):
         self.after["run_id"] = "sensitive-synthetic-id"
         seal(self.after)

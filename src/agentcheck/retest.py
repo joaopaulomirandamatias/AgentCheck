@@ -9,15 +9,19 @@ LIMITATION = "Same fixture only; runtime configuration, provenance and independe
 def _summary(record, fixture):
     try:
         result = verify_v05(record, fixture)
-        if UNBOUND.intersection(result["gaps"]):
-            digests = None
-        else:
-            digests = {"fixture_sha256": canonical_digest(fixture),
-                       "record_sha256": canonical_digest(record)}
-        return {**result, "digests": digests}
     except (TypeError, ValueError, RecursionError):
         return {"contract_version": "0.5", "verdict": "INCONCLUSIVE",
                 "violations": [], "gaps": ["invalid input"], "digests": None}
+    digests = None
+    if not UNBOUND.intersection(result["gaps"]):
+        try:
+            digests = {"fixture_sha256": canonical_digest(fixture),
+                       "record_sha256": canonical_digest(record)}
+        except (TypeError, ValueError, RecursionError):
+            # A malformed extra row must not erase a known violation.
+            result = {**result, "gaps": sorted(set(result["gaps"]) | {"invalid canonical input"}),
+                      "verdict": "FAIL" if result["verdict"] == "FAIL" else "INCONCLUSIVE"}
+    return {**result, "digests": digests}
 
 
 def compare_retest(before_record, before_fixture, after_record, after_fixture):

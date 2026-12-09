@@ -29,3 +29,5 @@ Append-only checkpoints; older cycle evidence remains in docs/research/ and docs
 
 ## 2026-12-09 — checkpoint 18
 - Observed three successful workflows for FR-08 checkpoint head 49d2fc05d4d2950a2e16a112c3a965d6be7d89bf. Acquired cooperative lease by expected-head update. Chose narrow FR-11 slice because FR-05 approval/argument semantics have no reviewed versioned specification. Recompute both records, require bound same fixture and distinct run IDs, reject positive comparisons with gaps; preserve current FAIL exit code. Internal review only, no local tests claimed. New exact CI pending.
+
+- Internal follow-up review identified canonical serialization could erase a valid FAIL if another malformed row contained a non-finite value. Preserve verifier diagnostic, omit digests, add gap and regression test; 12 new retest methods total. CI pending exact revised head.
