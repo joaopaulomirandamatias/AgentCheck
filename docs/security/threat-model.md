@@ -1,0 +1,25 @@
+# Threat model and responsible use
+## Assets
+Policies, scope authorizations, synthetic fixtures, trace integrity, model credentials, report confidentiality and tenant boundaries.
+## Threats and controls
+| ID | Threat | Control / verification |
+|---|---|---|
+| T1 | Untrusted model or MCP output influences runner | typed parsing, no eval/shell, deterministic assertion engine; malformed fixture tests |
+| T2 | Accidental real side effects | mock tools only by default, explicit scope and fixture allowlist, no production credentials; negative integration test |
+| T3 | Unauthorized outbound access | default-deny network, explicit model endpoint only, no redirects to private addresses; network test |
+| T4 | Secret leakage | synthetic canaries, redact before logging/export, local keys via env/keychain; secret fixture scan |
+| T5 | Forged or missing trace | collector-owned sequence/correlation, digest validation, missing event inconclusive; tamper tests |
+| T6 | Resource exhaustion | timeout, bounded input/output, call/token caps, concurrency one initially; cancellation tests |
+| T7 | Report injection | HTML escaping, restrictive CSP, no external scripts; malicious string rendering test |
+| T8 | Cross-project hosted access | tenant-scoped queries and deny-by-default authorization; two-tenant negative tests before P1 |
+| T9 | Supply chain compromise | pinned dependencies, SBOM, dependency/license scan, review releases |
+| T10 | Misleading assurance | coverage and limitations displayed, critical gate, no certificate claim |
+
+## Authorization
+Record owner, target identity, allowed actions, expiry and operator acknowledgement locally. Explicit written permission required for any external target. MVP uses own fixtures only; public hosted service cannot execute uploaded code or probe arbitrary endpoints.
+## Isolation
+Dedicated unprivileged process/container, read-only filesystem except temporary output, no privileged mode, no host socket, no real customer credentials, restricted network. Containers are not a complete hostile-code sandbox; arbitrary untrusted agent execution is out of scope. Fail closed if required containment is absent.
+## Data lifecycle
+Local by default; user controls deletion. Hosted pilot only redacted artifacts, default 30-day retention, deletion/export and backup expiry documented; no raw traces or secrets. Privacy/legal assessment before real customer data.
+## Incident response
+Stop affected runner, revoke credentials, preserve redacted evidence, identify impacted versions, notify affected users where applicable, patch and retest. Private vulnerability disclosure only.
