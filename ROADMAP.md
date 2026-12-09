@@ -1,0 +1,13 @@
+# AgentCheck — executable roadmap
+Current approved direction: conditional experimental GO, local-first. Historical broader product epics remain design proposals. This roadmap and docs/NEXT_ACTION.md supersede stale planning statements; issues and verified evidence determine status.
+
+| Task / gate | Status | Acceptance / dependency |
+|---|---|---|
+| AC-09 / G0 #2 | Internal implementation + initial v0.5 CI verified; independent review pending | Versioned contracts, bounded parsing, fixture binding, no empty-trace PASS, deterministic precedence, exact CI and independent review |
+| AC-10 / G1 #3 | Nine historical MCP integration tests green; v0.5 migration next | Real stdio transport, trusted synthetic resource observer, correlation/temporal/timeout tests, documented trust limits |
+| AC-11 / G2 #4 | Partial; AGT SDK blocked | 24/24 custom-rule parity for AgentCheck, Inspect and Promptfoo; native-only coverage, independent corpus, measured setup/LOC and AGT decision subset unresolved |
+| AC-12 #5 | Eligible independent documentation | Versioned OWASP ACS subset mapping and separate Microsoft specification; no compliance claim |
+| AC-13 / G3 #6 | Pending human/customer participation | Interviews, trials, repeat CI and willingness-to-pay evidence |
+| AC-14 / G4 #7 | Pending G2/G3, licensing and release review | Product vs control pack vs stop; no commercial release by default |
+
+Local product extensions: per-control findings with explicit coverage, offline HTML report, stable bundle/retest, bounded mock runner and human-approval/argument controls after reviewed specifications. SaaS/cloud and production deployment gated; no unauthorized spend or merge.

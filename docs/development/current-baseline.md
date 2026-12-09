@@ -55,3 +55,6 @@ Previous eight workflows passed, AGT workflow failed before jobs. Original and e
 
 ## Cycle 13
 24/24 confirmed for all three custom-rule implementations. AGT blocked at unavailable SDK wheel. Experimental package and control catalog added; package CI pending. See [cycle 13](../research/benchmark-cycle13.md) and [Control Pack](../product/control-pack.md). No commercial release or gate closure.
+
+## Checkpoint 14 (2026-12-09)
+For current operational status use ../../ROADMAP.md and ../IMPLEMENTATION_STATUS.md, ../NEXT_ACTION.md and ../EVIDENCE_REGISTRY.md. These supersede older statements above. PR #8 is stacked on PR #1; v0.5 initial CI confirmed (24 package,17 replay,9 MCP methods). No gate closed. See coordination protocol before writes.
