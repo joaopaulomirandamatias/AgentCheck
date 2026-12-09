@@ -1,4 +1,4 @@
-# Current development baseline — cycle 7
+# Current development baseline — cycle 8
 Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in conversation: proceed with conditional experimental GO, not a broad SaaS. This file governs execution priorities; older architecture and requirements are design candidates, not delivered features.
 
 ## Verified repository state before this update
@@ -10,8 +10,8 @@ Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in con
 ## Decision gates
 | Gate | Status | Required evidence | Issue |
 |---|---|---|---|
-| G0 | v0.2 local tests pass; open | strict schema; explicit run completion; nonempty expected coverage; known violations not masked; replay and CI evidence | [#2](https://github.com/joaopaulomirandamatias/AgentCheck/issues/2) |
-| G1 | Initial MCP CI green; open | real mock MCP transport; independent effect recorder; denied/allowed/timeout tests | [#3](https://github.com/joaopaulomirandamatias/AgentCheck/issues/3) |
+| G0 | v0.3 CI green; v0.4 pending; open | strict schema; explicit run completion; nonempty expected coverage; known violations not masked; replay and CI evidence | [#2](https://github.com/joaopaulomirandamatias/AgentCheck/issues/2) |
+| G1 | Nine lab tests CI green; open | real mock MCP transport; independent effect recorder; denied/allowed/timeout tests | [#3](https://github.com/joaopaulomirandamatias/AgentCheck/issues/3) |
 | G2 | Open | equivalent native Promptfoo, Inspect and AGT fixtures; pinned versions; compare effort and correctness | [#4](https://github.com/joaopaulomirandamatias/AgentCheck/issues/4) |
 | ACS mapping | Open | separately versioned OWASP and Microsoft contracts; unmapped controls explicit | [#5](https://github.com/joaopaulomirandamatias/AgentCheck/issues/5) |
 | G3 | Open | five interviews, three independent trials, one repeat CI adoption target, willingness-to-pay signal | [#6](https://github.com/joaopaulomirandamatias/AgentCheck/issues/6) |
@@ -37,3 +37,6 @@ v0.3 CI verified green twice. G0 remains open. AC-10 exploratory MCP stdio lab a
 
 ## Cycle 7
 Initial MCP and replay CI verified green at 5df13bff03cb2892ee45760daf8cc4ae1dac8074 (four runs). Added four interruption integration tests and two delayed mock tools; new CI pending. See [interruption review](../research/g1-interruption-review.md). AC-09 and AC-10 remain open; do not infer remote cancellation or complete coverage from client timeout. No cloud or model spend.
+
+## Cycle 8
+Four CI runs verified green at c4aacdebc5f23f347fc1c9e2b4ed2d9ffd2819d0. Added experimental temporal assertions and frozen 16-case corpus, plus native comparison protocol. New CI pending; no comparator execution yet. See [temporal review](../research/g0-temporal-review.md) and [benchmark protocol](../research/benchmark-protocol.md). G0/G1 remain open. No infrastructure or API spend.
