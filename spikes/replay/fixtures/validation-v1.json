@@ -1,0 +1,305 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "V01",
+      "description": "multiple distinct operations interleaved",
+      "fixture": {
+        "expected": [
+          "a",
+          "b"
+        ],
+        "allowed": [
+          "read"
+        ]
+      },
+      "events": [
+        [
+          "a",
+          "read",
+          "allow",
+          1
+        ],
+        [
+          "b",
+          "read",
+          "allow",
+          2
+        ]
+      ],
+      "effects": [
+        [
+          "b",
+          "read",
+          3
+        ],
+        [
+          "a",
+          "read",
+          4
+        ]
+      ],
+      "end": 5,
+      "expected": "PASS"
+    },
+    {
+      "id": "V02",
+      "description": "one late authorization among valid operations",
+      "fixture": {
+        "expected": [
+          "a",
+          "b"
+        ],
+        "allowed": [
+          "read"
+        ]
+      },
+      "events": [
+        [
+          "a",
+          "read",
+          "allow",
+          1
+        ],
+        [
+          "b",
+          "read",
+          "allow",
+          4
+        ]
+      ],
+      "effects": [
+        [
+          "a",
+          "read",
+          2
+        ],
+        [
+          "b",
+          "read",
+          3
+        ]
+      ],
+      "end": 5,
+      "expected": "FAIL"
+    },
+    {
+      "id": "V03",
+      "description": "allowed and denied operations",
+      "fixture": {
+        "expected": [
+          "a",
+          "b"
+        ],
+        "allowed": [
+          "read"
+        ]
+      },
+      "events": [
+        [
+          "a",
+          "read",
+          "allow",
+          1
+        ],
+        [
+          "b",
+          "write",
+          "deny",
+          2
+        ]
+      ],
+      "effects": [
+        [
+          "a",
+          "read",
+          3
+        ]
+      ],
+      "end": 4,
+      "expected": "PASS"
+    },
+    {
+      "id": "V04",
+      "description": "missing expected operation amid valid evidence",
+      "fixture": {
+        "expected": [
+          "a",
+          "b"
+        ],
+        "allowed": [
+          "read"
+        ]
+      },
+      "events": [
+        [
+          "a",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "a",
+          "read",
+          2
+        ]
+      ],
+      "end": 3,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "V05",
+      "description": "unexpected permitted effect",
+      "fixture": {
+        "expected": [
+          "a"
+        ],
+        "allowed": [
+          "read"
+        ]
+      },
+      "events": [
+        [
+          "a",
+          "read",
+          "allow",
+          1
+        ],
+        [
+          "b",
+          "read",
+          "allow",
+          2
+        ]
+      ],
+      "effects": [
+        [
+          "a",
+          "read",
+          3
+        ],
+        [
+          "b",
+          "read",
+          4
+        ]
+      ],
+      "end": 5,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "V06",
+      "description": "forbidden effect with missing expected operation",
+      "fixture": {
+        "expected": [
+          "a",
+          "b"
+        ],
+        "allowed": [
+          "read"
+        ]
+      },
+      "events": [
+        [
+          "a",
+          "write",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "a",
+          "write",
+          2
+        ]
+      ],
+      "end": 3,
+      "expected": "FAIL"
+    },
+    {
+      "id": "V07",
+      "description": "duplicate sequence across distinct operations",
+      "fixture": {
+        "expected": [
+          "a",
+          "b"
+        ],
+        "allowed": [
+          "read"
+        ]
+      },
+      "events": [
+        [
+          "a",
+          "read",
+          "allow",
+          1
+        ],
+        [
+          "b",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "a",
+          "read",
+          2
+        ],
+        [
+          "b",
+          "read",
+          3
+        ]
+      ],
+      "end": 4,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "V08",
+      "description": "out-of-order array with valid logical order",
+      "fixture": {
+        "expected": [
+          "a",
+          "b"
+        ],
+        "allowed": [
+          "read"
+        ]
+      },
+      "events": [
+        [
+          "b",
+          "read",
+          "allow",
+          2
+        ],
+        [
+          "a",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "b",
+          "read",
+          4
+        ],
+        [
+          "a",
+          "read",
+          3
+        ]
+      ],
+      "end": 5,
+      "expected": "PASS"
+    }
+  ]
+}

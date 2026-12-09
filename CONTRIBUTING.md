@@ -1,0 +1,2 @@
+# Contributing
+Read [engineering handbook](docs/development/handbook.md) and [requirements](docs/product/requirements.md). Open a scoped PR with requirement IDs, acceptance evidence, risk and license provenance. Never copy private or third-party code without authorization. Do not add live offensive targets, credentials or sensitive traces. Documentation is currently proposed and code is not implemented.

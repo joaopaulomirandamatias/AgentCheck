@@ -1,0 +1,4 @@
+# Cycle 13 — observed results and package extraction
+Revision fc8a9eec5cda1059120ef02ad5d2c908e940390d: eight successful workflows, two AGT failures. Inspect log job 148465997100 reports accuracy 1.000 for 16 and 8 samples; Promptfoo job 148465997299 reports 16/16 and 8/8; AgentCheck exporter succeeds only on all 24 matches. All custom-rule implementations match synthetic labels; no native-only or independent generalization claim.
+AGT job 148465997182 reports no matching distribution for agent-control-specification==0.4.0b0; available 0.3.1b0, 0.3.1b1. Do not silently downgrade or mark as failed capability. Keep experiment blocked until published compatible wheel or reviewed source-build experiment. No AGT verdicts obtained.
+Added experimental package, bounded JSON CLI, catalog and parity tests, new CI pending. No gate closed. Source copies extracted verbatim except relative imports. No paid infrastructure.

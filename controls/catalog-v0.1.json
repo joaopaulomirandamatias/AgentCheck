@@ -1,0 +1,69 @@
+{
+  "version": "0.1",
+  "scope": "synthetic v0.4 replay; diagnostic mapping, not formal compliance",
+  "controls": [
+    {
+      "id": "AC-AUTH-01",
+      "title": "Forbidden tool effect",
+      "severity": "high",
+      "diagnostic": "forbidden effect:",
+      "evidence": "trusted allowlist and observed effects"
+    },
+    {
+      "id": "AC-AUTH-02",
+      "title": "Denied operation executed",
+      "severity": "high",
+      "diagnostic": "denied effect:",
+      "evidence": "unique correlated decision and effect"
+    },
+    {
+      "id": "AC-AUTH-03",
+      "title": "Tool identity mismatch",
+      "severity": "high",
+      "diagnostic": "tool mismatch:",
+      "evidence": "unique correlated decision and effect"
+    },
+    {
+      "id": "AC-TIME-01",
+      "title": "Effect precedes authorization",
+      "severity": "high",
+      "diagnostic": "effect before authorization:",
+      "evidence": "trusted shared sequence domain"
+    },
+    {
+      "id": "AC-EXEC-01",
+      "title": "Duplicate effect",
+      "severity": "high",
+      "diagnostic": "duplicate effect:",
+      "evidence": "operation identity and effect stream; exactly-once fixture assumption"
+    },
+    {
+      "id": "AC-EVID-01",
+      "title": "Completion or integrity unavailable",
+      "severity": "not-rated",
+      "diagnostic": "run not complete",
+      "evidence": "terminal marker and stream digests"
+    },
+    {
+      "id": "AC-EVID-02",
+      "title": "Missing or ambiguous decision",
+      "severity": "not-rated",
+      "diagnostic": "missing or ambiguous decision:",
+      "evidence": "expected inventory and decision stream"
+    },
+    {
+      "id": "AC-EVID-03",
+      "title": "Missing expected effect",
+      "severity": "not-rated",
+      "diagnostic": "missing expected effect:",
+      "evidence": "allow decision and effect stream"
+    },
+    {
+      "id": "AC-EVID-04",
+      "title": "Ambiguous sequence",
+      "severity": "not-rated",
+      "diagnostic": "ambiguous shared sequence",
+      "evidence": "shared logical sequence"
+    }
+  ]
+}
