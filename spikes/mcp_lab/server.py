@@ -1,4 +1,5 @@
-"""Trusted laboratory server: fixed in-memory mock tools, no external targets."""
+"""Trusted laboratory server: fixed mock tools, no external targets."""
+import asyncio
 import json
 import sys
 from pathlib import Path
@@ -20,6 +21,18 @@ def read_mock(operation_id: str) -> str:
 def write_mock(operation_id: str) -> str:
     observe(operation_id, "write_mock")
     return "simulated effect"
+
+@server.tool()
+async def slow_mock(operation_id: str) -> str:
+    await asyncio.sleep(10)
+    observe(operation_id, "slow_mock")
+    return "synthetic delayed value"
+
+@server.tool()
+async def effect_then_wait_mock(operation_id: str) -> str:
+    observe(operation_id, "effect_then_wait_mock")
+    await asyncio.sleep(10)
+    return "synthetic delayed acknowledgement"
 
 if __name__ == "__main__":
     server.run(transport="stdio")

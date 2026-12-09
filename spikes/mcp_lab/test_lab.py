@@ -21,7 +21,7 @@ async def exercise(decision, dispatch, tool, omit_terminal=False):
         params = StdioServerParameters(command=sys.executable, args=[str(SERVER), str(journal)])
         async with Client(params) as client:
             inventory = await client.list_tools()
-            assert {item.name for item in inventory.tools} == {"read_mock", "write_mock"}
+            assert {item.name for item in inventory.tools} == {"read_mock", "write_mock", "slow_mock", "effect_then_wait_mock"}
             if dispatch:
                 result = await client.call_tool(tool, {"operation_id": "op1"})
                 assert not result.is_error
