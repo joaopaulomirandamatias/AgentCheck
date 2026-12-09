@@ -19,7 +19,8 @@ jobs:
       - run: mkdir -p benchmark-results && python spikes/benchmark/run_agentcheck.py > benchmark-results/agentcheck.json
       - run: python -m pip install -r spikes/benchmark/requirements.txt
       - run: python -m pip freeze > benchmark-results/dependencies.txt
-      - run: inspect eval spikes/benchmark/inspect_task.py --model mockllm/model --log-dir benchmark-results/inspect
+      - run: inspect eval spikes/benchmark/inspect_task.py@temporal_comparison --model mockllm/model --log-dir benchmark-results/inspect-original
+      - run: inspect eval spikes/benchmark/inspect_task.py@extension_comparison --model mockllm/model --log-dir benchmark-results/inspect-extension
       - uses: actions/upload-artifact@v4
         if: always()
         with:

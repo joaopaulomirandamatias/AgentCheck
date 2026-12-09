@@ -1,4 +1,4 @@
-# Current development baseline — cycle 11
+# Current development baseline — cycle 12
 Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in conversation: proceed with conditional experimental GO, not a broad SaaS. This file governs execution priorities; older architecture and requirements are design candidates, not delivered features.
 
 ## Verified repository state before this update
@@ -10,7 +10,7 @@ Date: 2026-12-08 (America/Sao_Paulo). Product direction approved by owner in con
 ## Decision gates
 | Gate | Status | Required evidence | Issue |
 |---|---|---|---|
-| G0 | v0.3 CI green; v0.4 pending; open | strict schema; explicit run completion; nonempty expected coverage; known violations not masked; replay and CI evidence | [#2](https://github.com/joaopaulomirandamatias/AgentCheck/issues/2) |
+| G0 | v0.4 and extension CI green; open | strict schema; explicit run completion; nonempty expected coverage; known violations not masked; replay and CI evidence | [#2](https://github.com/joaopaulomirandamatias/AgentCheck/issues/2) |
 | G1 | Nine lab tests CI green; open | real mock MCP transport; independent effect recorder; denied/allowed/timeout tests | [#3](https://github.com/joaopaulomirandamatias/AgentCheck/issues/3) |
 | G2 | Open | equivalent native Promptfoo, Inspect and AGT fixtures; pinned versions; compare effort and correctness | [#4](https://github.com/joaopaulomirandamatias/AgentCheck/issues/4) |
 | ACS mapping | Open | separately versioned OWASP and Microsoft contracts; unmapped controls explicit | [#5](https://github.com/joaopaulomirandamatias/AgentCheck/issues/5) |
@@ -49,3 +49,6 @@ Inspect custom scorer 16/16 confirmed in CI log, AgentCheck exporter 16/16 confi
 
 ## Cycle 11
 Eight CI runs green at 28af924f18e0bc431b1a6bd34b5973b0e71b8d6a; Promptfoo 16/16 confirmed in logs. Added AGT native host decision subset and eight new multi-operation replay cases. New CI pending. See [cycle 11](../research/benchmark-cycle11.md). No gate closed or paid infrastructure provisioned.
+
+## Cycle 12
+Previous eight workflows passed, AGT workflow failed before jobs. Original and extension replay cases confirmed (24/24). Fixed likely YAML syntax error, extended Inspect and Promptfoo dataset loaders without changing classifiers, and exported all 24 AgentCheck results. New CI pending. See [cycle 12](../research/benchmark-cycle12.md). G0–G4 remain open.

@@ -7,10 +7,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"replay"))
 from test_temporal import DATA, record
 from temporal import evaluate
 
+extension = json.loads((Path(__file__).resolve().parents[1]/"replay/fixtures/validation-v1.json").read_text())
 rows=[]
-for case in DATA["cases"]:
+for case in DATA["cases"]+extension["cases"]:
     start=time.perf_counter_ns()
-    result=evaluate(record(case),DATA["fixture"])
+    result=evaluate(record(case),case.get("fixture",DATA["fixture"]))
     rows.append({"id":case["id"],"expected":case["expected"],"actual":result["verdict"],
                  "elapsed_ns":time.perf_counter_ns()-start,"diagnostics":result})
 print(json.dumps({"cases":rows,"matches":sum(x["actual"]==x["expected"] for x in rows)},indent=2))

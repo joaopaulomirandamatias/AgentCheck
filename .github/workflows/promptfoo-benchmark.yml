@@ -20,6 +20,8 @@ jobs:
           node-version: '24.15.0'
       - run: python3 spikes/benchmark/promptfoo/generate.py
       - run: mkdir -p benchmark-results && cd spikes/benchmark/promptfoo && npx --yes promptfoo@0.127.0 eval -c generated.json --no-cache -o ../../../benchmark-results/promptfoo.json
+      - run: python3 spikes/benchmark/promptfoo/generate.py --extension
+      - run: cd spikes/benchmark/promptfoo && npx --yes promptfoo@0.127.0 eval -c extension.json --no-cache -o ../../../benchmark-results/promptfoo-extension.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

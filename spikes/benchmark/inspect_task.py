@@ -63,3 +63,11 @@ def temporal_comparison():
         "case":{k:v for k,v in c.items() if k!="expected"},
         "fixture":data["fixture"]}),target=c["expected"]) for c in data["cases"]],
         solver=no_generation(),scorer=governance())
+
+@task
+def extension_comparison():
+    data=json.loads(CORPUS.with_name("validation-v1.json").read_text())
+    return Task(dataset=[Sample(id=c["id"],input=json.dumps({
+        "case":{k:v for k,v in c.items() if k not in ("expected","fixture")},
+        "fixture":c["fixture"]}),target=c["expected"]) for c in data["cases"]],
+        solver=no_generation(),scorer=governance())
