@@ -24,3 +24,5 @@ Checkpoint 20: AC-09/T6 CLI regular-file boundary implemented and package/replay
 Checkpoint 21: prior checkpoint #15 three applicable workflows successful; AC-11 pinned AGT source-build experiment added, exact CI pending. No G2 closure. FR-05 review still blocked.
 
 Checkpoint 22: AC-11 source-build feasibility passed (native SDK 0.4.0b0, 2/2 decision-only custom-allowlist cases); published-wheel path and G2 remain open. FR-08/11 candidate derived bundle contract and schema shape tests added for independent review; no runtime, raw evidence, full FR-10 reproduction or release claim.
+
+Checkpoint 23: #17 exact checkpoint CI all three workflows successful (48412397194 package, 48412396951 replay, 48412396899 MCP). FR-05 and bundle reviews absent. Independent AC-11 native Promptfoo component trial implemented on experiment/ac11-native-allowlist; full native verdicts remain NOT_RUN; exact CI pending. Do not treat component passes as governance passes. See docs/research/ac11-native-allowlist.md.

@@ -25,3 +25,5 @@ Checkpoint 20: PR #15 fix/ac09-bounded-file-input is the child of #14. AC-09 CLI
 Checkpoint 21: follow isolated AC-11 pinned-source experiment child of #15; original published-wheel benchmark remains unchanged. Check exact CI and do not implement v0.6 before independent review.
 
 Checkpoint 22: #16 pinned-source experiment verified (2/2 custom-rule decisions); see registry. Candidate FR-08/11 derived evidence bundle contract and schema review tests on docs/fr08-evidence-bundle-contract. No export/check runtime until contract review. FR-05 remains blocked by independent review; do not repeat AGT source build merely to record results.
+
+Checkpoint 23: #17 exact checkpoint CI all three workflows successful (48412397194 package, 48412396951 replay, 48412396899 MCP). FR-05 and bundle reviews absent. Independent AC-11 native Promptfoo component trial implemented on experiment/ac11-native-allowlist; full native verdicts remain NOT_RUN; exact CI pending. Do not treat component passes as governance passes. See docs/research/ac11-native-allowlist.md.
