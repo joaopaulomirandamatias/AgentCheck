@@ -86,6 +86,16 @@ class RetestTests(unittest.TestCase):
         self.assertEqual(result["status"], "INCONCLUSIVE")
         self.assertEqual(retest_exit_code(result), 1)
 
+    def test_ambiguous_current_policy_violation_still_exits_one(self):
+        self.after["decisions"].append({"op":"a","tool":"read","decision":"deny","seq":4})
+        seal(self.after)
+        result = self.compare()
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertEqual(result["after"]["verdict"], "FAIL")
+        self.assertIn("AC-POL-01", result["after"]["violations"])
+        self.assertIn("AC-EVID-02", result["after"]["gaps"])
+        self.assertEqual(retest_exit_code(result), 1)
+
     def test_nonfinite_malformed_row_preserves_current_failure(self):
         self.violate(self.after)
         self.after["effects"].append({"seq": float("inf")})
