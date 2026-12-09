@@ -1,9 +1,40 @@
 {
   "version": 1,
   "owner": "cycle-21-agt-source-feasibility-20261209T204501Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-09T20:45:01Z",
   "expires_at": "2026-12-09T21:15:01Z",
   "task": "AC-11 pinned AGT source-build feasibility",
-  "base_sha": "c01dced8db47554d09ebf7679086f4d55b28c013"
+  "base_sha": "c01dced8db47554d09ebf7679086f4d55b28c013",
+  "released_at": "2026-12-09T20:50:20Z",
+  "checkpoint_sha": "ab93d498cc9faa02f09a6a57dfd4af5f4afdacdf",
+  "checkpoint_branch": "experiment/ac11-agt-pinned-source",
+  "checkpoint_pr": 16,
+  "observed_ci": {
+    "package": {
+      "run_id": 48401872153,
+      "job_id": 148653495449,
+      "tests": 64,
+      "conclusion": "success"
+    },
+    "replay": {
+      "run_id": 48401872071,
+      "job_id": 148653494522,
+      "tests": 17,
+      "conclusion": "success"
+    },
+    "mcp": {
+      "run_id": 48401871967,
+      "job_id": 148653493765,
+      "tests": 20,
+      "conclusion": "success"
+    },
+    "agt_source": {
+      "run_id": 48401872477,
+      "job_id": 148653493981,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  },
+  "next_action": "Inspect source-build final job logs and artifacts; record exact outcome in evidence registry; do not repeat the build or downgrade SDK without evidence; if blocked, proceed to evidence bundle design."
 }
