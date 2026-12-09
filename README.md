@@ -47,3 +47,6 @@ MCP and competitor experiments have separate dependencies and workflows. No requ
 
 ## Responsible use and license
 Authorized synthetic fixtures only; no production side effects, real secrets or unrestricted network access. Passing tests do not prove absence of vulnerabilities. Public visibility is not a license grant; licensing decision remains pending. No private or third-party source redistribution without permission.
+
+## Fixture-scoped retest
+`agentcheck retest --before-fixture f.json --before-record old.json --after-fixture f.json --after-record new.json` compares distinct v0.5 runs with identical bound fixture content. Configuration equivalence is not established; see [experimental contract](docs/architecture/retest-v01.md).

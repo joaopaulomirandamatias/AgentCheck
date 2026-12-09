@@ -1,2 +1,5 @@
 # Next action — checkpoint 17 (verified code)
 Resume from latest open draft PR #11 feat/fr08-local-report -> #10 -> #9 -> #8 -> #1. Check live head and lease. Verify latest checkpoint-only CI; FR-08 source 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9 passed 39 package, 17 replay, 20 MCP methods. Next eligible local slice: FR-05 approval/argument-binding versioned contract and deterministic tests; preserve v0.5 explicitly and avoid claiming production authorization or full lifecycle. If specification is not ready, work on stable evidence/retest bundle FR-08/11 with reviewed contract. AGT pinned source-build investigation remains separate. Independent reviews, license/merge/release and G2–G4 remain open. Update continuity files and release own lease.
+
+## Checkpoint 18 superseding next action
+Recover feat/fr11-retest child of #11; verify live PR and exact CI; inspect logs, correct failures, then record evidence. Next: propose explicit versioned FR-05 approval/argument contract with missing/late/reused approval and mismatch semantics, preserving v0.5; review before implementation. Stable evidence bundle/configuration equivalence and per-finding lineage remain open.
