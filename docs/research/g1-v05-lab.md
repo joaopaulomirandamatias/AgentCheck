@@ -1,3 +1,6 @@
 # AC-10 exploratory v0.5 resource lab
 Acceptance: real MCP STDIO calls; transactional synthetic resource mutations and shared sequence; parent compares resource counters and journal transitions; no complete seal on interruption or mismatch; v0.5 policy/temporal checks; no real target or model calls. Eleven new integration/observer test methods. Preserve the nine previous MCP tests. Run python -m pip install . && python -m pip install -r spikes/mcp_lab/requirements.txt && python -m unittest discover -s spikes/mcp_lab -p 'test_*.py' -v.
 Internal review: fixed local subprocess/known tools, parameterized SQL, temporary DB, bounded wait/timeout in tests. Test harness remains trusted, same-UID process isolation and fixture provenance are not adversarial security boundaries. SQLite ledger and mock resource could be jointly forged; external audit/provenance and production controls remain out of scope. No native LLM agent, no cancellation/rollback guarantee. No G1 closure. CI result not yet observed at publication.
+
+## Observed evidence
+Source 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7: 20 test methods OK in 9.620s; 11 new and 9 preserved. https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354422771/job/148483555780. Package and replay workflows also succeeded. No independent audit.

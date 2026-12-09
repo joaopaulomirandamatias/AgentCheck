@@ -3,8 +3,8 @@ Current approved direction: conditional experimental GO, local-first. Historical
 
 | Task / gate | Status | Acceptance / dependency |
 |---|---|---|
-| AC-09 / G0 #2 | Internal implementation + initial v0.5 CI verified; independent review pending | Versioned contracts, bounded parsing, fixture binding, no empty-trace PASS, deterministic precedence, exact CI and independent review |
-| AC-10 / G1 #3 | Nine historical MCP integration tests green; v0.5 migration next | Real stdio transport, trusted synthetic resource observer, correlation/temporal/timeout tests, documented trust limits |
+| AC-09 / G0 #2 | v0.5 and consolidated package/demo CI verified; independent review pending | Versioned contracts, bounded parsing, fixture binding, no empty-trace PASS, deterministic precedence, exact CI and independent review |
+| AC-10 / G1 #3 | Resource-backed v0.5 lab CI green (20 methods); provenance and review open | Real stdio, SQLite resource observer and temporal/timeout tests verified; independent provenance and full agent lifecycle pending |
 | AC-11 / G2 #4 | Partial; AGT SDK blocked | 24/24 custom-rule parity for AgentCheck, Inspect and Promptfoo; native-only coverage, independent corpus, measured setup/LOC and AGT decision subset unresolved |
 | AC-12 #5 | Eligible independent documentation | Versioned OWASP ACS subset mapping and separate Microsoft specification; no compliance claim |
 | AC-13 / G3 #6 | Pending human/customer participation | Interviews, trials, repeat CI and willingness-to-pay evidence |
