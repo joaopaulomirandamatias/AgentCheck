@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentCheck experimental report 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_version",
+    "contract_version",
+    "catalog_version",
+    "verdict",
+    "input_error",
+    "unmapped_diagnostic",
+    "digests",
+    "violations",
+    "gaps",
+    "coverage",
+    "controls",
+    "limitations"
+  ],
+  "properties": {
+    "report_version": {
+      "const": "0.1"
+    },
+    "contract_version": {
+      "const": "0.5"
+    },
+    "catalog_version": {
+      "const": "0.2"
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE"
+      ]
+    },
+    "input_error": {
+      "type": "boolean"
+    },
+    "unmapped_diagnostic": {
+      "type": "boolean"
+    },
+    "digests": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fixture_sha256",
+            "record_sha256"
+          ],
+          "properties": {
+            "fixture_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "record_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "violations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^AC-[A-Z]+-[0-9]{2}$"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^AC-[A-Z]+-[0-9]{2}$"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "NOT_EVALUATED"
+      ],
+      "properties": {
+        "PASS": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "FAIL": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "INCONCLUSIVE": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "NOT_EVALUATED": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "evidence_basis",
+          "status",
+          "basis"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AC-[A-Z]+-[0-9]{2}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "not-rated"
+            ]
+          },
+          "evidence_basis": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCONCLUSIVE",
+              "NOT_EVALUATED"
+            ]
+          },
+          "basis": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

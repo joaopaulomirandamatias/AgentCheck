@@ -23,6 +23,10 @@ Expected exit codes: 0 PASS, 1 FAIL, 2 INCONCLUSIVE. Use a new output directory.
 ## Control catalog
 `agentcheck controls` prints the 16-control catalog; `agentcheck controls --mapping` prints the informational OWASP ACS 0.1.6 correspondence and gaps. Neither is a compliance verdict.
 
+## Local reports
+
+`agentcheck report --fixture demo-output/fixture.json --record demo-output/pass.json --format html > report.html` generates a static offline report; use `--format json` for machine-readable coverage. Exit codes follow the verifier. Aggregate PASS does not imply every control was exercised. See [report contract](docs/architecture/report-v01.md).
+
 ## Documentation
 - [Documentation hub](docs/README.md)
 - [Architecture and ADRs](docs/adr/README.md)

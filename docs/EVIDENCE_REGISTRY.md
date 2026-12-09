@@ -33,3 +33,6 @@ AC-12 exact code CI observed below. No independent audit.
 | E-013 | 2a9c843d115a766cd8265bbc933ef09657c7e03a | 17 replay methods OK (0.006s) | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355474756/job/148487363810) |
 | E-014 | 2a9c843d115a766cd8265bbc933ef09657c7e03a | 20 MCP methods OK (12.767s) | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355475361/job/148487366649) |
 No formal ACS profile claim; internal metadata checks only. Subsequent checkpoint-only revision CI not claimed until observed.
+
+## Checkpoint 17
+E-014: source ca0fb0f336dc9e78c2beedb56e4cb6406f4678ea, three applicable workflows completed successfully: [package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355850811), [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355850784), [MCP](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48355851885). Report implementation tests pending exact revision CI; no local run claimed.
