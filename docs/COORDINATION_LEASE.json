@@ -1,13 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-19-approval-design-replay-hardening-20261209T183747Z",
-  "status": "released",
-  "acquired_at": "2026-12-09T18:37:47Z",
-  "expires_at": "2026-12-09T19:07:47Z",
-  "task": "FR-05 design and v0.5 replay hardening",
-  "base_sha": "5d8af4f8cfd27435ff73cb02dd4deefc76908cbf",
-  "released_at": "2026-12-09T18:42:52Z",
-  "checkpoint_sha": "4107a9a7cfe0989e5c070fd4b2c7d335dc3382b8",
-  "checkpoint_branch": "docs/fr05-approval-contract",
-  "checkpoint_pr": 14
+  "owner": "cycle-20-cli-input-hardening-20261209T194048Z",
+  "status": "active",
+  "acquired_at": "2026-12-09T19:40:48Z",
+  "expires_at": "2026-12-09T20:10:48Z",
+  "task": "AC-09 bounded regular-file input hardening",
+  "base_sha": "4107a9a7cfe0989e5c070fd4b2c7d335dc3382b8"
 }
