@@ -31,3 +31,7 @@ PR #14 design checkpoint 4107a9a7cfe0989e5c070fd4b2c7d335dc3382b8: 57 package, 1
 
 ## Checkpoint 21 (2026-12-09)
 #15 checkpoint c01dced8db47554d09ebf7679086f4d55b28c013 package/replay/MCP workflows successful. Separate AGT pinned-source CI experiment implements locked native SDK build and unchanged two-case evaluation; original wheel experiment preserved. Exact CI pending, no verdicts yet. See docs/research/agt-source-build.md.
+
+## Checkpoint 22 (2026-12-09)
+PR #16 source ab93d498cc9faa02f09a6a57dfd4af5f4afdacdf: AGT locked source build and native import/version check succeeded; read expected/actual allow, write expected/actual deny (2/2 custom-allowlist pre-tool decisions). Package 64/64, replay 17/17, MCP 20/20 test methods passed on the same head. Original published wheel remains unavailable; no post-effect parity, independent corpus, transitive audit or G2 closure.
+Candidate bundle v0.1 manifest/schema and shape tests added; runtime export/check not implemented or approved. No source changes to verifier, no new dependency or release. Exact candidate CI pending.

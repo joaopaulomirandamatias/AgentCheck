@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentCheck proposed derived bundle manifest 0.1 (review only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bundle_version",
+    "profile",
+    "generator_version",
+    "source_contract",
+    "contents_are",
+    "authenticity",
+    "replayability",
+    "artifacts"
+  ],
+  "properties": {
+    "bundle_version": {
+      "const": "0.1"
+    },
+    "profile": {
+      "enum": [
+        "report",
+        "retest"
+      ]
+    },
+    "generator_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[0-9][A-Za-z0-9.+-]*$",
+      "not": {
+        "pattern": "[^A-Za-z0-9.+-]"
+      }
+    },
+    "source_contract": {
+      "const": "0.5"
+    },
+    "contents_are": {
+      "const": "derived-report-only"
+    },
+    "authenticity": {
+      "const": "not-established"
+    },
+    "replayability": {
+      "const": "external-inputs-required"
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report.json",
+        "report.html"
+      ],
+      "properties": {
+        "report.json": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sha256",
+            "size_bytes"
+          ],
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            }
+          }
+        },
+        "report.html": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sha256",
+            "size_bytes"
+          ],
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2097152
+            }
+          }
+        },
+        "retest.json": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sha256",
+            "size_bytes"
+          ],
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64,
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "retest"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "artifacts": {
+            "required": [
+              "retest.json"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "artifacts": {
+            "not": {
+              "required": [
+                "retest.json"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

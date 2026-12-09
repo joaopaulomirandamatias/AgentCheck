@@ -22,3 +22,5 @@ Checkpoint 19: FR-11 source and checkpoint CI all three applicable workflows suc
 Checkpoint 20: AC-09/T6 CLI regular-file boundary implemented and package/replay CI green; MCP lab run 48389128701 completed / success; job 148607741110: Ran 20 tests in 16.025s; OK. No schema or verdict changes. FR-05 review remains required. AC-11 pinned source-build investigation and stable evidence bundle remain independent eligible work.
 
 Checkpoint 21: prior checkpoint #15 three applicable workflows successful; AC-11 pinned AGT source-build experiment added, exact CI pending. No G2 closure. FR-05 review still blocked.
+
+Checkpoint 22: AC-11 source-build feasibility passed (native SDK 0.4.0b0, 2/2 decision-only custom-allowlist cases); published-wheel path and G2 remain open. FR-08/11 candidate derived bundle contract and schema shape tests added for independent review; no runtime, raw evidence, full FR-10 reproduction or release claim.

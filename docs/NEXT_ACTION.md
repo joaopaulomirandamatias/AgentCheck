@@ -15,3 +15,6 @@ Recover #15 fix/ac09-bounded-file-input, check exact source/checkpoint CI and le
 
 ## Checkpoint 21 superseding next action
 Recover experiment/ac11-agt-pinned-source child of #15. Inspect exact CI build/evaluation logs. If failed, identify stage and fix only verified build compatibility issues; no classifier changes to force parity. If external registry/build blocker persists, record it and move to stable evidence bundle design under FR-08/10/11. FR-05 independent review remains prerequisite. Do not merge or close G2.
+
+## Checkpoint 22 superseding next action
+Recover docs/fr08-evidence-bundle-contract child of #16; verify exact-head applicable CI and independent review of the candidate bundle contract (filesystem publication, stored verdict separation, privacy, retest cross-artifact consistency). AGT source feasibility verified; do not rebuild solely to confirm the same cases. Next AC-11 independent eligible slice: frozen native-only case support matrix with explicit unsupported/error cases, setup/LOC evidence and no retroactive classifier tuning. FR-05 v0.6 and bundle runtime remain review-gated. No merge, release or G2 closure.
