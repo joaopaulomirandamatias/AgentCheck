@@ -19,3 +19,5 @@ ADR-0001–0014 remain proposed. ADR-0015 is accepted for experimental scope onl
 - [ADR-0015 — Independent verifier](0015-independent-verifier.md)
 
 - [ADR-0016 — Bound replay contract](0016-bound-replay-contract.md) (proposed)
+
+- [ADR-0017 — Explicit synthetic approval/argument binding](0017-approval-binding.md) (proposed; review prerequisite)

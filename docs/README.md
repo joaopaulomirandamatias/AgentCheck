@@ -28,3 +28,5 @@ Requirements specify behavior; ADRs explain choices; executable schemas and test
 
 ## Operational checkpoint
 [Roadmap](../ROADMAP.md) · [Status](IMPLEMENTATION_STATUS.md) · [Execution log](EXECUTION_LOG.md) · [Next action](NEXT_ACTION.md) · [Blockers](BLOCKERS.md) · [Evidence](EVIDENCE_REGISTRY.md) · [Coordination](COORDINATION.md) · [Replay contract v0.5](architecture/replay-v05.md).
+
+FR-05 design: [Approval/argument binding v0.6 proposal](architecture/approval-v06-proposal.md) (not an implemented contract).

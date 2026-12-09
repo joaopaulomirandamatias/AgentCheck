@@ -16,3 +16,5 @@ AC-09 v0.5 and canonical package/demo CI verified. AC-10 resource-backed MCP v0.
 Checkpoint 18: FR-11 fixture-scoped retest branch feat/fr11-retest is a child of #11; verify live PR and exact CI. FR-05 contract specification/review remains prerequisite for version changes. Do not interpret fixture identity as runtime configuration equivalence.
 
 PR #12 is open as draft on #11; recover its live head first. See the latest evidence registry for exact CI and remaining replay/checkpoint validation.
+
+Checkpoint 19: draft #13 fix/v05-ambiguous-decisions corrected duplicate-decision diagnostic precedence, exact CI green. FR-05 v0.6 proposal is in docs/architecture/approval-v06-proposal.md and proposed ADR-0017, on docs/fr05-approval-contract child branch. Follow newest open child PR. Do not implement v0.6 or change default CLI until independent specification review is recorded.

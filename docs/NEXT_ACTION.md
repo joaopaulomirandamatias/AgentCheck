@@ -5,3 +5,6 @@ Resume from latest open draft PR #11 feat/fr08-local-report -> #10 -> #9 -> #8 -
 Recover feat/fr11-retest child of #11; verify live PR and exact CI; inspect logs, correct failures, then record evidence. Next: propose explicit versioned FR-05 approval/argument contract with missing/late/reused approval and mismatch semantics, preserving v0.5; review before implementation. Stable evidence bundle/configuration equivalence and per-finding lineage remain open.
 
 PR #12 source CI: package and MCP verified; Replay smoke run 48365901246 still in progress. Verify the live checkpoint-only head before new work. Next: versioned FR-05 approval/argument design, with independent review of semantics, or independent eligible work if review blocked.
+
+## Checkpoint 19 superseding next action
+Recover docs/fr05-approval-contract child of #13; verify live PR/head and exact applicable CI. #13 source CI all green. FR-05 candidate spec and ADR-0017 now exist; wait for recorded independent review of binding, sequencing, missing evidence and diagnostics before implementing v0.6. If review unavailable, select independent eligible work (e.g. stable evidence bundle design/review or reproducible AGT source-build investigation, no silent downgrade). Preserve v0.5, no merge/release or gate closure.
