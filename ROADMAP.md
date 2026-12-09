@@ -13,3 +13,5 @@ Current approved direction: conditional experimental GO, local-first. Historical
 Local product extensions: FR-08 per-control diagnostic coverage and offline HTML/JSON report implemented, code CI verified; stable bundle/retest, bounded mock runner and human-approval/argument controls after reviewed specifications. SaaS/cloud and production deployment gated; no unauthorized spend or merge.
 
 FR-11 partial: deterministic fixture-scoped retest CLI and tests proposed; exact CI pending. Full configuration equivalence and stable bundle remain open. FR-05 approval/argument contract review pending.
+
+FR-11 retest code package/MCP CI verified (12 new regression methods); remaining applicable replay/checkpoint validation and independent review open. No claim of full FR-11 acceptance.

@@ -14,3 +14,5 @@ Local-first independent governance evidence verification, experimental GO under 
 AC-09 v0.5 and canonical package/demo CI verified. AC-10 resource-backed MCP v0.5 CI verified (20 test methods). Independent G0/G1 review remains open; AC-12 mapping and catalog CLI CI verified; independent standards review remains open. FR-08 local reporting code CI verified; verify latest checkpoint-only CI before proceeding to FR-05 approval/argument binding. See docs/NEXT_ACTION.md. G1–G4, licensing and commercial launch remain open. Historical benchmark comparators must not be silently tuned to validation cases.
 
 Checkpoint 18: FR-11 fixture-scoped retest branch feat/fr11-retest is a child of #11; verify live PR and exact CI. FR-05 contract specification/review remains prerequisite for version changes. Do not interpret fixture identity as runtime configuration equivalence.
+
+PR #12 is open as draft on #11; recover its live head first. See the latest evidence registry for exact CI and remaining replay/checkpoint validation.

@@ -44,3 +44,5 @@ All three jobs completed successfully, source head verified via workflow metadat
 
 ## Checkpoint 18
 Source head 49d2fc05d4d2950a2e16a112c3a965d6be7d89bf: three applicable workflows successful: [package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48365053379), [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48365053541), [MCP](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48365053623). FR-11 new exact revision CI pending; no local run claimed.
+
+FR-11 source revision 736ba1425fbe5f22da3ea6e0086f98edc568a068: [package job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48365901378/job/148524653968) 51 methods OK in 1.541s, all 12 retest tests passed; [MCP job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48365901269/job/148524654329) 20 methods OK in 13.091s. [Replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48365901246): Replay smoke run 48365901246 still in progress. GitHub Actions logs, not local execution. Subsequent checkpoint-only head requires exact CI.

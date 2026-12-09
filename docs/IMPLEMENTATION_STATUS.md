@@ -19,3 +19,5 @@ Internal review only; no external audit, no production certification, no merge. 
 FR-08 child branch feat/fr08-local-report; report v0.1 schema, HTML escaping, no raw identifiers, diagnostic precedence, explicit NOT_EVALUATED. Code revision 1ea180e66599aee1a42bf8dc9092a3c1c30d80f9: 39 package, 17 replay, 20 MCP test methods passed in GitHub Actions jobs. Internal review only. Checkpoint-only revision CI pending.
 
 Checkpoint 18: checkpoint 17 head 49d2fc05d4d2950a2e16a112c3a965d6be7d89bf passed all three applicable workflows. FR-11 fixture-scoped retest implemented on isolated child branch; CI pending. FR-05 versioned approval/argument specification not yet reviewed; no v0.5 change.
+
+FR-11 draft PR #12, code head 736ba1425fbe5f22da3ea6e0086f98edc568a068: 51 package and 20 MCP test methods passed. Replay smoke run 48365901246 still in progress. Checkpoint-only CI pending. FR-11 remains partial and independent review remains open.

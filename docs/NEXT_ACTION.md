@@ -3,3 +3,5 @@ Resume from latest open draft PR #11 feat/fr08-local-report -> #10 -> #9 -> #8 -
 
 ## Checkpoint 18 superseding next action
 Recover feat/fr11-retest child of #11; verify live PR and exact CI; inspect logs, correct failures, then record evidence. Next: propose explicit versioned FR-05 approval/argument contract with missing/late/reused approval and mismatch semantics, preserving v0.5; review before implementation. Stable evidence bundle/configuration equivalence and per-finding lineage remain open.
+
+PR #12 source CI: package and MCP verified; Replay smoke run 48365901246 still in progress. Verify the live checkpoint-only head before new work. Next: versioned FR-05 approval/argument design, with independent review of semantics, or independent eligible work if review blocked.
