@@ -20,3 +20,9 @@ All evidence above is from GitHub Actions logs, not a local execution in this se
 | E-009 | 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7 | python -m unittest discover -s spikes/mcp_lab -p 'test_*.py' -v; 20 methods OK, 9.620s | [job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354422771/job/148483555780) |
 | E-010 | 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7 | package and replay workflow success | [package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354422398), [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354422574) |
 Checkpoint-only revision not yet verified. These are observations of CI, not independent audit or evidence of production security.
+
+## Checkpoint 16
+| Evidence | Source revision | Observed result | Link |
+|---|---|---|---|
+| E-011 | 1ac257d10ba36495c77d0a048711627b20844143 | three applicable workflows successful | [package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354893660), [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354894538), [MCP](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48354893645) |
+AC-12 implementation CI pending. No independent audit.

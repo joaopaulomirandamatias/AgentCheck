@@ -20,6 +20,9 @@ agentcheck verify --fixture demo-output/fixture.json --record demo-output/inconc
 
 Expected exit codes: 0 PASS, 1 FAIL, 2 INCONCLUSIVE. Use a new output directory. The last two commands intentionally return nonzero. The v0.5 verifier uses bounded JSON, expected per-operation decisions and logical sequence consistency; legacy v0.4 requires `--legacy-v04`. See [contract](docs/architecture/replay-v05.md).
 
+## Control catalog
+`agentcheck controls` prints the 16-control catalog; `agentcheck controls --mapping` prints the informational OWASP ACS 0.1.6 correspondence and gaps. Neither is a compliance verdict.
+
 ## Documentation
 - [Documentation hub](docs/README.md)
 - [Architecture and ADRs](docs/adr/README.md)

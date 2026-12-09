@@ -9,3 +9,5 @@
 | B-06 | Technical limitation | Shared sequence and fixture trust in v0.5 are assumptions; hashes do not authenticate actual observations. SQLite lab observes committed state but server and resource share the same trust domain. Approval, argument binding, full agent lifecycle and independent observer isolation incomplete. |
 
 When blocked, continue other eligible local tasks; never reinterpret a failed or skipped check as green. Do not stop scheduled execution unless owner pauses or approved scope is completed.
+
+- AC-12: published OWASP ACS profile/trace pages identify 0.1.6; exact Git tag SHA was not verified and substantive standards mapping needs independent review. No profile claim.

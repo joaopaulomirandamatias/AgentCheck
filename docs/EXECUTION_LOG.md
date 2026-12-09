@@ -13,3 +13,8 @@ Append-only checkpoints; older cycle evidence remains in docs/research/ and docs
 - Created feat/ac10-mcp-v05 and draft PR #9; commit 5d6a45ad4a21aaea8215d0c86cdde2db8c445ec7 implements actual MCP stdio calls, transactional synthetic SQLite state, logical sequence and parent snapshot, incomplete records on interruption/resource mismatch. All 20 MCP methods passed (11 new); package and replay also green. No G1 closure.
 - Internal review: parameterized SQL, fixed local subprocess, temp resource, explicit waits and no external effects. Same-UID server can manipulate both resource and ledger; not independent adversarial attestation. No LLM agent or full lifecycle controls.
 - Next: AC-12 versioned OWASP ACS mapping (independent of AGT wheel blocker), then local reports and individual coverage. No merge or package release. Checkpoint-only revision CI pending.
+
+## 2026-12-09 — checkpoint 16
+- #9 checkpoint revision 1ac257d10ba36495c77d0a048711627b20844143 passed three applicable workflows.
+- AC-12 isolated feat/ac12-acs-mapping branch: versioned packaged catalog and informational OWASP ACS 0.1.6 correspondence for 16 IDs, explicit gaps for seven profiles; separate Microsoft reference. CLI controls/--mapping plus four consistency/integration test methods. No network at runtime. Source docs consulted; Git tag SHA not verified. No formal claim or independent review. Exact CI pending at publication.
+- Next eligible: FR-08 local structured per-control evidence and escaped HTML reporting after current CI; AGT wheel blocker remains. No merge, release or cloud.

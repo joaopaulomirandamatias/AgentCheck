@@ -6,7 +6,7 @@ Current approved direction: conditional experimental GO, local-first. Historical
 | AC-09 / G0 #2 | v0.5 and consolidated package/demo CI verified; independent review pending | Versioned contracts, bounded parsing, fixture binding, no empty-trace PASS, deterministic precedence, exact CI and independent review |
 | AC-10 / G1 #3 | Resource-backed v0.5 lab CI green (20 methods); provenance and review open | Real stdio, SQLite resource observer and temporal/timeout tests verified; independent provenance and full agent lifecycle pending |
 | AC-11 / G2 #4 | Partial; AGT SDK blocked | 24/24 custom-rule parity for AgentCheck, Inspect and Promptfoo; native-only coverage, independent corpus, measured setup/LOC and AGT decision subset unresolved |
-| AC-12 #5 | Eligible independent documentation | Versioned OWASP ACS subset mapping and separate Microsoft specification; no compliance claim |
+| AC-12 #5 | Informational mapping/catalog CLI implemented; CI and independent review pending | 16 IDs, seven profile gaps, separate Microsoft specification; no compliance claim |
 | AC-13 / G3 #6 | Pending human/customer participation | Interviews, trials, repeat CI and willingness-to-pay evidence |
 | AC-14 / G4 #7 | Pending G2/G3, licensing and release review | Product vs control pack vs stop; no commercial release by default |
 
