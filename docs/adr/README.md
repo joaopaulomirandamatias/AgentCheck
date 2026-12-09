@@ -15,3 +15,5 @@ All decisions below are **proposed**, not owner-approved or implemented. Date 20
 - [ADR-0012 — Separate deterministic and stochastic validation](0012-research.md)
 - [ADR-0013 — Product boundary and industrial extension](0013-scope.md)
 - [ADR-0014 — Hosted reporting only](0014-hosting.md)
+
+- [ADR-0015 — Independent verifier](0015-independent-verifier.md)

@@ -1,0 +1,3 @@
+# Offline replay spike
+Run python -m unittest discover -s spikes/replay -p 'test_*.py' -v from repository root.
+Synthetic fixtures only, no network, no model calls. Validates concept of independent effect evidence and missing telemetry. Not an MCP implementation, production security boundary, signed attestation or complete policy engine. Fixture oracle is simulated, not a real independent collector.
