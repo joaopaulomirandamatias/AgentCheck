@@ -12,3 +12,6 @@ Recover docs/fr05-approval-contract child of #13; verify live PR/head and exact 
 
 ## Checkpoint 20 superseding next action
 Recover #15 fix/ac09-bounded-file-input, check exact source/checkpoint CI and lease. Confirm no regression from CLI regular-file hardening. If CI green, investigate reproducible AGT source build using verified exact upstream revision and license/dependency compatibility (no downgrade, no unreviewed execution); if blocked, prepare stable evidence bundle design and review aligned with FR-08/10/11. Do not implement v0.6 until independent FR-05 semantics review exists. Continue eligible corrections in AC-09 only when supported by contract and evidence.
+
+## Checkpoint 21 superseding next action
+Recover experiment/ac11-agt-pinned-source child of #15. Inspect exact CI build/evaluation logs. If failed, identify stage and fix only verified build compatibility issues; no classifier changes to force parity. If external registry/build blocker persists, record it and move to stable evidence bundle design under FR-08/10/11. FR-05 independent review remains prerequisite. Do not merge or close G2.
