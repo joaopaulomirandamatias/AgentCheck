@@ -1,0 +1,45 @@
+name: AC-11 native callback effects
+on:
+  pull_request:
+    paths: ['experiments/ac11-native-callback-effects/**', 'tests/test_ac11_native_callback_effects.py', '.github/workflows/ac11-native-callback-effects.yml']
+permissions:
+  contents: read
+jobs:
+  native-callback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: microsoft/agent-governance-toolkit
+          ref: '2a3d2529f5ab5584dca18af397f9ef13b1dee27e'
+          path: upstream-agt
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned components
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p callback-results
+          test "$(git -C upstream-agt rev-parse HEAD)" = '2a3d2529f5ab5584dca18af397f9ef13b1dee27e'
+          git -C upstream-agt rev-parse HEAD > callback-results/upstream-revision.txt
+          sha256sum upstream-agt/agent-governance-python/agentmesh-integrations/mcp-receipt-governed/mcp_receipt_governed/*.py > callback-results/input-digests.txt
+          python -m pip install --only-binary=:all: 'cryptography==46.0.7'
+      - name: Test native callback and committed effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_ac11_native_callback_effects.py' -v
+          PYTHONPATH="$PWD/upstream-agt/agent-governance-python/agentmesh-integrations/mcp-receipt-governed" python experiments/ac11-native-callback-effects/trial.py | tee callback-results/matrix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ac11-native-callback-effects
+          path: callback-results/
+          if-no-files-found: warn
+          retention-days: 7
