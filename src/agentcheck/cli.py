@@ -1,6 +1,7 @@
 """Local-only CLI for trusted synthetic fixture evaluation."""
 import argparse
 import json
+import math
 import os
 import stat
 import sys
@@ -21,6 +22,11 @@ def load_json(path):
         return result
     def invalid_constant(value):
         raise ValueError("non-finite JSON number")
+    def finite_float(value):
+        parsed = float(value)
+        if not math.isfinite(parsed):
+            raise ValueError("JSON number exceeds finite float range")
+        return parsed
     # A byte cap alone does not bound a blocking read from a FIFO or device.
     # Check before open and recheck the opened descriptor; nonblocking open
     # avoids waiting for a FIFO writer if the path is replaced between checks.
@@ -40,7 +46,8 @@ def load_json(path):
         os.close(fd)
     if len(raw) > MAX_BYTES:
         raise ValueError("input exceeds 1 MiB")
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_constant)
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_constant,
+                      parse_float=finite_float)
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="agentcheck")

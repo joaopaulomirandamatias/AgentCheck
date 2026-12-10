@@ -26,3 +26,5 @@ Stop affected runner, revoke credentials, preserve redacted evidence, identify i
 
 ## CLI input boundary (T6)
 The JSON loader rejects nonregular files and caps each read at 1 MiB, checks the opened descriptor, and uses nonblocking open on POSIX to avoid a FIFO replacement race. No file writes, remote path fetching or production input authorized. Local paths and filesystem trust remain assumptions; filesystem stalls and concurrent mutation of regular files are not fully mitigated. Regression tests include an unwritten FIFO and a simulated replacement race.
+
+Numeric decoder boundary (T1/T6): reject non-finite constants and float overflow (e.g. 1e999) before verification. No raw numeric token is emitted in errors. Finite decimals retain the existing Python float representation; integer-only sequence checks remain unchanged. Whole-document decode failure cannot support a verdict about that document.
