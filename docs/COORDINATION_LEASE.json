@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-52-g2-source-reference-verification-2026-12-10T21:54:20Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T21:54:20Z",
-  "expires_at": "2026-12-10T22:24:20Z",
-  "task": "Verify historical G2 source reference bindings and final checkpoint CI; record observed evidence",
-  "base_sha": "76645db02c27871df98dda87132551f78e8ab835",
-  "released_at": "2026-12-10T21:55:37.185Z"
+  "owner": "cycle-53-g2-artifact-byte-verification-2026-12-10T22:41:41Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T22:41:41Z",
+  "expires_at": "2026-12-10T23:11:41Z",
+  "task": "Record actual ZIP digest, CRC and matrix comparisons of nine historical artifacts and exact checkpoint CI",
+  "base_sha": "9087434cc20b81c280612c241d20f6f992d9dcee"
 }
