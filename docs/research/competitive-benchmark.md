@@ -22,3 +22,42 @@ A small offline governance regression verifier that compares declared expectatio
 Implement identical paired fixtures in AgentCheck and Promptfoo/Inspect/AGT using their native mechanisms. If native config delivers the same verdict/evidence with comparable setup, prefer publishing an adapter/control pack rather than standalone engine. Evaluate setup minutes, custom LOC, false positives, false negatives, inconclusive handling, trace provenance, CI integration and cost. No unique feature or market gap confirmed yet.
 ## Commercial diligence
 Open-source incumbents constrain pricing. Interview five teams; require three independent trials and one repeat CI adoption before hosted product. Seek evidence of willingness to pay for cross-framework control packs and audit artifacts. Enterprise competitors and current pricing still require further research.
+
+## Observed AC-11 experiments — 2026-12-10
+
+The documentary review above is historical; subsequent experiments provide bounded native-component evidence, not full parity. The frozen 24-case corpus and the original historical custom-rule comparator are unchanged.
+
+| Native experiment | Denominator and observed results | Evidence scope |
+|---|---|---|
+| Promptfoo 0.127.0 allowlist | 20 accept, 4 reject / 24 | Observed tool-name allowlist, separate projected inputs |
+| Promptfoo 0.127.0 inventory | 16 accept, 8 reject / 24 | Decision inventory cardinality and containment |
+| Inspect AI 0.3.295 sequence format | 20 accept, 4 reject / 24 | Projected sequence-format check |
+| Promptfoo 0.127.0 trajectory | 15 accept, 6 reject, 3 not applicable / 24 (21 executed) | Per-operation native subsequence assertion |
+| Microsoft AGT stock Rego helper, OPA 1.23.1 | 5 deny, 7 no verdict / 12 | Pre-tool hash comparison; separate synthetic inputs |
+| Microsoft AGT stock SDK 0.4.0b0 + OPA 1.23.1 | 4 allow, 5 deny / 9 scored; 2 allow, 2 deny / 4 unscored | Actual SDK pre-tool stock policy composition; separate synthetic inputs |
+
+The four native components on the original 24-case corpus accepted eight cases in descriptive intersection, including T08, T09, T14 and V07, whose frozen full verdict is not PASS. See [support matrix](ac11-support-matrix.md). This is not a combined execution. Neither AGT probe is joined to the 24 cases: no common per-case outcome was measured. No cross-scope accuracy, sensitivity, false-positive rate or competitive ranking follows from these counts.
+
+### AGT helper versus host dispatcher
+
+Pinned AGT revision: 2a3d2529f5ab5584dca18af397f9ef13b1dee27e. The [helper result](ac11-agt-content-hash-observation-20261210.json) and [SDK result](ac11-agt-dispatcher-observation-20261210.json) are separate exact CI transcriptions. Correspondences below are semantic, not a new paired trial.
+
+| Input condition | Helper | Stock SDK |
+|---|---|---|
+| Matching declared and observed hash strings | H01 NO_VERDICT | D01 allow |
+| Different strings / missing observation | H02/H03 DENY | D02/D03 deny |
+| Missing declared hash / both absent | H05/H06 NO_VERDICT | D04/D05 allow |
+| Identical malformed strings (different literal values across probes) | H09 NO_VERDICT | D10 allow, exploratory |
+| Integer observation / null observation | H04/H11 DENY | D11/D13 deny, exploratory |
+| Integer declaration | H07 NO_VERDICT | D12 allow, exploratory |
+| Disabled hash enforcement | Not probed | D06 allow |
+| Budget limit with matching or mismatching strings | Not probed | D07/D08 deny, budget reason |
+| Mismatch below budget | Not probed as budget composition | D09 deny, hash reason |
+
+NO_VERDICT is not ALLOW; D01/D04/D05/D10/D12 show the configured stock policy's actual composed decision instead. The stock dispatcher gives the budget reason precedence in D08; the result is not a general priority proof. All nine scored predictions matched, four exploratory observations stayed outside the denominator, and no actual target tool was executed. Neither trial demonstrates absence of other AGT validation, hash recomputation by other layers, authentic trace provenance or complete governance verification. AgentCheck's proposed wedge remains post-effect verification against declared expectations and separately observed effects; a native AGT evidence-export or equivalent post-effect comparison is still needed before deciding parity.
+
+### Effort and reproducibility
+
+The direct helper required 119 physical source lines in its experimental harness; the SDK trial required 185, counted from their exact repository source files (including blanks/comments; not comparable to semantic custom grader LOC). Both used zero custom policy grader LOC. The helper's recorded 1 second preparation covers the OPA binary verification stage only, excluding checkout. SDK setup was approximately 146.7 seconds in the final job from the start of Record pinned inputs (13:43:29.070Z) to the start of Run harness tests and actual SDK dispatcher (13:45:55.791Z), including pinned SDK source compilation, installation and OPA verification, excluding checkout. These are different setup boundaries; no performance comparison or repeated-run latency estimate is established. No model calls or paid runtime required by either probe. Dependency/license due diligence, independent corpus, external review and customer demand remain open. Artifact hashes are service/log reported, not independently rehashed.
+
+G2 remains open; G3/G4 and product-versus-plugin decision remain open. Do not treat component concordance as complete native parity or release approval.
