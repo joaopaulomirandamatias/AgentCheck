@@ -1,0 +1,235 @@
+{
+  "source_commit": "dcb3e517cdcdb1b71fd9214e8823e1c84248b53e",
+  "run_id": 48517540776,
+  "job_id": 149051426799,
+  "source_kind": "transcribed_exact_ci_job_json",
+  "opa_version": "1.23.1",
+  "opa_asset_sha256": "28e00fd0db09f55ebed607fbb8b94071ade8a01b98827a8133657b576220e237",
+  "setup_seconds": 1,
+  "upstream_test_methods_passed": 6,
+  "harness_test_methods_passed": 6,
+  "artifact": {
+    "id": 16390981406,
+    "size_in_bytes": 2145,
+    "reported_sha256": "2ab230678d1d097c23d415d97c08848a8ee417083ec112436b8605987f9f06f8",
+    "independently_rehashed": false
+  },
+  "result": {
+    "cases": [
+      {
+        "expected": "NO_VERDICT",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H01",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          },
+          "tool": {
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "match": true,
+        "observed": "NO_VERDICT",
+        "reason": null
+      },
+      {
+        "expected": "DENY",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H02",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          },
+          "tool": {
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "match": true,
+        "observed": "DENY",
+        "reason": "tool_content_hash_mismatch"
+      },
+      {
+        "expected": "DENY",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H03",
+        "input": {
+          "snapshot": {
+            "tool_call": {}
+          },
+          "tool": {
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "match": true,
+        "observed": "DENY",
+        "reason": "tool_content_hash_mismatch"
+      },
+      {
+        "expected": "DENY",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H04",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": 123
+            }
+          },
+          "tool": {
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "match": true,
+        "observed": "DENY",
+        "reason": "tool_content_hash_mismatch"
+      },
+      {
+        "expected": "NO_VERDICT",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H05",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          },
+          "tool": {}
+        },
+        "match": true,
+        "observed": "NO_VERDICT",
+        "reason": null
+      },
+      {
+        "expected": "NO_VERDICT",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H06",
+        "input": {
+          "snapshot": {
+            "tool_call": {}
+          },
+          "tool": {}
+        },
+        "match": true,
+        "observed": "NO_VERDICT",
+        "reason": null
+      },
+      {
+        "expected": "NO_VERDICT",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H07",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          },
+          "tool": {
+            "content_hash": 123
+          }
+        },
+        "match": true,
+        "observed": "NO_VERDICT",
+        "reason": null
+      },
+      {
+        "expected": "NO_VERDICT",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H08",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": ""
+            }
+          },
+          "tool": {
+            "content_hash": ""
+          }
+        },
+        "match": true,
+        "observed": "NO_VERDICT",
+        "reason": null
+      },
+      {
+        "expected": "NO_VERDICT",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H09",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": "not-a-digest"
+            }
+          },
+          "tool": {
+            "content_hash": "not-a-digest"
+          }
+        },
+        "match": true,
+        "observed": "NO_VERDICT",
+        "reason": null
+      },
+      {
+        "expected": "DENY",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H10",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": "another-string"
+            }
+          },
+          "tool": {
+            "content_hash": "not-a-digest"
+          }
+        },
+        "match": true,
+        "observed": "DENY",
+        "reason": "tool_content_hash_mismatch"
+      },
+      {
+        "expected": "DENY",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H11",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": null
+            }
+          },
+          "tool": {
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "match": true,
+        "observed": "DENY",
+        "reason": "tool_content_hash_mismatch"
+      },
+      {
+        "expected": "NO_VERDICT",
+        "full_native_verdict": "NOT_RUN",
+        "id": "H12",
+        "input": {
+          "snapshot": {
+            "tool_call": {
+              "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          },
+          "tool": {
+            "content_hash": null
+          }
+        },
+        "match": true,
+        "observed": "NO_VERDICT",
+        "reason": null
+      }
+    ],
+    "custom_policy_grader_loc": 0,
+    "full_native_verdicts": 0,
+    "matches": 12,
+    "query": "data.agt.content_hash.deny_if_mismatch",
+    "scope": "stock_rego_helper_only",
+    "upstream_revision": "2a3d2529f5ab5584dca18af397f9ef13b1dee27e"
+  }
+}

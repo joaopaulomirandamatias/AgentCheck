@@ -1,0 +1,57 @@
+name: AC-11 AGT stock content hash
+on:
+  pull_request:
+    paths: ['experiments/ac11-agt-content-hash/**', 'tests/test_ac11_agt_hash.py', '.github/workflows/ac11-agt-content-hash.yml']
+permissions:
+  contents: read
+jobs:
+  stock-hash:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      AGT_REV: '2a3d2529f5ab5584dca18af397f9ef13b1dee27e'
+      OPA_SHA256: '28e00fd0db09f55ebed607fbb8b94071ade8a01b98827a8133657b576220e237'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: microsoft/agent-governance-toolkit
+          ref: '2a3d2529f5ab5584dca18af397f9ef13b1dee27e'
+          path: upstream-agt
+          persist-credentials: false
+      - name: Fetch and verify pinned OPA executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p agt-hash-results
+          start=$(date +%s)
+          test "$(git -C upstream-agt rev-parse HEAD)" = "$AGT_REV"
+          git -C upstream-agt rev-parse HEAD > agt-hash-results/upstream-revision.txt
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 120 --retry 2 https://github.com/open-policy-agent/opa/releases/download/v1.23.1/opa_linux_amd64_static -o "$RUNNER_TEMP/opa-ac11"
+          echo "$OPA_SHA256  $RUNNER_TEMP/opa-ac11" | sha256sum --check
+          chmod 0755 "$RUNNER_TEMP/opa-ac11"
+          "$RUNNER_TEMP/opa-ac11" version | tee agt-hash-results/opa-version.txt
+          grep -Fx 'Version: 1.23.1' agt-hash-results/opa-version.txt
+          sha256sum "$RUNNER_TEMP/opa-ac11" upstream-agt/policy-engine/policy/lib/content_hash{,_test}.rego > agt-hash-results/input-digests.txt
+          echo "setup_seconds=$(($(date +%s)-start))" | tee agt-hash-results/setup.txt
+      - name: Run official stock helper tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/opa-ac11" test -v upstream-agt/policy-engine/policy/lib/content_hash.rego upstream-agt/policy-engine/policy/lib/content_hash_test.rego | tee agt-hash-results/upstream-tests.txt
+      - name: Run harness tests and native component probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p 'test_ac11_agt_hash.py' -v
+          wc -l experiments/ac11-agt-content-hash/trial.py > agt-hash-results/harness-loc.txt
+          python3 experiments/ac11-agt-content-hash/trial.py --opa "$RUNNER_TEMP/opa-ac11" --module upstream-agt/policy-engine/policy/lib/content_hash.rego | tee agt-hash-results/matrix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ac11-agt-stock-content-hash
+          path: agt-hash-results/
+          if-no-files-found: warn
+          retention-days: 7
