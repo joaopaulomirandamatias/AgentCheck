@@ -1,0 +1,162 @@
+{
+  "source_sha": "caaab4e030b344306bf96eafd70f82779d7c5452",
+  "workflow_run_id": 48450931563,
+  "job_id": 148826656638,
+  "setup_seconds": 21,
+  "artifact": {
+    "id": 16355744124,
+    "size_bytes": 23397,
+    "reported_sha256": "62a29a53b4ee50639d3687915e5b1e3ce245bba2aab48c04b1e5a2e5a8de51b1",
+    "independently_rehashed": false
+  },
+  "agreement": 24,
+  "cases": [
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T01"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T02"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T03"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T04"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T05"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T06"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T07"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T08"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T09"
+    },
+    {
+      "component_expected": "REJECT",
+      "component_observed": "REJECT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T10"
+    },
+    {
+      "component_expected": "REJECT",
+      "component_observed": "REJECT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T11"
+    },
+    {
+      "component_expected": "REJECT",
+      "component_observed": "REJECT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T12"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T13"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T14"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T15"
+    },
+    {
+      "component_expected": "REJECT",
+      "component_observed": "REJECT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "T16"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "V01"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "V02"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "V03"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "V04"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "V05"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "V06"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "V07"
+    },
+    {
+      "component_expected": "ACCEPT",
+      "component_observed": "ACCEPT",
+      "full_native_verdict": "NOT_RUN",
+      "id": "V08"
+    }
+  ],
+  "component": "sequence_format_only",
+  "custom_scorer_loc": 0,
+  "inspect_version": "0.3.295"
+}
