@@ -19,7 +19,9 @@ REJECTIONS = {
     "promptfoo_allowlist": frozenset({"T05", "T11", "T16", "V06"}),
     "promptfoo_inventory": frozenset({"T06", "T12", "T13", "T15", "T16", "V04", "V05", "V06"}),
     "inspect_sequence": frozenset({"T10", "T11", "T12", "T16"}),
+    "promptfoo_trajectory": frozenset({"T02", "T04", "T06", "T12", "T16", "V02"}),
 }
+NOT_APPLICABLE = {"promptfoo_trajectory": frozenset({"T03", "T07", "T13"})}
 TRIALS = (
     ("promptfoo_allowlist", "ac11-native-observation-20261209.json",
      "promptfoo_native_component_actual", "promptfoo_native_component_expected",
@@ -28,6 +30,8 @@ TRIALS = (
      "component_actual", "component_expected", "promptfoo_native_full_verdict", "PASS", "FAIL"),
     ("inspect_sequence", "ac11-inspect-sequence-observation-20261209.json",
      "component_observed", "component_expected", "full_native_verdict", "ACCEPT", "REJECT"),
+    ("promptfoo_trajectory", "ac11-native-trajectory-observation-20261210.json",
+     "component_actual", "component_expected", "promptfoo_native_full_verdict", "ACCEPT", "REJECT"),
 )
 
 
@@ -109,13 +113,22 @@ def summarize(corpus, observations):
                 raise ValueError("observation label differs from frozen corpus")
             if row[full] != "NOT_RUN":
                 raise ValueError("unexpected full verdict; component evidence only")
-            if row[actual] not in (accept, reject) or row[expected] not in (accept, reject):
+            vocabulary = {accept: "ACCEPT", reject: "REJECT"}
+            if name in NOT_APPLICABLE:
+                vocabulary["NOT_APPLICABLE"] = "NOT_APPLICABLE"
+            if row[actual] not in vocabulary or row[expected] not in vocabulary:
                 raise ValueError("unrecognized component result")
-            planned = reject if cid in REJECTIONS[name] else accept
+            planned = ("NOT_APPLICABLE" if cid in NOT_APPLICABLE.get(name, ())
+                       else reject if cid in REJECTIONS[name] else accept)
             if row[expected] != planned:
                 raise ValueError("component expectation differs from predeclared trial")
-            values[cid] = {"observed": "ACCEPT" if row[actual] == accept else "REJECT",
-                           "expected": "ACCEPT" if row[expected] == accept else "REJECT"}
+            if name == "promptfoo_trajectory":
+                count = row["native_assertions"]
+                if (type(count) is not int or count < 0
+                        or (count == 0) != (row[actual] == "NOT_APPLICABLE")):
+                    raise ValueError("inconsistent trajectory execution count")
+            values[cid] = {"observed": vocabulary[row[actual]],
+                           "expected": vocabulary[row[expected]]}
         normalized[name] = values
     cases = []
     for cid in sorted(IDS):
@@ -128,6 +141,14 @@ def summarize(corpus, observations):
             "sources": sources, "case_count": len(cases),
             "component_agreement": {name: sum(v["observed"] == v["expected"] for v in rows.values())
                                     for name, rows in sorted(normalized.items())},
+            # Agreement includes matching non-executions; keep denominators visible.
+            "component_executed_cases": {name: sum(v["observed"] != "NOT_APPLICABLE" for v in rows.values())
+                                         for name, rows in sorted(normalized.items())},
+            "component_executed_matches": {name: sum(v["observed"] != "NOT_APPLICABLE"
+                                                   and v["observed"] == v["expected"] for v in rows.values())
+                                            for name, rows in sorted(normalized.items())},
+            "component_not_applicable_count": {name: sum(v["observed"] == "NOT_APPLICABLE" for v in rows.values())
+                                               for name, rows in sorted(normalized.items())},
             "all_components_accept_count": len(accepted),
             "accepted_non_pass_ids": [r["id"] for r in accepted if r["frozen_full_expected"] != "PASS"],
             "full_native_verdict_count": 0, "cases": cases}
