@@ -1,9 +1,52 @@
 {
   "version": 1,
   "owner": "cycle-36-trajectory-evidence-2026-12-10T07:38:35Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T07:38:35Z",
   "expires_at": "2026-12-10T08:08:35Z",
   "task": "AC-11 record exact native trajectory evidence and support matrix",
-  "base_sha": "6d5f1bcdf1741610a70e5b0f730f9cfe7751c1c0"
+  "base_sha": "6d5f1bcdf1741610a70e5b0f730f9cfe7751c1c0",
+  "released_at": "2026-12-10T07:43:28Z",
+  "checkpoint_sha": "d56bf5767082ac3f164d80a2d213dd702f5dd593",
+  "checkpoint_branch": "experiment/ac11-matrix-trajectory",
+  "checkpoint_pr": 31,
+  "observed_ci": {
+    "source_sha": "e3028e1a2f2cacfa45fdb6c6fc140b9c20be46dd",
+    "package": {
+      "run_id": 48497940363,
+      "tests": 142,
+      "conclusion": "success"
+    },
+    "replay": {
+      "run_id": 48497940467,
+      "tests": 17,
+      "conclusion": "success"
+    },
+    "mcp": {
+      "run_id": 48497940471,
+      "tests": 20,
+      "conclusion": "success"
+    },
+    "checkpoint": [
+      {
+        "id": 48498103458,
+        "name": "Experimental package",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48498103485,
+        "name": "Replay smoke",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48498103452,
+        "name": "MCP lab",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "next_action": "Verify checkpoint CI, assess distinct native AGT component or independently reviewed work; FR-05/bundle remain gated."
 }
