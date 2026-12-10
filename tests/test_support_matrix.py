@@ -148,7 +148,9 @@ class TestSupportMatrix(unittest.TestCase):
             p.write_text(original.replace("{", '{"source_sha":"ambiguous",', 1),
                          encoding="utf-8")
             with patch.object(matrix, "ROOT", root):
-                with self.assertRaisesRegex(ValueError, "^duplicate JSON object member$"):
+                # The historical-byte check now rejects the altered file before
+                # decoding; the strict decoder's duplicate tests remain above.
+                with self.assertRaisesRegex(ValueError, "^historical observation changed:"):
                     matrix.load()
 
     def test_trajectory_non_execution_is_not_acceptance(self):
@@ -228,3 +230,59 @@ class TestSupportMatrix(unittest.TestCase):
             source = result["sources"][name]
             self.assertEqual((source["source_sha"], source["workflow_run_id"],
                               source["job_id"]), expected)
+
+
+    def test_historical_observation_bytes_pinned(self):
+        self.assertEqual(set(matrix.OBSERVATION_BLOBS), {t[0] for t in matrix.TRIALS})
+        for name, filename, *_ in matrix.TRIALS:
+            original = matrix.ROOT / "docs/research" / filename
+            with self.subTest(trial=name), tempfile.TemporaryDirectory() as tmp:
+                p = Path(tmp) / filename
+                p.write_bytes(original.read_bytes())
+                self.assertEqual(matrix.read_observation(p, matrix.OBSERVATION_BLOBS[name]),
+                                 self.obs[name])
+                # Even a semantically equivalent transcription is not the
+                # reviewed historical file.
+                p.write_bytes(original.read_bytes() + b" ")
+                with self.assertRaisesRegex(ValueError, "^historical observation changed:"):
+                    matrix.read_observation(p, matrix.OBSERVATION_BLOBS[name])
+
+    def test_load_rejects_forged_actual_with_original_source_metadata(self):
+        import json
+        import shutil
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "spikes/replay/fixtures").mkdir(parents=True)
+            (root / "docs/research").mkdir(parents=True)
+            for filename in matrix.FROZEN:
+                shutil.copyfile(matrix.ROOT / "spikes/replay/fixtures" / filename,
+                                root / "spikes/replay/fixtures" / filename)
+            for name, filename, actual, expected, _, accept, reject in matrix.TRIALS:
+                source = matrix.ROOT / "docs/research" / filename
+                dest = root / "docs/research" / filename
+                shutil.copyfile(source, dest)
+            with patch.object(matrix, "ROOT", root):
+                self.assertEqual(matrix.load(), (self.corpus, self.obs))
+                for name, filename, actual, expected, _, accept, reject in matrix.TRIALS:
+                    dest = root / "docs/research" / filename
+                    original = dest.read_bytes()
+                    changed = copy.deepcopy(self.obs[name])
+                    rows = changed["cases"] if name == "inspect_sequence" else changed["matrix"]["cases"]
+                    row = next(r for r in rows if r[actual] == reject)
+                    row[actual] = accept
+                    # Direct summarize() deliberately remains useful for
+                    # synthetic disagreement tests. Historical load() must
+                    # reject this forged observation despite the pinned tuple.
+                    modified = copy.deepcopy(self.obs)
+                    modified[name] = changed
+                    result = matrix.summarize(self.corpus, modified)
+                    self.assertEqual(result["component_agreement"][name], 23)
+                    dest.write_text(json.dumps(changed), encoding="utf-8")
+                    try:
+                        with self.subTest(trial=name), self.assertRaisesRegex(
+                                ValueError, "^historical observation changed:"):
+                            matrix.load()
+                    finally:
+                        dest.write_bytes(original)
