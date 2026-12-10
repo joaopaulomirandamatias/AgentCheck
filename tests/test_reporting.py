@@ -103,6 +103,33 @@ class ReportTests(unittest.TestCase):
             self.assertNotIn("unmapped</script>",json.dumps(p))
             self.assertEqual(p["coverage"]["PASS"],0)
 
+    def test_html_is_byte_stable_across_json_object_order(self):
+        fail = copy.deepcopy(self.r)
+        fail["effects"].append({"op":"b","tool":"write","seq":4})
+        fail["terminal"] = None
+        incomplete = copy.deepcopy(self.r)
+        incomplete["terminal"] = None
+        for p, verdict in [(create_report(self.r,self.f),"PASS"),
+                           (create_report(fail,self.f),"FAIL"),
+                           (create_report(incomplete,self.f),"INCONCLUSIVE"),
+                           (invalid_input_report(),"INCONCLUSIVE")]:
+            with self.subTest(verdict=verdict, input_error=p["input_error"]):
+                self.check(p,verdict)
+                original = render_html(p).encode("utf-8")
+                canonical = json.loads(json.dumps(p,sort_keys=True,separators=(",",":")))
+                self.assertEqual(original,render_html(canonical).encode("utf-8"))
+                reordered = copy.deepcopy(p)
+                for key in ("coverage","digests"):
+                    if reordered[key] is not None:
+                        reordered[key] = dict(reversed(list(reordered[key].items())))
+                self.assertEqual(original,render_html(reordered).encode("utf-8"))
+                self.assertIn(b"PASS: ",original)
+                self.assertLess(original.index(b"PASS: "),original.index(b"FAIL: "))
+                if p["digests"] is not None:
+                    self.assertLess(original.index(b"<dt>fixture_sha256"),original.index(b"<dt>record_sha256"))
+                else:
+                    self.assertIn(b"Not available.",original)
+
     def test_html_escapes_dynamic_fields(self):
         p=create_report(self.r,self.f)
         p["controls"][0]["title"]='<script>alert("x")</script>'
