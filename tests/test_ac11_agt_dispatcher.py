@@ -1,9 +1,11 @@
 """Offline tests of the dispatcher experiment harness, not native-policy evidence."""
 import json
 import runpy
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 TRIAL = runpy.run_path(str(ROOT / "experiments/ac11-agt-native-dispatcher/trial.py"))
@@ -71,6 +73,40 @@ class DispatcherHarnessTests(unittest.TestCase):
         self.assertEqual((report["scored"], report["matches"], report["exploratory"]), (9, 0, 4))
         self.assertEqual(report["full_governance_verdicts"], 0)
         self.assertIsNone(rows[-1]["match"])
+
+    def test_diagnostic_uses_exact_local_bundle_and_sdk_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp)
+            opa = Path("/verified/opa")
+            input_value = {"intervention_point": "pre_tool_call"}
+            completed = subprocess.CompletedProcess([], 2, "x" * 5000, "compile error")
+            with patch("subprocess.run", return_value=completed) as run:
+                result = TRIAL["diagnose_opa"](opa, bundle, input_value)
+            run.assert_called_once_with(
+                [str(opa), "eval", "--format", "json", "--stdin-input",
+                 "--bundle", str(bundle.resolve()), TRIAL["QUERY"]],
+                input=json.dumps(input_value), text=True, capture_output=True,
+                timeout=10, check=False)
+            self.assertEqual(result["input_source"], "sdk_policy_input")
+            self.assertEqual(result["exit_code"], 2)
+            self.assertEqual(result["stderr"], "compile error")
+            self.assertEqual(len(result["stdout"]), 4096)
+            self.assertTrue(result["truncated"])
+
+    def test_diagnostic_fallback_and_errors_do_not_become_verdicts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp)
+            opa = Path("/verified/opa")
+            for error, status in [(subprocess.TimeoutExpired([], 10), "timeout"),
+                                  (FileNotFoundError(), "spawn_error")]:
+                with self.subTest(status=status), patch("subprocess.run", side_effect=error) as run:
+                    result = TRIAL["diagnose_opa"](opa, bundle, None)
+                    self.assertEqual(result["status"], status)
+                    self.assertEqual(result["input_source"], "empty_compile_probe")
+                    self.assertEqual(run.call_args.kwargs["input"], "{}")
+                    obs = TRIAL["classify"]("deny", "runtime_error:policy_invocation_failed")
+                    obs["opa_diagnostic"] = result
+                    self.assertFalse(TRIAL["record"](TRIAL["cases"]()[1], obs)["match"])
 
 
 if __name__ == "__main__":
