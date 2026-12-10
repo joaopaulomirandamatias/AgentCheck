@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-47-mock-effect-collector",
-  "status": "released",
-  "acquired_at": "2026-12-10T18:47:08.555Z",
-  "expires_at": "2026-12-10T19:17:08.555Z",
-  "task": "AC-11 separately instrumented mock collector and evidence verification",
-  "base_sha": "2b1bee0b77a42fd1eeefad716ea0b947dffd4fea",
-  "released_at": "2026-12-10T18:51:21.334Z"
+  "owner": "cycle-48-receipt-resource-correlation-194322",
+  "status": "active",
+  "acquired_at": "2026-12-10T19:43:22Z",
+  "expires_at": "2026-12-10T20:13:22Z",
+  "task": "AC-11 synthetic receipt resource correlation",
+  "base_sha": "920a9c25e4ca612d5216238c8ec3ae4f55828a4c"
 }
