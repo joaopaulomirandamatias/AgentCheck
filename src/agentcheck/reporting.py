@@ -9,6 +9,9 @@ LIMITATIONS = [
     "Positive coverage is credited only for complete passing runs and applicable checks.",
     "Diagnostic IDs identify findings, not individual operation-level evidence."
 ]
+COVERAGE_ORDER = ("PASS", "FAIL", "INCONCLUSIVE", "NOT_EVALUATED")
+DIGEST_ORDER = ("fixture_sha256", "record_sha256")
+
 # These checks are exercised by every valid, complete, nonempty v0.5 run.
 ALWAYS = {"AC-CONTRACT-01", "AC-CONTRACT-02", "AC-CONTRACT-03",
           "AC-EVID-01", "AC-EVID-02", "AC-EVID-04", "AC-EVID-05",
@@ -61,7 +64,7 @@ def _summarize(result, fixture, record, input_error=False):
             "digests": digests,
             "violations": sorted(violations & known), "gaps": sorted(gaps & known),
             "coverage": {s: sum(c["status"] == s for c in controls)
-                         for s in ("PASS", "FAIL", "INCONCLUSIVE", "NOT_EVALUATED")},
+                         for s in COVERAGE_ORDER},
             "controls": controls, "limitations": list(LIMITATIONS)}
 
 
@@ -80,7 +83,7 @@ def render_html(report):
     rows = "".join("<tr>" + "".join("<td>" + e(c[k]) + "</td>" for k in
                     ("id", "title", "severity", "status", "basis", "evidence_basis")) + "</tr>"
                    for c in report["controls"])
-    coverage = " | ".join(e(k) + ": " + e(v) for k, v in report["coverage"].items())
+    coverage = " | ".join(e(k) + ": " + e(report["coverage"][k]) for k in COVERAGE_ORDER)
     limitations = "".join("<li>" + e(x) + "</li>" for x in report["limitations"])
     diagnostics = "<p>Violations: " + e(", ".join(report["violations"]) or "none reported") + "</p>"
     diagnostics += "<p>Gaps: " + e(", ".join(report["gaps"]) or "none reported") + "</p>"
@@ -88,8 +91,8 @@ def render_html(report):
         diagnostics += "<p>Input invalid or unreadable.</p>"
     if report["unmapped_diagnostic"]:
         diagnostics += "<p>Unmapped diagnostic present; inspect verifier/catalog versions.</p>"
-    digests = "".join("<dt>" + e(k) + "</dt><dd>" + e(v) + "</dd>"
-                      for k, v in (report["digests"] or {}).items())
+    digests = "".join("<dt>" + e(k) + "</dt><dd>" + e(report["digests"][k]) + "</dd>"
+                      for k in DIGEST_ORDER) if report["digests"] is not None else ""
     return """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
