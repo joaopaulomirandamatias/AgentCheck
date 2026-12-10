@@ -59,7 +59,8 @@ def collect(cases, exported):
         raise ValueError("unexpected shared evaluation")
     envelope = exported["results"]
     stats = envelope["stats"]
-    if stats.get("errors") != 0:
+    if any(type(stats.get(k)) is not int or stats[k] < 0
+           for k in ("errors", "successes", "failures")) or stats["errors"] != 0:
         raise ValueError("native evaluation reported errors or unknown error count")
     rows = {}
     planned = {t["description"]: json.loads(t["vars"]["payload"]) for t in config(cases)["tests"]}
@@ -67,7 +68,11 @@ def collect(cases, exported):
         key = row["vars"]["case_id"]
         if key not in cases or key in rows:
             raise ValueError("unknown or duplicate native case")
-        if json.loads(row["response"]["output"]) != planned[key]:
+        # Python equality conflates bool/int and int/float; preserve JSON types.
+        actual = json.dumps(json.loads(row["response"]["output"]),
+                            sort_keys=True, separators=(",", ":"), allow_nan=False)
+        expected = json.dumps(planned[key], sort_keys=True, separators=(",", ":"), allow_nan=False)
+        if actual != expected:
             raise ValueError("native response differs from frozen payload")
         if type(row["success"]) is not bool:
             raise ValueError("missing native success flag")
