@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-41-ac11-dispatcher-diagnosis-2026-12-10T12:41:16Z",
+  "owner": "cycle-42-ac11-agt-ifc-2026-12-10T13:39:37Z",
   "status": "active",
-  "acquired_at": "2026-12-10T12:41:16Z",
-  "expires_at": "2026-12-10T13:11:16Z",
-  "task": "AC-11 diagnose stock dispatcher integration; preserve frozen predictions",
-  "base_sha": "58e8bdb8971e6b4d826b271c2b7f3b350324f209"
+  "acquired_at": "2026-12-10T13:39:37Z",
+  "expires_at": "2026-12-10T14:09:37Z",
+  "task": "AC-11 fix proven stock IFC bundle module mismatch",
+  "base_sha": "11719a6f84dead0263bc3db0d7340bee2b702251"
 }
