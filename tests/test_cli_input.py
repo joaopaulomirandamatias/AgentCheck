@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from agentcheck.cli import MAX_BYTES, _OUT_OF_RANGE_NUMBER, load_json
+from agentcheck.cli import MAX_BYTES, MAX_INTEGER_DIGITS, _OUT_OF_RANGE_NUMBER, load_json
 from test_contract_v05 import fixture, record, seal
 
 
@@ -171,6 +171,68 @@ class CLIInputTests(unittest.TestCase):
         code, result = self.invoke("retest", "--before-fixture", self.f,
             "--before-record", before, "--after-fixture", self.f,
             "--after-record", self.r)
+        self.assertEqual((code, result["status"], result["after"]["verdict"]),
+                         (1, "INCONCLUSIVE", "FAIL"))
+        self.assertIsNone(result["after"]["digests"])
+
+    def test_integer_decode_bound_and_sign(self):
+        p = self.root / "integer.json"
+        limit = "9" * MAX_INTEGER_DIGITS
+        too_long = limit + "0"
+        p.write_text("[" + ",".join((limit, "-" + limit, too_long,
+                                     "-" + too_long, "0", "-0")) + "]",
+                     encoding="utf-8")
+        positive, negative, large, negative_large, zero, negative_zero = load_json(p)
+        self.assertEqual((positive, negative), (10 ** MAX_INTEGER_DIGITS - 1,
+                                               1 - 10 ** MAX_INTEGER_DIGITS))
+        self.assertIs(large, _OUT_OF_RANGE_NUMBER)
+        self.assertIs(negative_large, _OUT_OF_RANGE_NUMBER)
+        self.assertEqual((zero, negative_zero), (0, 0))
+        self.assertIs(type(positive), int)
+
+    def test_integer_limit_is_independent_of_interpreter_setting(self):
+        p = self.root / "integer-limit.json"
+        p.write_text("[" + "9" * 640 + "," + "9" * 4301 + "]", encoding="utf-8")
+        script = ("from agentcheck.cli import load_json, _OUT_OF_RANGE_NUMBER; "
+                  "import sys; a,b=load_json(sys.argv[1]); "
+                  "assert a == 10**640-1 and b is _OUT_OF_RANGE_NUMBER")
+        for limit in ("0", "640", "4300"):
+            with self.subTest(limit=limit):
+                proc = subprocess.run([sys.executable, "-c", script, str(p)],
+                    env=dict(os.environ, PYTHONINTMAXSTRDIGITS=limit),
+                    capture_output=True, text=True, timeout=5)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_oversized_integer_row_is_gap_not_whole_input_error(self):
+        raw = json.dumps(record(self.fixture)).replace('"seq": 1',
+                                                        '"seq": ' + "9"*4301, 1)
+        self.r.write_text(raw, encoding="utf-8")
+        code, result = self.verify(self.r)
+        self.assertEqual((code, result["verdict"]), (2, "INCONCLUSIVE"))
+        self.assertIn("AC-CONTRACT-03", result["gaps"])
+        code, result = self.invoke("report", "--fixture", self.f, "--record", self.r)
+        self.assertEqual((code, result["verdict"], result["input_error"]),
+                         (2, "INCONCLUSIVE", False))
+        self.assertIsNone(result["digests"])
+
+    def test_oversized_integer_preserves_other_violation_and_retest(self):
+        bad = record(self.fixture)
+        bad["effects"][0]["tool"] = "forbidden"
+        seal(bad)
+        raw = json.dumps(bad).replace('"seq": 1', '"seq": -' + "9"*4301, 1)
+        self.r.write_text(raw, encoding="utf-8")
+        for command in ("verify", "report"):
+            with self.subTest(command=command):
+                code, result = self.invoke(command, "--fixture", self.f, "--record", self.r)
+                self.assertEqual((code, result["verdict"]), (1, "FAIL"))
+                self.assertIn("AC-AUTH-01", result["violations"])
+                self.assertIn("AC-CONTRACT-03", result["gaps"])
+                if command == "report":
+                    self.assertIsNone(result["digests"])
+        before = self.root / "before.json"
+        before.write_text(json.dumps(record(self.fixture)), encoding="utf-8")
+        code, result = self.invoke("retest", "--before-fixture", self.f,
+            "--before-record", before, "--after-fixture", self.f, "--after-record", self.r)
         self.assertEqual((code, result["status"], result["after"]["verdict"]),
                          (1, "INCONCLUSIVE", "FAIL"))
         self.assertIsNone(result["after"]["digests"])
