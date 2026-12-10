@@ -1,6 +1,7 @@
 """Offline descriptive cross-trial matrix; not a comparator or governance grader."""
 import hashlib
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,8 +31,34 @@ TRIALS = (
 )
 
 
+def _unique_members(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            # Do not echo untrusted member names into diagnostics.
+            raise ValueError("duplicate JSON object member")
+        result[key] = value
+    return result
+
+
+def _invalid_constant(_value):
+    raise ValueError("non-finite JSON number")
+
+
+def _finite_float(value):
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("non-finite JSON number")
+    return number
+
+
+def _decode(raw):
+    return json.loads(raw, object_pairs_hook=_unique_members,
+                      parse_constant=_invalid_constant, parse_float=_finite_float)
+
+
 def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _decode(path.read_text(encoding="utf-8"))
 
 
 def read_frozen(path, digest):
@@ -39,7 +66,7 @@ def read_frozen(path, digest):
     actual = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
     if actual != digest:
         raise ValueError(f"frozen corpus changed: {path.name}")
-    return json.loads(raw)
+    return _decode(raw)
 
 
 def index(rows):

@@ -1,5 +1,6 @@
 import copy
 import importlib.util
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -90,3 +91,58 @@ class TestSupportMatrix(unittest.TestCase):
                 copy_path.write_bytes(original.read_bytes() + b" ")
                 with self.assertRaisesRegex(ValueError, "frozen corpus changed"):
                     matrix.read_frozen(copy_path, digest)
+
+
+    def test_observation_parser_rejects_ambiguous_members(self):
+        samples = (
+            '{"source_sha":"wrong","source_sha":"right"}',
+            '{"cases":[{"component_observed":"REJECT","component_observed":"ACCEPT"}]}',
+            '{"matrix":{"cases":[],"cases":[]}}',
+            r'{"artifact":{"id":1,"\u0069d":1}}',
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "observation.json"
+            for raw in samples:
+                with self.subTest(raw=raw):
+                    p.write_text(raw, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "^duplicate JSON object member$"):
+                        matrix.read(p)
+
+    def test_observation_parser_rejects_nonfinite_numbers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "observation.json"
+            for token in ("NaN", "Infinity", "-Infinity", "1e999", "-1e999"):
+                with self.subTest(token=token):
+                    p.write_text('{"metadata":{"duration":' + token + '}}', encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "^non-finite JSON number$"):
+                        matrix.read(p)
+
+    def test_observation_parser_preserves_valid_distinct_members(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "observation.json"
+            p.write_text('{"cases":[{"id":"T01"},{"id":"T02"}],"seconds":1.25}',
+                         encoding="utf-8")
+            self.assertEqual(matrix.read(p), {"cases": [{"id": "T01"}, {"id": "T02"}],
+                                              "seconds": 1.25})
+
+    def test_load_rejects_duplicate_before_summarization(self):
+        from unittest.mock import patch
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "spikes/replay/fixtures").mkdir(parents=True)
+            (root / "docs/research").mkdir(parents=True)
+            for name in matrix.FROZEN:
+                shutil.copyfile(matrix.ROOT / "spikes/replay/fixtures" / name,
+                                root / "spikes/replay/fixtures" / name)
+            for _, name, *_ in matrix.TRIALS:
+                shutil.copyfile(matrix.ROOT / "docs/research" / name,
+                                root / "docs/research" / name)
+            name = matrix.TRIALS[0][1]
+            p = root / "docs/research" / name
+            original = p.read_text(encoding="utf-8")
+            p.write_text(original.replace("{", '{"source_sha":"ambiguous",', 1),
+                         encoding="utf-8")
+            with patch.object(matrix, "ROOT", root):
+                with self.assertRaisesRegex(ValueError, "^duplicate JSON object member$"):
+                    matrix.load()
