@@ -1,9 +1,74 @@
 {
   "version": 1,
   "owner": "cycle-33-ac11-strict-export-json-2026-12-10T05:40:28Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T05:40:28Z",
   "expires_at": "2026-12-10T06:10:28Z",
   "task": "AC-11 strict duplicate-key export parsing; independent integrity regression",
-  "base_sha": "a80e908fd8343d437d7584908e165c361257ddf8"
+  "base_sha": "a80e908fd8343d437d7584908e165c361257ddf8",
+  "released_at": "2026-12-10T05:43:34Z",
+  "checkpoint_sha": "127cbedd5d35f127d6b12eb6f1a3de7f6461e3f8",
+  "checkpoint_branch": "fix/ac11-duplicate-export-keys",
+  "checkpoint_pr": 28,
+  "observed_ci": {
+    "source_sha": "17e57e629bebcdc85af11d9cb01452aaf588a186",
+    "package": {
+      "run_id": 48481534055,
+      "tests": 125,
+      "conclusion": "success"
+    },
+    "replay": {
+      "run_id": 48481533995,
+      "tests": 17,
+      "conclusion": "success"
+    },
+    "mcp": {
+      "run_id": 48481534114,
+      "tests": 20,
+      "conclusion": "success"
+    },
+    "native_allowlist": {
+      "run_id": 48481533992,
+      "component_matches": 24,
+      "conclusion": "success"
+    },
+    "native_inventory": {
+      "run_id": 48481533998,
+      "component_matches": 24,
+      "conclusion": "success"
+    },
+    "checkpoint": [
+      {
+        "id": 48481723384,
+        "name": "Replay smoke",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 48481723504,
+        "name": "AC-11 native decision inventory",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48481723388,
+        "name": "Experimental package",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48481723381,
+        "name": "MCP lab",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48481723496,
+        "name": "AC-11 native allowlist component",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "next_action": "Verify final checkpoint CI; investigate distinct native trajectory component; independent reviews remain required for FR-05 and bundle."
 }
