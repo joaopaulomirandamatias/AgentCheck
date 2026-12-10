@@ -88,3 +88,12 @@ class NativeTrialTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     M["collect"](self.cases, bad)
 
+
+    def test_integer_to_float_payload_swap_rejected(self):
+        row = next(r for r in self.export["results"]["results"] if r["vars"]["case_id"] == "T01")
+        payload = json.loads(row["response"]["output"])
+        self.assertIs(type(payload["events"][0][-1]), int)
+        payload["events"][0][-1] = float(payload["events"][0][-1])
+        row["response"]["output"] = json.dumps(payload)
+        with self.assertRaises(ValueError):
+            M["collect"](self.cases, self.export)
