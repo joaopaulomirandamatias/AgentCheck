@@ -1,0 +1,10 @@
+# AC-11 descriptive cross-component support matrix
+
+Run from repository root:
+
+```sh
+python experiments/ac11-support-matrix/matrix.py
+python -m unittest discover -s tests -p 'test_support_matrix.py' -v
+```
+
+The matrix consumes the three committed observation transcriptions and the two frozen corpora (24 cases). It does not rerun comparators, infer an AgentCheck verdict, perform a combined native execution, or verify raw artifacts. The three separate component experiments are Promptfoo effect tool allowlist, Promptfoo decision inventory, and Inspect sequence format. Each source revision and CI run/job ID is carried forward. Agreement is only against each component's own expected result, not governance accuracy. Eight frozen non-PASS cases accepted by all three were previously observed; this generator computes rather than hardcodes that intersection. Missing/duplicate cases, wrong label or unknown scores fail; disagreement is preserved. AGT's two custom-rule decisions are a different scope and not joined as if they were 24 case-level outcomes. Historical custom-rule results are separate. Independent review and full parity are not established. No extra dependencies, network or API calls. G2 remains open.
