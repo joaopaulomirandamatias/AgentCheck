@@ -1,63 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-27-inspect-2026-12-10T01:43:17.317Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T01:43:17.317Z",
-  "expires_at": "2026-12-10T02:13:17.317Z",
-  "task": "AC-11 Inspect native sequence-format component",
-  "base_sha": "5fe55292b6b8034baf0b57f11109c84b4cc258e7",
-  "released_at": "2026-12-10T01:46:42.042Z",
-  "checkpoint_sha": "6d70781c8f3db2ad1ea1b75ed44494cc9efa5f20",
-  "checkpoint_branch": "experiment/ac11-inspect-sequence",
-  "checkpoint_pr": 22,
-  "observed_ci": {
-    "source_sha": "caaab4e030b344306bf96eafd70f82779d7c5452",
-    "package": {
-      "run_id": 48450931253,
-      "tests": 96,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48450931252,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48450931217,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "native": {
-      "run_id": 48450931563,
-      "component_matches": 24,
-      "conclusion": "success"
-    },
-    "checkpoint": [
-      {
-        "id": 48451144366,
-        "name": "Experimental package",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48451144229,
-        "name": "Replay smoke",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "id": 48451144238,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48451144285,
-        "name": "AC-11 Inspect native sequence format",
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ]
-  },
-  "next_action": "Verify final checkpoint CI; distinct native temporal/correlation component or cross-comparator support matrix; FR-05/bundle still review-gated."
+  "owner": "cycle-28-support-matrix-2026-12-10T02:40:35Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T02:40:35Z",
+  "expires_at": "2026-12-10T03:10:35Z",
+  "task": "AC-11 cross-comparator component evidence matrix",
+  "base_sha": "6d70781c8f3db2ad1ea1b75ed44494cc9efa5f20"
 }
