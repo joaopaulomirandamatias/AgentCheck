@@ -31,6 +31,14 @@ SOURCE_BINDINGS = {
     "inspect_sequence": ("caaab4e030b344306bf96eafd70f82779d7c5452", 48450931563, 148826656638),
     "promptfoo_trajectory": ("6d5f1bcdf1741610a70e5b0f730f9cfe7751c1c0", 48489561836, 148956824536),
 }
+# Exact Git blob IDs of the four historical JSON transcriptions at PR #32.
+# This pins local bytes, not authenticity of the original CI artifacts.
+OBSERVATION_BLOBS = {
+    "promptfoo_allowlist": "eaa2f8903af29a549da08c22eacc193e42f1f2ee",
+    "promptfoo_inventory": "746a0d7e39c1a10a705cea44b08ec4237cb2b659",
+    "inspect_sequence": "ebf89a49696a779813fa8c31fdf0fe8c74e7c4d0",
+    "promptfoo_trajectory": "3b413784a3609efa4eeb9a807d13d640ba111b10",
+}
 NOT_APPLICABLE = {"promptfoo_trajectory": frozenset({"T03", "T07", "T13"})}
 TRIALS = (
     ("promptfoo_allowlist", "ac11-native-observation-20261209.json",
@@ -75,12 +83,20 @@ def read(path):
     return _decode(path.read_text(encoding="utf-8"))
 
 
-def read_frozen(path, digest):
+def _read_pinned(path, digest, label):
     raw = path.read_bytes()
     actual = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
     if actual != digest:
-        raise ValueError(f"frozen corpus changed: {path.name}")
+        raise ValueError(f"{label} changed: {path.name}")
     return _decode(raw)
+
+
+def read_frozen(path, digest):
+    return _read_pinned(path, digest, "frozen corpus")
+
+
+def read_observation(path, digest):
+    return _read_pinned(path, digest, "historical observation")
 
 
 def index(rows):
@@ -171,7 +187,8 @@ def load():
     corpus = []
     for filename, digest in FROZEN.items():
         corpus.extend(read_frozen(ROOT / "spikes/replay/fixtures" / filename, digest)["cases"])
-    observations = {name: read(ROOT / "docs/research" / filename)
+    observations = {name: read_observation(ROOT / "docs/research" / filename,
+                                           OBSERVATION_BLOBS[name])
                     for name, filename, *_ in TRIALS}
     return corpus, observations
 
