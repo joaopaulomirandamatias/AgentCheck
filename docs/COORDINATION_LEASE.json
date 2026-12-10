@@ -1,52 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-28-support-matrix-2026-12-10T02:40:35Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T02:40:35Z",
-  "expires_at": "2026-12-10T03:10:35Z",
-  "task": "AC-11 cross-comparator component evidence matrix",
-  "base_sha": "6d70781c8f3db2ad1ea1b75ed44494cc9efa5f20",
-  "released_at": "2026-12-10T02:44:09.232Z",
-  "checkpoint_sha": "12d817f1092234b2e77beac2d3709ae3ea155dfa",
-  "checkpoint_branch": "experiment/ac11-support-matrix",
-  "checkpoint_pr": 23,
-  "observed_ci": {
-    "source_sha": "0ee37d8ad37ea62c7f8999e4afe70c76b9591236",
-    "package": {
-      "run_id": 48458696802,
-      "tests": 101,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48458696875,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48458696729,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "checkpoint": [
-      {
-        "id": 48458838864,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48458839107,
-        "name": "Experimental package",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48458838941,
-        "name": "Replay smoke",
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ]
-  },
-  "next_action": "Verify final checkpoint CI, distinct native temporal/correlation component if justified, or independently reviewed work. FR-05/bundle review-gated."
+  "owner": "cycle-29-matrix-integrity-2026-12-10T02:47:05Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T02:47:05Z",
+  "expires_at": "2026-12-10T03:17:05Z",
+  "task": "AC-11 frozen corpus and predeclared component expectation integrity",
+  "base_sha": "12d817f1092234b2e77beac2d3709ae3ea155dfa"
 }
