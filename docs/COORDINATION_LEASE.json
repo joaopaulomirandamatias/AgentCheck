@@ -1,9 +1,10 @@
 {
   "version": 1,
   "owner": "cycle-50-native-callback-2026-12-10T21:39Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T21:39:26.314Z",
   "expires_at": "2026-12-10T22:09:26.314Z",
   "task": "AC-11 native govern_and_execute callback effect boundary",
-  "base_sha": "4a367dfc9285e15c75b0827779ccc22b4aac940b"
+  "base_sha": "4a367dfc9285e15c75b0827779ccc22b4aac940b",
+  "released_at": "2026-12-10T21:42:55.996Z"
 }
