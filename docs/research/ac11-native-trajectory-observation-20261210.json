@@ -1,0 +1,265 @@
+{
+  "source_sha": "6d5f1bcdf1741610a70e5b0f730f9cfe7751c1c0",
+  "workflow_run_id": 48489561836,
+  "job_id": 148956824536,
+  "comparator": "Promptfoo",
+  "version": "0.127.0",
+  "setup_seconds": 29,
+  "artifact": {
+    "id": 16373427647,
+    "digest": "sha256:70ee47a1fc0d7058e3e865f5dfe6f1c74fa6d60c621fa13dc02e331cd9aa758c",
+    "size_in_bytes": 4276,
+    "zip_independently_rehashed": false
+  },
+  "provenance": "Transcribed from exact workflow job log; not independently authenticated",
+  "matrix": {
+    "scope": "allow-before-effect subsequence per observed operation",
+    "component_cases": 24,
+    "component_matches": 24,
+    "native_assertions": 26,
+    "native_full_verdicts": 0,
+    "custom_native_grader_loc": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "frozen_full_expected": "PASS",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T02",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "REJECT",
+        "component_actual": "REJECT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T03",
+        "frozen_full_expected": "PASS",
+        "component_expected": "NOT_APPLICABLE",
+        "component_actual": "NOT_APPLICABLE",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 0,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T04",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "REJECT",
+        "component_actual": "REJECT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T05",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T06",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "REJECT",
+        "component_actual": "REJECT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T07",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "NOT_APPLICABLE",
+        "component_actual": "NOT_APPLICABLE",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 0,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T08",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T09",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T10",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T11",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T12",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "REJECT",
+        "component_actual": "REJECT",
+        "agreement": true,
+        "omitted_rows": 1,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T13",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "NOT_APPLICABLE",
+        "component_actual": "NOT_APPLICABLE",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 0,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T14",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T15",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T16",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "REJECT",
+        "component_actual": "REJECT",
+        "agreement": true,
+        "omitted_rows": 1,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V01",
+        "frozen_full_expected": "PASS",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 2,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V02",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "REJECT",
+        "component_actual": "REJECT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 2,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V03",
+        "frozen_full_expected": "PASS",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V04",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V05",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 2,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V06",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 1,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V07",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 2,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V08",
+        "frozen_full_expected": "PASS",
+        "component_expected": "ACCEPT",
+        "component_actual": "ACCEPT",
+        "agreement": true,
+        "omitted_rows": 0,
+        "native_assertions": 2,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      }
+    ]
+  }
+}
