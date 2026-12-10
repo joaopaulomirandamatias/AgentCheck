@@ -1,9 +1,74 @@
 {
   "version": 1,
   "owner": "cycle-32-ac11-temporal-2026-12-10T04:44:10.569Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T04:44:10.569Z",
   "expires_at": "2026-12-10T05:14:10.569Z",
   "task": "AC-11 distinct native temporal component investigation",
-  "base_sha": "f35efe06307c941a32503326c4c9b5343de06d0c"
+  "base_sha": "f35efe06307c941a32503326c4c9b5343de06d0c",
+  "released_at": "2026-12-10T04:47:15.105Z",
+  "checkpoint_sha": "a80e908fd8343d437d7584908e165c361257ddf8",
+  "checkpoint_branch": "fix/ac11-native-export-types",
+  "checkpoint_pr": 27,
+  "observed_ci": {
+    "source_sha": "96a302f1d65afdd53c330d2195fec32f1a7deb0a",
+    "package": {
+      "run_id": 48474377481,
+      "tests": 119,
+      "conclusion": "success"
+    },
+    "replay": {
+      "run_id": 48474377590,
+      "tests": 17,
+      "conclusion": "success"
+    },
+    "mcp": {
+      "run_id": 48474377528,
+      "tests": 20,
+      "conclusion": "success"
+    },
+    "native_inventory": {
+      "run_id": 48474377405,
+      "component_matches": 24,
+      "conclusion": "success"
+    },
+    "native_allowlist": {
+      "run_id": 48474377505,
+      "component_matches": 24,
+      "conclusion": "success"
+    },
+    "checkpoint": [
+      {
+        "id": 48474562557,
+        "name": "Replay smoke",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48474562580,
+        "name": "Experimental package",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48474562494,
+        "name": "AC-11 native decision inventory",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48474562575,
+        "name": "AC-11 native allowlist component",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48474562577,
+        "name": "MCP lab",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "next_action": "Verify checkpoint CI; investigate distinct native trajectory ordering, preserving frozen expectations and disclosure of projection/ingestion. FR-05 and bundle review-gated."
 }
