@@ -1,9 +1,10 @@
 {
   "version": 1,
   "owner": "cycle-53-g2-artifact-byte-verification-2026-12-10T22:41:41Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T22:41:41Z",
   "expires_at": "2026-12-10T23:11:41Z",
   "task": "Record actual ZIP digest, CRC and matrix comparisons of nine historical artifacts and exact checkpoint CI",
-  "base_sha": "9087434cc20b81c280612c241d20f6f992d9dcee"
+  "base_sha": "9087434cc20b81c280612c241d20f6f992d9dcee",
+  "released_at": "2026-12-10T22:43:42.177Z"
 }
