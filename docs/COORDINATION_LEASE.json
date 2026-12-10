@@ -1,9 +1,52 @@
 {
   "version": 1,
   "owner": "cycle-30-ac09-finite-json-2026-12-10T03:40:36Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T03:40:36Z",
   "expires_at": "2026-12-10T04:10:36Z",
   "task": "AC-09 strict finite JSON decoding and regressions",
-  "base_sha": "bb8ba0ece2b4c238feea02e63b446d96644d0a73"
+  "base_sha": "bb8ba0ece2b4c238feea02e63b446d96644d0a73",
+  "released_at": "2026-12-10T03:44:20Z",
+  "checkpoint_sha": "7ed813583911f92b1d00da6fc3090548697f6c8d",
+  "checkpoint_branch": "fix/ac09-finite-json",
+  "checkpoint_pr": 25,
+  "observed_ci": {
+    "source_sha": "ccbd551770fb0776b0b99da89af600a1032d1aeb",
+    "package": {
+      "run_id": 48466466581,
+      "tests": 111,
+      "conclusion": "success"
+    },
+    "replay": {
+      "run_id": 48466466596,
+      "tests": 17,
+      "conclusion": "success"
+    },
+    "mcp": {
+      "run_id": 48466466833,
+      "tests": 20,
+      "conclusion": "success"
+    },
+    "checkpoint": [
+      {
+        "id": 48466630064,
+        "name": "Experimental package",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48466630065,
+        "name": "MCP lab",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48466630068,
+        "name": "Replay smoke",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "next_action": "Verify final checkpoint CI; distinct native temporal/correlation component or independently reviewed work. FR-05/bundle review-gated."
 }
