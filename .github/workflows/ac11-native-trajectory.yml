@@ -1,0 +1,41 @@
+name: AC-11 native trajectory
+on:
+  pull_request:
+    paths: ['experiments/ac11-trajectory/**', '.github/workflows/ac11-native-trajectory.yml', 'spikes/replay/fixtures/**']
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PROMPTFOO_DISABLE_TELEMETRY: '1'
+      PROMPTFOO_DISABLE_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - name: Generate frozen trace projection
+        run: |
+          mkdir -p trajectory-results
+          python3 experiments/ac11-trajectory/trial.py generate trajectory-results/inputs.json
+          wc -l experiments/ac11-trajectory/trial.py experiments/ac11-trajectory/native.mjs > trajectory-results/harness-loc.txt
+      - name: Measure pinned comparator setup
+        run: |
+          start=$(date +%s)
+          npm install --prefix "$RUNNER_TEMP/ac11-trajectory" --no-audit --no-fund promptfoo@0.127.0
+          echo "setup_seconds=$(($(date +%s)-start))" | tee trajectory-results/setup.txt
+          "$RUNNER_TEMP/ac11-trajectory/node_modules/.bin/promptfoo" --version
+      - name: Invoke native assertion directly
+        run: node experiments/ac11-trajectory/native.mjs "$RUNNER_TEMP/ac11-trajectory" trajectory-results/inputs.json trajectory-results/raw.json
+      - name: Validate actual native results
+        shell: bash
+        run: python3 experiments/ac11-trajectory/trial.py collect trajectory-results/raw.json | tee trajectory-results/matrix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ac11-native-trajectory
+          path: trajectory-results/
