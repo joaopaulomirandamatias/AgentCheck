@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-40-ac11-dispatcher-2026-12-10T10:40:41.954Z",
+  "owner": "cycle-41-ac11-dispatcher-diagnosis-2026-12-10T12:41:16Z",
   "status": "active",
-  "acquired_at": "2026-12-10T10:40:41.954Z",
-  "expires_at": "2026-12-10T11:10:41.954Z",
-  "task": "AC-11 assess native AGT SDK dispatcher, or independent eligible harness integrity correction",
-  "base_sha": "b64d11c87bb748ca853347871a2e2946275b02d9"
+  "acquired_at": "2026-12-10T12:41:16Z",
+  "expires_at": "2026-12-10T13:11:16Z",
+  "task": "AC-11 diagnose stock dispatcher integration; preserve frozen predictions",
+  "base_sha": "58e8bdb8971e6b4d826b271c2b7f3b350324f209"
 }
