@@ -52,6 +52,27 @@ class DispatcherHarnessTests(unittest.TestCase):
                 self.assertEqual((policy / (name + ".rego")).read_text(), name)
             self.assertEqual(json.loads((policy / "data.json").read_text())["agt"]["defaults"]["config"], case["config"])
 
+    def test_stock_ifc_namespace_uses_agt_module_not_acs_module(self):
+        # agt_default imports data.agt.ifc; ifc.rego declares the ACS namespace.
+        self.assertEqual(set(TRIAL["MODULES"]), {
+            "agt_default", "approval", "budgets", "confidence", "content_hash",
+            "drift", "egress", "agt_ifc", "patterns", "redact",
+        })
+        workflow = (ROOT / ".github/workflows/ac11-agt-native-dispatcher.yml").read_text()
+        self.assertIn("{agt_default,approval,budgets,confidence,content_hash,drift,egress,agt_ifc,patterns,redact}.rego", workflow)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lib = root / "upstream"
+            lib.mkdir()
+            for name in TRIAL["MODULES"]:
+                (lib / (name + ".rego")).write_text(name, encoding="utf-8")
+            (lib / "ifc.rego").write_text("package agent_control_specification.lib.ifc", encoding="utf-8")
+            directory = root / "case"
+            directory.mkdir()
+            TRIAL["prepare"](directory, lib, TRIAL["cases"]()[0])
+            self.assertTrue((directory / "policy/agt_ifc.rego").is_file())
+            self.assertFalse((directory / "policy/ifc.rego").exists())
+
     def test_runtime_errors_cannot_count_as_policy_denials(self):
         case = TRIAL["cases"]()[1]
         result = TRIAL["classify"]("deny", "runtime_error:policy_failed")
