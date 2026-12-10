@@ -1,52 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-37-ac09-review-2026-12-10T07:46:50Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T07:46:50Z",
-  "expires_at": "2026-12-10T08:16:50Z",
-  "task": "AC-09 existing-contract review and eligible hardening",
-  "base_sha": "d56bf5767082ac3f164d80a2d213dd702f5dd593",
-  "released_at": "2026-12-10T07:51:42Z",
-  "checkpoint_sha": "2b73ccee0947fb623e5e7c6d600176961b565d81",
-  "checkpoint_branch": "fix/ac11-matrix-source-binding",
-  "checkpoint_pr": 32,
-  "observed_ci": {
-    "source_sha": "84608df0ff927d20ede0a338d99ce7ca8c27fbe3",
-    "package": {
-      "run_id": 48499103110,
-      "tests": 145,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48499103127,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48499103181,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "checkpoint": [
-      {
-        "id": 48499317595,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48499317660,
-        "name": "Experimental package",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48499317599,
-        "name": "Replay smoke",
-        "status": "completed",
-        "conclusion": "success"
-      }
-    ]
-  },
-  "next_action": "Verify checkpoint CI, assess a distinct native AGT decision component or independently reviewed work; FR-05/bundle remain gated."
+  "owner": "cycle-38-ac11-observation-content-2026-12-10T08:44:30Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T08:44:30Z",
+  "expires_at": "2026-12-10T09:14:30Z",
+  "task": "AC-11 historical transcription byte integrity after AC-09 review",
+  "base_sha": "2b73ccee0947fb623e5e7c6d600176961b565d81"
 }
