@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-35-native-trajectory-2026-12-10T06:40:15.521Z",
+  "owner": "cycle-36-trajectory-evidence-2026-12-10T07:38:35Z",
   "status": "active",
-  "acquired_at": "2026-12-10T06:40:15.521Z",
-  "expires_at": "2026-12-10T07:10:15.521Z",
-  "task": "AC-11 pinned native trajectory sequence experiment",
-  "base_sha": "21ef20616c61748f106105be6b2d4b19bd0f1415"
+  "acquired_at": "2026-12-10T07:38:35Z",
+  "expires_at": "2026-12-10T08:08:35Z",
+  "task": "AC-11 record exact native trajectory evidence and support matrix",
+  "base_sha": "6d5f1bcdf1741610a70e5b0f730f9cfe7751c1c0"
 }
