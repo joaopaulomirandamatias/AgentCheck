@@ -17,3 +17,6 @@ Four distinct outputs: native chain validation, receipt inventory, receipt-to-ob
 | M09 | Wrong tool executed | VALID | MATCH | MISMATCH | FAIL |
 
 Acceptance: six focused regression methods pass; nine actual stdio scenarios match predeclared tuples; CI preserves failures and archives observed output at exact SHA. Existing package/replay/MCP workflows pass. No contract, historical corpus, policy enforcement, paid infrastructure or production scope changes. Shared local trust domain; no independent attestation, transitive dependency audit, native AGT enforcement or proof of competitive superiority. A missing terminal or inconsistent collector prevents a completeness comparison. Actual CI results pending.
+
+## Observed results
+Exact source 08223d1def0697c28a86002098b6e4e576890680: all four workflows completed successfully. Nine of nine predeclared tuples matched in [native/MCP job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48643323165/job/149498545640); six focused regression methods passed. [Permanent matrix](ac11-mcp-receipt-correlation-observation-20261210.json) records log-derived results and artifact metadata. The three separate receipt-related controls do not replace or extend the v0.5 verdict. See evidence registry checkpoint 49 for limitations.
