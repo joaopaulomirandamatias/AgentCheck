@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-38-ac11-observation-content-2026-12-10T08:44:30Z",
+  "owner": "cycle-39-ac11-agt-content-hash-2026-12-10T09:40:11Z",
   "status": "active",
-  "acquired_at": "2026-12-10T08:44:30Z",
-  "expires_at": "2026-12-10T09:14:30Z",
-  "task": "AC-11 historical transcription byte integrity after AC-09 review",
-  "base_sha": "2b73ccee0947fb623e5e7c6d600176961b565d81"
+  "acquired_at": "2026-12-10T09:40:11Z",
+  "expires_at": "2026-12-10T10:10:11Z",
+  "task": "AC-11 stock AGT content-hash Rego component trial",
+  "base_sha": "937d612304569bccdaf97945b4682b9c32fed94d"
 }
