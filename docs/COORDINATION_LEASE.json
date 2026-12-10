@@ -1,52 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-25-2026-12-10T00:40:33.939Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T00:40:33.939Z",
-  "expires_at": "2026-12-10T01:10:33.939Z",
-  "task": "FR-08 existing report deterministic mapping order regression",
-  "base_sha": "442f82c1ff664fb254f1daa29b2b530f4b756639",
-  "released_at": "2026-12-10T00:42:33.735Z",
-  "checkpoint_sha": "931e2ad3bcd6cb0531136d28df09e85c95791589",
-  "checkpoint_branch": "fix/fr08-deterministic-html",
-  "checkpoint_pr": 20,
-  "observed_ci": {
-    "source_sha": "8cc2911060f79449c8ee2f7753dde4331030c61e",
-    "package": {
-      "run_id": 48441951291,
-      "tests": 86,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48441951312,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48441951356,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "checkpoint": [
-      {
-        "id": 48442108298,
-        "name": "Experimental package",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48442108239,
-        "name": "Replay smoke",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48442108260,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ]
-  },
-  "next_action": "Verify checkpoint CI, then distinct Inspect/AGT native-component trial or approved FR-05/bundle work."
+  "owner": "cycle-26-schema-2026-12-10T00:44:53.338Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T00:44:53.338Z",
+  "expires_at": "2026-12-10T01:14:53.338Z",
+  "task": "AC-09 align v0.5 schema ID and digest boundaries with runtime",
+  "base_sha": "931e2ad3bcd6cb0531136d28df09e85c95791589"
 }
