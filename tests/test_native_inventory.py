@@ -86,3 +86,48 @@ class NativeInventoryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     M["collect"](self.cases, bad)
 
+    def test_duplicate_payload_members_rejected_before_comparison(self):
+        row = self.export["results"]["results"][0]
+        original = row["response"]["output"]
+        # Last value is the original; the ordinary decoder hides the first.
+        for prefix in ('"events":null,', r'"\u0065vents":null,'):
+            with self.subTest(prefix=prefix):
+                row["response"]["output"] = "{" + prefix + original[1:]
+                self.assertEqual(json.loads(row["response"]["output"]), json.loads(original))
+                with self.assertRaisesRegex(ValueError, "duplicate JSON object member"):
+                    M["collect"](self.cases, self.export)
+
+    def test_duplicate_outer_export_members_rejected_by_cli(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        original = json.dumps(self.export)
+        # An earlier error counter or grade is hidden by a later member.
+        for old, replacement in (
+            ('"errors": 0', '"errors": 1, "errors": 0'),
+            ('"success": true', '"success": false, "success": true'),
+            ('"errors": 0', r'"\u0065rrors": 1, "errors": 0'),
+        ):
+            with self.subTest(old=old, replacement=replacement), TemporaryDirectory() as tmp:
+                raw = original.replace(old, replacement, 1)
+                self.assertNotEqual(raw, original)
+                self.assertEqual(json.loads(raw), self.export)
+                path = Path(tmp) / "export.json"
+                path.write_text(raw, encoding="utf-8")
+                output = StringIO()
+                with patch("sys.argv", ["trial.py", "collect", str(path)]), redirect_stdout(output):
+                    with self.assertRaisesRegex(ValueError, "duplicate JSON object member"):
+                        M["main"]()
+                self.assertEqual(output.getvalue(), "")
+                path.write_text(original, encoding="utf-8")
+                with patch("sys.argv", ["trial.py", "collect", str(path)]), redirect_stdout(output):
+                    M["main"]()
+                self.assertEqual(json.loads(output.getvalue())["component_matches"], 24)
+
+    def test_duplicate_nested_members_and_distinct_object_keys(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object member"):
+            M["load_export_json"]('{"outer":[{"x":1,"x":1}]}')
+        self.assertEqual(M["load_export_json"]('{"a":{"x":1},"b":{"x":2}}'),
+                         {"a": {"x": 1}, "b": {"x": 2}})

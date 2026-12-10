@@ -58,6 +58,19 @@ def config(cases):
     ]}
 
 
+def load_export_json(raw):
+    """Reject ambiguous object members before decoding loses their identity."""
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                # Do not echo untrusted keys or values in diagnostics.
+                raise ValueError("duplicate JSON object member in native export")
+            result[key] = value
+        return result
+    return json.loads(raw, object_pairs_hook=unique_object)
+
+
 def collect(cases, exported):
     if exported.get("shareableUrl"):
         raise ValueError("unexpected shared evaluation")
@@ -73,7 +86,7 @@ def collect(cases, exported):
             raise ValueError("unknown or duplicate result")
         # Preserve JSON type identity (Python equality would equate true and 1).
         expected_payload = json.dumps(cases[key][0], sort_keys=True, separators=(",", ":"), allow_nan=False)
-        actual_payload = json.dumps(json.loads(row["response"]["output"]),
+        actual_payload = json.dumps(load_export_json(row["response"]["output"]),
                                     sort_keys=True, separators=(",", ":"), allow_nan=False)
         if actual_payload != expected_payload:
             raise ValueError("native payload changed")
@@ -105,7 +118,7 @@ def main():
     if action == "generate":
         Path(path).write_text(json.dumps(config(cases), indent=2) + "\n")
     elif action == "collect":
-        matrix = collect(cases, json.loads(Path(path).read_text()))
+        matrix = collect(cases, load_export_json(Path(path).read_text(encoding="utf-8")))
         print(json.dumps(matrix, indent=2))
         if matrix["component_matches"] != matrix["component_cases"]:
             raise SystemExit(1)
