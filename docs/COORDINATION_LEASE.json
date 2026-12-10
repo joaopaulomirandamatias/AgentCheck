@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-53-g2-artifact-byte-verification-2026-12-10T22:41:41Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T22:41:41Z",
-  "expires_at": "2026-12-10T23:11:41Z",
-  "task": "Record actual ZIP digest, CRC and matrix comparisons of nine historical artifacts and exact checkpoint CI",
-  "base_sha": "9087434cc20b81c280612c241d20f6f992d9dcee",
-  "released_at": "2026-12-10T22:43:42.177Z"
+  "owner": "cycle-54-g2-reproducible-artifact-check-2026-12-10T23:41:38Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T23:41:38Z",
+  "expires_at": "2026-12-11T00:11:38Z",
+  "task": "Implement offline reproducible verification of already pinned G2 ZIP artifacts, no new native trial",
+  "base_sha": "05536786f33d954bb8cfb28dc61b701ca3fbe34e"
 }
