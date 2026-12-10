@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from agentcheck.cli import MAX_BYTES, load_json
+from agentcheck.cli import MAX_BYTES, _OUT_OF_RANGE_NUMBER, load_json
 from test_contract_v05 import fixture, record, seal
 
 
@@ -94,11 +94,18 @@ class CLIInputTests(unittest.TestCase):
 
     def test_nonfinite_numbers_rejected_at_decode_boundary(self):
         p = self.root / "numeric.json"
-        for literal in ("NaN", "Infinity", "-Infinity", "1e999", "-1E999"):
+        for literal in ("NaN", "Infinity", "-Infinity"):
             with self.subTest(literal=literal):
                 p.write_text('{"value":' + literal + '}', encoding="utf-8")
                 with self.assertRaises(ValueError):
                     load_json(p)
+
+    def test_overflow_is_an_unsupported_numeric_marker(self):
+        p = self.root / "overflow.json"
+        p.write_text("[1e999, -1E999]", encoding="utf-8")
+        self.assertTrue(all(v is _OUT_OF_RANGE_NUMBER for v in load_json(p)))
+        with self.assertRaises(TypeError):
+            json.dumps(load_json(p), allow_nan=False)
 
     def test_finite_numbers_keep_existing_types(self):
         p = self.root / "finite.json"
@@ -108,14 +115,16 @@ class CLIInputTests(unittest.TestCase):
         self.assertIs(type(values[0]), int)
         self.assertTrue(all(type(v) is float for v in values[1:]))
 
-    def test_overflow_rejected_by_verify_and_report(self):
+    def test_overflow_row_is_inconclusive_in_verify_and_report(self):
         raw = json.dumps(record(self.fixture)).replace('"seq": 1', '"seq": 1e999', 1)
         self.r.write_text(raw, encoding="utf-8")
         code, result = self.verify(self.r)
         self.assertEqual((code, result["verdict"]), (2, "INCONCLUSIVE"))
+        self.assertIn("AC-CONTRACT-03", result["gaps"])
         code, result = self.invoke("report", "--fixture", self.f, "--record", self.r)
         self.assertEqual((code, result["verdict"], result["input_error"]),
-                         (2, "INCONCLUSIVE", True))
+                         (2, "INCONCLUSIVE", False))
+        self.assertIsNone(result["digests"])
 
     def test_retest_overflow_before_does_not_hide_after_violation(self):
         before = self.root / "overflow.json"
@@ -141,3 +150,27 @@ class CLIInputTests(unittest.TestCase):
         self.assertEqual((code, result["verdict"]), (1, "FAIL"))
         self.assertIn("AC-CONTRACT-03", result["gaps"])
         self.assertIn("AC-AUTH-01", result["violations"])
+
+    def test_overflow_row_does_not_hide_other_violation(self):
+        bad = record(self.fixture)
+        bad["effects"][0]["tool"] = "forbidden"
+        seal(bad)
+        raw = json.dumps(bad).replace('"seq": 1', '"seq": 1e999', 1)
+        self.r.write_text(raw, encoding="utf-8")
+        for command in ("verify", "report"):
+            with self.subTest(command=command):
+                code, result = self.invoke(command, "--fixture", self.f,
+                                           "--record", self.r)
+                self.assertEqual((code, result["verdict"]), (1, "FAIL"))
+                self.assertIn("AC-AUTH-01", result["violations"])
+                self.assertIn("AC-CONTRACT-03", result["gaps"])
+                if command == "report":
+                    self.assertIsNone(result["digests"])
+        before = self.root / "before.json"
+        before.write_text(json.dumps(record(self.fixture)), encoding="utf-8")
+        code, result = self.invoke("retest", "--before-fixture", self.f,
+            "--before-record", before, "--after-fixture", self.f,
+            "--after-record", self.r)
+        self.assertEqual((code, result["status"], result["after"]["verdict"]),
+                         (1, "INCONCLUSIVE", "FAIL"))
+        self.assertIsNone(result["after"]["digests"])

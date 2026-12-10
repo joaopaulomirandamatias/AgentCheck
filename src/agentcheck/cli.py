@@ -11,6 +11,10 @@ from .reporting import create_report, invalid_input_report, render_html
 from .retest import compare_retest, retest_exit_code
 
 MAX_BYTES = 1024 * 1024
+# A syntactically valid JSON number may exceed Python's finite float range.
+# Keep it as a non-serializable, non-numeric marker so a malformed row cannot
+# mask a separately well-formed observed violation. Never expose its lexeme.
+_OUT_OF_RANGE_NUMBER = object()
 
 def load_json(path):
     def unique(pairs):
@@ -24,9 +28,7 @@ def load_json(path):
         raise ValueError("non-finite JSON number")
     def finite_float(value):
         parsed = float(value)
-        if not math.isfinite(parsed):
-            raise ValueError("JSON number exceeds finite float range")
-        return parsed
+        return parsed if math.isfinite(parsed) else _OUT_OF_RANGE_NUMBER
     # A byte cap alone does not bound a blocking read from a FIFO or device.
     # Check before open and recheck the opened descriptor; nonblocking open
     # avoids waiting for a FIFO writer if the path is replaced between checks.
