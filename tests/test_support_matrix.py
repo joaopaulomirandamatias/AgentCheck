@@ -19,7 +19,11 @@ class TestSupportMatrix(unittest.TestCase):
         self.assertEqual(result["case_count"], 24)
         self.assertEqual(set(result["component_agreement"].values()), {24})
         self.assertEqual(result["accepted_non_pass_ids"],
-                         ["T02", "T04", "T07", "T08", "T09", "T14", "V02", "V07"])
+                         ["T08", "T09", "T14", "V07"])
+        self.assertEqual(result["all_components_accept_count"], 8)
+        self.assertEqual(result["component_executed_cases"]["promptfoo_trajectory"], 21)
+        self.assertEqual(result["component_executed_matches"]["promptfoo_trajectory"], 21)
+        self.assertEqual(result["component_not_applicable_count"]["promptfoo_trajectory"], 3)
         self.assertEqual(result["full_native_verdict_count"], 0)
         self.assertEqual({r["full_native_verdict"] for r in result["cases"]}, {"NOT_RUN"})
 
@@ -146,3 +150,48 @@ class TestSupportMatrix(unittest.TestCase):
             with patch.object(matrix, "ROOT", root):
                 with self.assertRaisesRegex(ValueError, "^duplicate JSON object member$"):
                     matrix.load()
+
+    def test_trajectory_non_execution_is_not_acceptance(self):
+        result = matrix.summarize(self.corpus, self.obs)
+        rows = {r["id"]: r for r in result["cases"]}
+        for cid in ("T03", "T07", "T13"):
+            with self.subTest(cid=cid):
+                self.assertEqual(rows[cid]["components"]["promptfoo_trajectory"],
+                                 {"expected": "NOT_APPLICABLE", "observed": "NOT_APPLICABLE"})
+                self.assertFalse(rows[cid]["all_components_accept"])
+
+    def test_trajectory_non_execution_expectation_cannot_be_rewritten(self):
+        row = next(r for r in self.obs["promptfoo_trajectory"]["matrix"]["cases"] if r["id"] == "T03")
+        row["component_expected"] = row["component_actual"] = "ACCEPT"
+        row["native_assertions"] = 1
+        with self.assertRaisesRegex(ValueError, "predeclared"):
+            matrix.summarize(self.corpus, self.obs)
+
+    def test_trajectory_execution_counts_must_match_observation(self):
+        for cid, value in (("T03", 1), ("T01", 0), ("T01", True), ("T01", 1.0), ("T01", -1)):
+            obs = copy.deepcopy(self.obs)
+            row = next(r for r in obs["promptfoo_trajectory"]["matrix"]["cases"] if r["id"] == cid)
+            row["native_assertions"] = value
+            with self.subTest(cid=cid, value=value), self.assertRaisesRegex(ValueError, "execution count"):
+                matrix.summarize(self.corpus, obs)
+
+    def test_trajectory_disagreement_is_preserved(self):
+        row = next(r for r in self.obs["promptfoo_trajectory"]["matrix"]["cases"] if r["id"] == "T01")
+        row["component_actual"] = "REJECT"
+        result = matrix.summarize(self.corpus, self.obs)
+        self.assertEqual(result["component_agreement"]["promptfoo_trajectory"], 23)
+        self.assertEqual(result["component_executed_matches"]["promptfoo_trajectory"], 20)
+        self.assertFalse(result["cases"][0]["all_components_accept"])
+
+    def test_non_execution_not_allowed_for_other_components(self):
+        row = self.obs["inspect_sequence"]["cases"][0]
+        row["component_observed"] = "NOT_APPLICABLE"
+        with self.assertRaisesRegex(ValueError, "unrecognized component"):
+            matrix.summarize(self.corpus, self.obs)
+
+    def test_component_result_rejects_non_string_json(self):
+        for value in ([], {}, True, 1, None):
+            obs = copy.deepcopy(self.obs)
+            obs["promptfoo_trajectory"]["matrix"]["cases"][0]["component_actual"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "unrecognized component"):
+                matrix.summarize(self.corpus, obs)
