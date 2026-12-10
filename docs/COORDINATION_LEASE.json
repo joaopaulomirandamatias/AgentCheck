@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-46-ac09-contract-review-2026-12-10T17:40:52Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T17:40:52Z",
-  "expires_at": "2026-12-10T18:10:52Z",
-  "task": "AC-09 contract regression or AC-11 evidence completeness",
-  "base_sha": "e315f307268def66fd340ea16f656cfd0bde256f",
-  "released_at": "2026-12-10T17:47:00Z"
+  "owner": "cycle-47-mock-effect-collector",
+  "status": "active",
+  "acquired_at": "2026-12-10T18:47:08.555Z",
+  "expires_at": "2026-12-10T19:17:08.555Z",
+  "task": "AC-11 separately instrumented mock collector and evidence verification",
+  "base_sha": "2b1bee0b77a42fd1eeefad716ea0b947dffd4fea"
 }
