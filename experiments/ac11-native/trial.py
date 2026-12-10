@@ -53,6 +53,19 @@ def config(cases):
     }
 
 
+def load_export_json(raw):
+    """Reject ambiguous object members before decoding loses their identity."""
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                # Do not echo untrusted keys or values in diagnostics.
+                raise ValueError("duplicate JSON object member in native export")
+            result[key] = value
+        return result
+    return json.loads(raw, object_pairs_hook=unique_object)
+
+
 def collect(cases, exported):
     """Validate the actual native export, without running a substitute classifier."""
     if exported.get("shareableUrl"):
@@ -69,7 +82,7 @@ def collect(cases, exported):
         if key not in cases or key in rows:
             raise ValueError("unknown or duplicate native case")
         # Python equality conflates bool/int and int/float; preserve JSON types.
-        actual = json.dumps(json.loads(row["response"]["output"]),
+        actual = json.dumps(load_export_json(row["response"]["output"]),
                             sort_keys=True, separators=(",", ":"), allow_nan=False)
         expected = json.dumps(planned[key], sort_keys=True, separators=(",", ":"), allow_nan=False)
         if actual != expected:
@@ -112,7 +125,7 @@ def main():
     if action == "generate":
         Path(path).write_text(json.dumps(config(cases), indent=2) + "\n")
     elif action == "collect":
-        result = collect(cases, json.loads(Path(path).read_text()))
+        result = collect(cases, load_export_json(Path(path).read_text(encoding="utf-8")))
         print(json.dumps(result, indent=2))
         if result["component_matches"] != result["component_cases"]:
             raise SystemExit(1)
