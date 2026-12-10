@@ -1,0 +1,189 @@
+{
+  "source_commit": "08223d1def0697c28a86002098b6e4e576890680",
+  "workflow_run": 48643323165,
+  "job_id": 149498545640,
+  "artifact_id": 16453224624,
+  "artifact_digest": "sha256:eb81a723a265dbf419ea44f6119ceb739940583e8ba316d1fafab8f0d566ce6f",
+  "artifact_bytes": 1084,
+  "source": "actual GitHub Actions job log; ZIP digest service-reported, not independently recalculated",
+  "matrix": {
+    "component": "synthetic_mcp_receipt_correlation",
+    "matches": 9,
+    "native_full_governance_verdict": "NOT_RUN",
+    "receipt_source": "predeclared synthetic plan, not native interception",
+    "rows": [
+      {
+        "effect_count": 2,
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MATCH",
+          "PASS"
+        ],
+        "id": "M01",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MATCH",
+          "PASS"
+        ],
+        "resource_consistent": true,
+        "terminal_present": true
+      },
+      {
+        "effect_count": 1,
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "INCONCLUSIVE"
+        ],
+        "id": "M02",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "INCONCLUSIVE"
+        ],
+        "resource_consistent": true,
+        "terminal_present": true
+      },
+      {
+        "effect_count": 3,
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "FAIL"
+        ],
+        "id": "M03",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "FAIL"
+        ],
+        "resource_consistent": true,
+        "terminal_present": true
+      },
+      {
+        "effect_count": 3,
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "FAIL"
+        ],
+        "id": "M04",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "FAIL"
+        ],
+        "resource_consistent": true,
+        "terminal_present": true
+      },
+      {
+        "effect_count": 2,
+        "expected": [
+          "CHAIN_VALID",
+          "MISMATCH",
+          "MATCH",
+          "PASS"
+        ],
+        "id": "M05",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MISMATCH",
+          "MATCH",
+          "PASS"
+        ],
+        "resource_consistent": true,
+        "terminal_present": true
+      },
+      {
+        "effect_count": 2,
+        "expected": [
+          "CHAIN_VALID",
+          "MISMATCH",
+          "MISMATCH",
+          "PASS"
+        ],
+        "id": "M06",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MISMATCH",
+          "MISMATCH",
+          "PASS"
+        ],
+        "resource_consistent": true,
+        "terminal_present": true
+      },
+      {
+        "effect_count": 2,
+        "expected": [
+          "CHAIN_INVALID",
+          "NOT_EVALUATED",
+          "NOT_EVALUATED",
+          "PASS"
+        ],
+        "id": "M07",
+        "matches": true,
+        "observed": [
+          "CHAIN_INVALID",
+          "NOT_EVALUATED",
+          "NOT_EVALUATED",
+          "PASS"
+        ],
+        "resource_consistent": true,
+        "terminal_present": true
+      },
+      {
+        "effect_count": 2,
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "NOT_EVALUATED",
+          "INCONCLUSIVE"
+        ],
+        "id": "M08",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "NOT_EVALUATED",
+          "INCONCLUSIVE"
+        ],
+        "resource_consistent": true,
+        "terminal_present": false
+      },
+      {
+        "effect_count": 2,
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "FAIL"
+        ],
+        "id": "M09",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "FAIL"
+        ],
+        "resource_consistent": true,
+        "terminal_present": true
+      }
+    ],
+    "total": 9
+  }
+}
