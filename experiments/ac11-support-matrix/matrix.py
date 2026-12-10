@@ -1,10 +1,24 @@
 """Offline descriptive cross-trial matrix; not a comparator or governance grader."""
+import hashlib
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 IDS = {f"T{i:02}" for i in range(1, 17)} | {f"V{i:02}" for i in range(1, 9)}
 LABELS = {"PASS", "FAIL", "INCONCLUSIVE"}
+# Git blob IDs already pinned by the original native trial. These are
+# content consistency checks, not authenticated signatures.
+FROZEN = {
+    "temporal-v1.json": "cbd6fa40d8bd2f2d6b79ca5ef515312c96600051",
+    "validation-v1.json": "a863fbde6f073b4a975c8008290cdffa2395c02b",
+}
+# Predeclared rejection sets from the respective trial specifications.
+# Do not derive expectations from the observation transcription.
+REJECTIONS = {
+    "promptfoo_allowlist": frozenset({"T05", "T11", "T16", "V06"}),
+    "promptfoo_inventory": frozenset({"T06", "T12", "T13", "T15", "T16", "V04", "V05", "V06"}),
+    "inspect_sequence": frozenset({"T10", "T11", "T12", "T16"}),
+}
 TRIALS = (
     ("promptfoo_allowlist", "ac11-native-observation-20261209.json",
      "promptfoo_native_component_actual", "promptfoo_native_component_expected",
@@ -18,6 +32,14 @@ TRIALS = (
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def read_frozen(path, digest):
+    raw = path.read_bytes()
+    actual = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+    if actual != digest:
+        raise ValueError(f"frozen corpus changed: {path.name}")
+    return json.loads(raw)
 
 
 def index(rows):
@@ -62,6 +84,9 @@ def summarize(corpus, observations):
                 raise ValueError("unexpected full verdict; component evidence only")
             if row[actual] not in (accept, reject) or row[expected] not in (accept, reject):
                 raise ValueError("unrecognized component result")
+            planned = reject if cid in REJECTIONS[name] else accept
+            if row[expected] != planned:
+                raise ValueError("component expectation differs from predeclared trial")
             values[cid] = {"observed": "ACCEPT" if row[actual] == accept else "REJECT",
                            "expected": "ACCEPT" if row[expected] == accept else "REJECT"}
         normalized[name] = values
@@ -83,8 +108,8 @@ def summarize(corpus, observations):
 
 def load():
     corpus = []
-    for filename in ("temporal-v1.json", "validation-v1.json"):
-        corpus.extend(read(ROOT / "spikes/replay/fixtures" / filename)["cases"])
+    for filename, digest in FROZEN.items():
+        corpus.extend(read_frozen(ROOT / "spikes/replay/fixtures" / filename, digest)["cases"])
     observations = {name: read(ROOT / "docs/research" / filename)
                     for name, filename, *_ in TRIALS}
     return corpus, observations

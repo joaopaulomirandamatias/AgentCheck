@@ -56,3 +56,37 @@ class TestSupportMatrix(unittest.TestCase):
         result = matrix.summarize(self.corpus, self.obs)
         self.assertEqual(result["component_agreement"]["inspect_sequence"], 23)
         self.assertFalse(result["cases"][0]["all_components_accept"])
+
+    def test_predeclared_expectations_cannot_be_rewritten(self):
+        for name, _, actual, expected, _, accept, reject in matrix.TRIALS:
+            obs = copy.deepcopy(self.obs)
+            rows = obs[name]["cases"] if name == "inspect_sequence" else obs[name]["matrix"]["cases"]
+            row = next(r for r in rows if r["id"] == "T01")
+            self.assertEqual(row[expected], accept)
+            # Changing both fields would previously preserve apparent agreement.
+            row[expected] = row[actual] = reject
+            with self.subTest(trial=name), self.assertRaisesRegex(ValueError, "predeclared"):
+                matrix.summarize(self.corpus, obs)
+
+    def test_rejection_expectation_cannot_be_rewritten(self):
+        for name, _, actual, expected, _, accept, reject in matrix.TRIALS:
+            obs = copy.deepcopy(self.obs)
+            rows = obs[name]["cases"] if name == "inspect_sequence" else obs[name]["matrix"]["cases"]
+            row = next(r for r in rows if r["id"] in matrix.REJECTIONS[name])
+            self.assertEqual(row[expected], reject)
+            row[expected] = row[actual] = accept
+            with self.subTest(trial=name), self.assertRaisesRegex(ValueError, "predeclared"):
+                matrix.summarize(self.corpus, obs)
+
+    def test_frozen_bytes_checked_before_parsing(self):
+        import tempfile
+        for filename, digest in matrix.FROZEN.items():
+            original = matrix.ROOT / "spikes/replay/fixtures" / filename
+            with self.subTest(filename=filename), tempfile.TemporaryDirectory() as tmp:
+                copy_path = Path(tmp) / filename
+                copy_path.write_bytes(original.read_bytes())
+                self.assertEqual(matrix.read_frozen(copy_path, digest), matrix.read(original))
+                # Valid JSON with unchanged labels still is not the frozen corpus.
+                copy_path.write_bytes(original.read_bytes() + b" ")
+                with self.assertRaisesRegex(ValueError, "frozen corpus changed"):
+                    matrix.read_frozen(copy_path, digest)
