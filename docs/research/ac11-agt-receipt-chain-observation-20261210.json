@@ -1,0 +1,94 @@
+{
+  "source": {
+    "head_sha": "f0f9eb718462afdbfcc5c40cc146d378635bad0e",
+    "run_id": 48585065343,
+    "job_id": 149289150931,
+    "artifact_id": 16422583565,
+    "artifact_size_bytes": 1398,
+    "service_reported_digest": "sha256:89b9c22a5012d026314365749d679c6dadd7d28fd25d7b3e2ba0302c6dc3f97e",
+    "artifact_independently_rehashed": false,
+    "cryptography": "46.0.7",
+    "setup_seconds": 7
+  },
+  "observation": {
+    "component": "verify_receipt_chain",
+    "full_governance_verdict": "NOT_RUN",
+    "matches": 12,
+    "rows": [
+      {
+        "expected": "CHAIN_VALID",
+        "id": "R01",
+        "native_error_count": 0,
+        "observed": "CHAIN_VALID"
+      },
+      {
+        "expected": "CHAIN_VALID",
+        "id": "R02",
+        "native_error_count": 0,
+        "observed": "CHAIN_VALID"
+      },
+      {
+        "expected": "CHAIN_VALID",
+        "id": "R03",
+        "native_error_count": 0,
+        "observed": "CHAIN_VALID"
+      },
+      {
+        "expected": "CHAIN_INVALID",
+        "id": "R04",
+        "native_error_count": 1,
+        "observed": "CHAIN_INVALID"
+      },
+      {
+        "expected": "CHAIN_INVALID",
+        "id": "R05",
+        "native_error_count": 3,
+        "observed": "CHAIN_INVALID"
+      },
+      {
+        "expected": "CHAIN_INVALID",
+        "id": "R06",
+        "native_error_count": 1,
+        "observed": "CHAIN_INVALID"
+      },
+      {
+        "expected": "CHAIN_INVALID",
+        "id": "R07",
+        "native_error_count": 1,
+        "observed": "CHAIN_INVALID"
+      },
+      {
+        "expected": "CHAIN_INVALID",
+        "id": "R08",
+        "native_error_count": 1,
+        "observed": "CHAIN_INVALID"
+      },
+      {
+        "expected": "CHAIN_INVALID",
+        "id": "R09",
+        "native_error_count": 1,
+        "observed": "CHAIN_INVALID"
+      },
+      {
+        "expected": "CHAIN_VALID",
+        "id": "R10",
+        "native_error_count": 0,
+        "observed": "CHAIN_VALID"
+      },
+      {
+        "expected": "CHAIN_VALID",
+        "id": "R11",
+        "native_error_count": 0,
+        "observed": "CHAIN_VALID"
+      },
+      {
+        "expected": "CHAIN_INVALID",
+        "id": "R12",
+        "native_error_count": 3,
+        "observed": "CHAIN_INVALID"
+      }
+    ],
+    "total": 12,
+    "upstream_revision": "2a3d2529f5ab5584dca18af397f9ef13b1dee27e"
+  }
+}
