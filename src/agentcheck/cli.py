@@ -11,10 +11,14 @@ from .reporting import create_report, invalid_input_report, render_html
 from .retest import compare_retest, retest_exit_code
 
 MAX_BYTES = 1024 * 1024
-# A syntactically valid JSON number may exceed Python's finite float range.
+# A syntactically valid JSON number may exceed the supported decode range.
 # Keep it as a non-serializable, non-numeric marker so a malformed row cannot
 # mask a separately well-formed observed violation. Never expose its lexeme.
 _OUT_OF_RANGE_NUMBER = object()
+# CPython permits a minimum nonzero integer-string limit of 640 digits.
+# Use a fixed ceiling, independent of PYTHONINTMAXSTRDIGITS, and well above
+# every valid v0.5 sequence. Do not change the process-wide interpreter limit.
+MAX_INTEGER_DIGITS = 640
 
 def load_json(path):
     def unique(pairs):
@@ -29,6 +33,9 @@ def load_json(path):
     def finite_float(value):
         parsed = float(value)
         return parsed if math.isfinite(parsed) else _OUT_OF_RANGE_NUMBER
+    def bounded_int(value):
+        digits = len(value) - (1 if value.startswith("-") else 0)
+        return _OUT_OF_RANGE_NUMBER if digits > MAX_INTEGER_DIGITS else int(value)
     # A byte cap alone does not bound a blocking read from a FIFO or device.
     # Check before open and recheck the opened descriptor; nonblocking open
     # avoids waiting for a FIFO writer if the path is replaced between checks.
@@ -49,7 +56,7 @@ def load_json(path):
     if len(raw) > MAX_BYTES:
         raise ValueError("input exceeds 1 MiB")
     return json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_constant,
-                      parse_float=finite_float)
+                      parse_float=finite_float, parse_int=bounded_int)
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="agentcheck")
