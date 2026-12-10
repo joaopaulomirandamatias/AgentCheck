@@ -1,52 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-31-ac09-bounded-integer-2026-12-10T04:38:09Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T04:38:09Z",
-  "expires_at": "2026-12-10T05:08:09Z",
-  "task": "AC-09 deterministic bounded integer decoding",
-  "base_sha": "7ed813583911f92b1d00da6fc3090548697f6c8d",
-  "released_at": "2026-12-10T04:42:39.744Z",
-  "checkpoint_sha": "f35efe06307c941a32503326c4c9b5343de06d0c",
-  "checkpoint_branch": "fix/ac09-bounded-integer",
-  "checkpoint_pr": 26,
-  "observed_ci": {
-    "source_sha": "d4f499d7c95c21431d443a4e916f5cabdd879aa5",
-    "package": {
-      "run_id": 48473804693,
-      "tests": 115,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48473804501,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48473804574,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "checkpoint": [
-      {
-        "id": 48473970237,
-        "name": "Replay smoke",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "id": 48473970098,
-        "name": "Experimental package",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48473970154,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ]
-  },
-  "next_action": "Verify checkpoint CI; distinct native temporal/correlation component or independent eligible work. FR-05/bundle review-gated."
+  "owner": "cycle-32-ac11-temporal-2026-12-10T04:44:10.569Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T04:44:10.569Z",
+  "expires_at": "2026-12-10T05:14:10.569Z",
+  "task": "AC-11 distinct native temporal component investigation",
+  "base_sha": "f35efe06307c941a32503326c4c9b5343de06d0c"
 }
