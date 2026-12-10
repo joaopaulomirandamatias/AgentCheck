@@ -1,9 +1,10 @@
 {
   "version": 1,
   "owner": "cycle-43-ac11-dispatcher-evidence-2026-12-10T14:47:00Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T14:47:00Z",
   "expires_at": "2026-12-10T15:17:00Z",
   "task": "AC-11 preserve exact native dispatcher evidence and validate observations",
-  "base_sha": "f5cc4e432d98817938da32eae6786cb26950c4d9"
+  "base_sha": "f5cc4e432d98817938da32eae6786cb26950c4d9",
+  "released_at": "2026-12-10T14:51:26Z"
 }
