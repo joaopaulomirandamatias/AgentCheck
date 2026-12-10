@@ -14,7 +14,7 @@ REV = "2a3d2529f5ab5584dca18af397f9ef13b1dee27e"
 OPA_SHA256 = "28e00fd0db09f55ebed607fbb8b94071ade8a01b98827a8133657b576220e237"
 QUERY = "data.agt.defaults.verdict"
 MODULES = ("agt_default", "approval", "budgets", "confidence", "content_hash",
-           "drift", "egress", "ifc", "patterns", "redact")
+           "drift", "egress", "agt_ifc", "patterns", "redact")
 A = "sha256:" + "a" * 64
 B = "sha256:" + "b" * 64
 MISSING = object()

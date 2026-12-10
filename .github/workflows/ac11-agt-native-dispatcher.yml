@@ -61,7 +61,7 @@ jobs:
           chmod 0755 "$RUNNER_TEMP/opa-ac11"
           "$RUNNER_TEMP/opa-ac11" version | tee agt-dispatcher-results/opa-version.txt
           grep -Fx 'Version: 1.23.1' agt-dispatcher-results/opa-version.txt
-          sha256sum upstream-agt/policy-engine/policy/lib/{agt_default,approval,budgets,confidence,content_hash,drift,egress,ifc,patterns,redact}.rego > agt-dispatcher-results/stock-module-digests.txt
+          sha256sum upstream-agt/policy-engine/policy/lib/{agt_default,approval,budgets,confidence,content_hash,drift,egress,agt_ifc,patterns,redact}.rego > agt-dispatcher-results/stock-module-digests.txt
       - name: Run harness tests and actual SDK dispatcher
         shell: bash
         run: |
