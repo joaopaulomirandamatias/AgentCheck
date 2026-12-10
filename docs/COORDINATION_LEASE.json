@@ -1,9 +1,10 @@
 {
   "version": 1,
   "owner": "cycle-49-ac09-triage-2026-12-10T20:41:54.629Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T20:41:54.629Z",
   "expires_at": "2026-12-10T21:11:54.629Z",
   "task": "AC-09 defect triage / AC-11 MCP lab correlation",
-  "base_sha": "0d94481512b16f808a7c5d8820a6f77c5cd8d202"
+  "base_sha": "0d94481512b16f808a7c5d8820a6f77c5cd8d202",
+  "released_at": "2026-12-10T20:45:51.058Z"
 }
