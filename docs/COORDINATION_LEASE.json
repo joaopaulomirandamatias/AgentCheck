@@ -1,9 +1,52 @@
 {
   "version": 1,
   "owner": "cycle-34-matrix-input-integrity-2026-12-10T05:46:52Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-10T05:46:52Z",
   "expires_at": "2026-12-10T06:16:52Z",
   "task": "AC-11 matrix observation input integrity; prevent ambiguous observation transcriptions",
-  "base_sha": "127cbedd5d35f127d6b12eb6f1a3de7f6461e3f8"
+  "base_sha": "127cbedd5d35f127d6b12eb6f1a3de7f6461e3f8",
+  "released_at": "2026-12-10T05:50:38Z",
+  "checkpoint_sha": "21ef20616c61748f106105be6b2d4b19bd0f1415",
+  "checkpoint_branch": "fix/ac11-matrix-observation-json",
+  "checkpoint_pr": 29,
+  "observed_ci": {
+    "source_sha": "5651be214b21c2827991a8677112dc325b15d004",
+    "package": {
+      "run_id": 48482472710,
+      "tests": 129,
+      "conclusion": "success"
+    },
+    "replay": {
+      "run_id": 48482472722,
+      "tests": 17,
+      "conclusion": "success"
+    },
+    "mcp": {
+      "run_id": 48482472783,
+      "tests": 20,
+      "conclusion": "success"
+    },
+    "checkpoint": [
+      {
+        "id": 48482644572,
+        "name": "Experimental package",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48482644586,
+        "name": "MCP lab",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 48482644699,
+        "name": "Replay smoke",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "next_action": "Verify checkpoint CI then investigate distinct native trajectory:tool-sequence component; FR-05 and bundle remain independently review-gated."
 }
