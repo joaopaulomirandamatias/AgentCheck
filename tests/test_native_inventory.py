@@ -73,3 +73,16 @@ class NativeInventoryTests(unittest.TestCase):
         row["success"] = row["gradingResult"]["pass"] = False
         self.export["results"]["stats"].update(successes=15, failures=9)
         self.assertEqual(M["collect"](self.cases, self.export)["component_matches"], 23)
+
+
+    def test_statistics_require_nonnegative_integer_counts(self):
+        for field, value in (("errors", False), ("errors", 0.0),
+                             ("successes", float(self.export["results"]["stats"]["successes"])),
+                             ("failures", float(self.export["results"]["stats"]["failures"])),
+                             ("errors", -1)):
+            with self.subTest(field=field, value=value):
+                bad = copy.deepcopy(self.export)
+                bad["results"]["stats"][field] = value
+                with self.assertRaises(ValueError):
+                    M["collect"](self.cases, bad)
+

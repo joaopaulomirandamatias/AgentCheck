@@ -63,7 +63,8 @@ def collect(cases, exported):
         raise ValueError("unexpected shared evaluation")
     envelope = exported["results"]
     stats = envelope["stats"]
-    if stats.get("errors") != 0:
+    if any(type(stats.get(k)) is not int or stats[k] < 0
+           for k in ("errors", "successes", "failures")) or stats["errors"] != 0:
         raise ValueError("native errors or missing error count")
     rows = {}
     for row in envelope["results"]:
@@ -71,9 +72,9 @@ def collect(cases, exported):
         if key not in cases or key in rows:
             raise ValueError("unknown or duplicate result")
         # Preserve JSON type identity (Python equality would equate true and 1).
-        expected_payload = json.dumps(cases[key][0], sort_keys=True, separators=(",", ":"))
+        expected_payload = json.dumps(cases[key][0], sort_keys=True, separators=(",", ":"), allow_nan=False)
         actual_payload = json.dumps(json.loads(row["response"]["output"]),
-                                    sort_keys=True, separators=(",", ":"))
+                                    sort_keys=True, separators=(",", ":"), allow_nan=False)
         if actual_payload != expected_payload:
             raise ValueError("native payload changed")
         success = row["success"]

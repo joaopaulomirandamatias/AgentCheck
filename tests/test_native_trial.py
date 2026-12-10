@@ -63,3 +63,37 @@ class NativeTrialTests(unittest.TestCase):
         result = M["collect"](self.cases, self.export)
         self.assertEqual(result["component_matches"], 23)
         self.assertEqual(result["cases"][0]["promptfoo_native_component_actual"], "FAIL")
+
+    def test_json_numeric_type_changes_rejected(self):
+        row = next(r for r in self.export["results"]["results"] if r["vars"]["case_id"] == "T12")
+        original = json.loads(row["response"]["output"])
+        self.assertIs(type(original["events"][0][-1]), bool)
+        for value in (1, 1.0):
+            with self.subTest(value=value):
+                payload = copy.deepcopy(original)
+                payload["events"][0][-1] = value
+                row["response"]["output"] = json.dumps(payload)
+                with self.assertRaises(ValueError):
+                    M["collect"](self.cases, self.export)
+
+
+    def test_statistics_require_nonnegative_integer_counts(self):
+        for field, value in (("errors", False), ("errors", 0.0),
+                             ("successes", float(self.export["results"]["stats"]["successes"])),
+                             ("failures", float(self.export["results"]["stats"]["failures"])),
+                             ("errors", -1)):
+            with self.subTest(field=field, value=value):
+                bad = copy.deepcopy(self.export)
+                bad["results"]["stats"][field] = value
+                with self.assertRaises(ValueError):
+                    M["collect"](self.cases, bad)
+
+
+    def test_integer_to_float_payload_swap_rejected(self):
+        row = next(r for r in self.export["results"]["results"] if r["vars"]["case_id"] == "T01")
+        payload = json.loads(row["response"]["output"])
+        self.assertIs(type(payload["events"][0][-1]), int)
+        payload["events"][0][-1] = float(payload["events"][0][-1])
+        row["response"]["output"] = json.dumps(payload)
+        with self.assertRaises(ValueError):
+            M["collect"](self.cases, self.export)
