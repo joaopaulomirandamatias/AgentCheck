@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-45-ac11-receipt-cli-2026-12-10T16:42:26Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T16:42:26Z",
-  "expires_at": "2026-12-10T17:12:26Z",
-  "task": "AC-11 native receipt CLI vs library semantics",
-  "base_sha": "2d2aab6e2b7bcc9d3f8fd4dc96bc288b146df580",
-  "released_at": "2026-12-10T16:46:12Z"
+  "owner": "cycle-46-ac09-contract-review-2026-12-10T17:40:52Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T17:40:52Z",
+  "expires_at": "2026-12-10T18:10:52Z",
+  "task": "AC-09 contract regression or AC-11 evidence completeness",
+  "base_sha": "e315f307268def66fd340ea16f656cfd0bde256f"
 }
