@@ -21,6 +21,16 @@ REJECTIONS = {
     "inspect_sequence": frozenset({"T10", "T11", "T12", "T16"}),
     "promptfoo_trajectory": frozenset({"T02", "T04", "T06", "T12", "T16", "V02"}),
 }
+# Exact CI source tuples independently checked against GitHub run/job metadata
+# for these committed transcriptions. A syntactically valid different SHA or
+# run/job ID is not a source for this historical trial. Updating a source
+# requires an explicit reviewed change to this inventory.
+SOURCE_BINDINGS = {
+    "promptfoo_allowlist": ("14ee6558ed3a959f8df0356d562d03e92959fd1e", 48423432985, 148730566309),
+    "promptfoo_inventory": ("dd13ffee0a2c89d49916b5c4b922cf1fb315b177", 48433145784, 148764827828),
+    "inspect_sequence": ("caaab4e030b344306bf96eafd70f82779d7c5452", 48450931563, 148826656638),
+    "promptfoo_trajectory": ("6d5f1bcdf1741610a70e5b0f730f9cfe7751c1c0", 48489561836, 148956824536),
+}
 NOT_APPLICABLE = {"promptfoo_trajectory": frozenset({"T03", "T07", "T13"})}
 TRIALS = (
     ("promptfoo_allowlist", "ac11-native-observation-20261209.json",
@@ -105,6 +115,8 @@ def summarize(corpus, observations):
         sha = doc["source_sha"]
         if not isinstance(sha, str) or len(sha) != 40 or any(c not in "0123456789abcdef" for c in sha):
             raise ValueError("invalid source revision")
+        if (sha, doc["workflow_run_id"], doc["job_id"]) != SOURCE_BINDINGS[name]:
+            raise ValueError("observation source differs from pinned CI tuple")
         sources[name] = {"file": filename, "source_sha": sha,
                          "workflow_run_id": doc["workflow_run_id"], "job_id": doc["job_id"]}
         values = {}

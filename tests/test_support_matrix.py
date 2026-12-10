@@ -195,3 +195,36 @@ class TestSupportMatrix(unittest.TestCase):
             obs["promptfoo_trajectory"]["matrix"]["cases"][0]["component_actual"] = value
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "unrecognized component"):
                 matrix.summarize(self.corpus, obs)
+
+
+    def test_source_binding_rejects_valid_but_unrelated_metadata(self):
+        for name, _, *_ in matrix.TRIALS:
+            for key, replacement in (("source_sha", "0" * 40),
+                                     ("workflow_run_id", 1),
+                                     ("job_id", 1)):
+                obs = copy.deepcopy(self.obs)
+                obs[name][key] = replacement
+                with self.subTest(trial=name, key=key), self.assertRaisesRegex(
+                        ValueError, "source differs from pinned CI tuple"):
+                    matrix.summarize(self.corpus, obs)
+
+    def test_source_binding_rejects_another_real_trial_tuple(self):
+        keys = ("source_sha", "workflow_run_id", "job_id")
+        for name in self.obs:
+            for other in self.obs:
+                if name == other:
+                    continue
+                obs = copy.deepcopy(self.obs)
+                for key in keys:
+                    obs[name][key] = obs[other][key]
+                with self.subTest(trial=name, substituted=other), self.assertRaisesRegex(
+                        ValueError, "source differs from pinned CI tuple"):
+                    matrix.summarize(self.corpus, obs)
+
+    def test_exact_source_bindings_carried_forward(self):
+        result = matrix.summarize(self.corpus, self.obs)
+        self.assertEqual(set(result["sources"]), set(matrix.SOURCE_BINDINGS))
+        for name, expected in matrix.SOURCE_BINDINGS.items():
+            source = result["sources"][name]
+            self.assertEqual((source["source_sha"], source["workflow_run_id"],
+                              source["job_id"]), expected)
