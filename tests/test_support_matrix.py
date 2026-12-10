@@ -188,3 +188,10 @@ class TestSupportMatrix(unittest.TestCase):
         row["component_observed"] = "NOT_APPLICABLE"
         with self.assertRaisesRegex(ValueError, "unrecognized component"):
             matrix.summarize(self.corpus, self.obs)
+
+    def test_component_result_rejects_non_string_json(self):
+        for value in ([], {}, True, 1, None):
+            obs = copy.deepcopy(self.obs)
+            obs["promptfoo_trajectory"]["matrix"]["cases"][0]["component_actual"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "unrecognized component"):
+                matrix.summarize(self.corpus, obs)

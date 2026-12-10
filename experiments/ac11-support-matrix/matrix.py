@@ -116,7 +116,8 @@ def summarize(corpus, observations):
             vocabulary = {accept: "ACCEPT", reject: "REJECT"}
             if name in NOT_APPLICABLE:
                 vocabulary["NOT_APPLICABLE"] = "NOT_APPLICABLE"
-            if row[actual] not in vocabulary or row[expected] not in vocabulary:
+            if (type(row[actual]) is not str or type(row[expected]) is not str
+                    or row[actual] not in vocabulary or row[expected] not in vocabulary):
                 raise ValueError("unrecognized component result")
             planned = ("NOT_APPLICABLE" if cid in NOT_APPLICABLE.get(name, ())
                        else reject if cid in REJECTIONS[name] else accept)
