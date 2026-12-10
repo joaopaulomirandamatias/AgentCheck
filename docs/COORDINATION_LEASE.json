@@ -1,64 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-39-ac11-agt-content-hash-2026-12-10T09:40:11Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T09:40:11Z",
-  "expires_at": "2026-12-10T10:10:11Z",
-  "task": "AC-11 stock AGT content-hash Rego component trial",
-  "base_sha": "937d612304569bccdaf97945b4682b9c32fed94d",
-  "released_at": "2026-12-10T09:45:36Z",
-  "checkpoint_sha": "b64d11c87bb748ca853347871a2e2946275b02d9",
-  "checkpoint_branch": "experiment/ac11-agt-content-hash",
-  "checkpoint_pr": 34,
-  "observed_ci": {
-    "source_sha": "dcb3e517cdcdb1b71fd9214e8823e1c84248b53e",
-    "package": {
-      "run_id": 48517540476,
-      "tests": 153,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48517540455,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48517540282,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "native": {
-      "run_id": 48517540776,
-      "official_tests": 6,
-      "component_matches": 12,
-      "conclusion": "success"
-    },
-    "checkpoint": [
-      {
-        "id": 48517834857,
-        "name": "Replay smoke",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "id": 48517834858,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48517834910,
-        "name": "AC-11 AGT stock content hash",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "id": 48517835024,
-        "name": "Experimental package",
-        "status": "completed",
-        "conclusion": "success"
-      }
-    ]
-  },
-  "next_action": "Verify checkpoint CI; assess actual AGT SDK/ACS OPA dispatcher using pinned native SDK and verified OPA artifact; no helper-only parity claims; FR-05/bundle remain review-gated."
+  "owner": "cycle-40-ac11-dispatcher-2026-12-10T10:40:41.954Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T10:40:41.954Z",
+  "expires_at": "2026-12-10T11:10:41.954Z",
+  "task": "AC-11 assess native AGT SDK dispatcher, or independent eligible harness integrity correction",
+  "base_sha": "b64d11c87bb748ca853347871a2e2946275b02d9"
 }
