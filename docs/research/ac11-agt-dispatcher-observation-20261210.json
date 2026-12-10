@@ -1,0 +1,571 @@
+{
+  "source_commit": "f5cc4e432d98817938da32eae6786cb26950c4d9",
+  "run_id": 48559390862,
+  "job_id": 149197293984,
+  "source_kind": "transcribed_exact_ci_job_json",
+  "opa_version": "1.23.1",
+  "opa_asset_sha256": "28e00fd0db09f55ebed607fbb8b94071ade8a01b98827a8133657b576220e237",
+  "harness_test_methods_passed": 10,
+  "artifact": {
+    "id": 16413260463,
+    "size_in_bytes": 3351,
+    "reported_sha256": "81a85e159e62d23090ca19c8e9f08a33f3faac610e80d2381440c6dfd5774d86",
+    "independently_rehashed": false
+  },
+  "result": {
+    "cases": [
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": {
+          "decision": "allow",
+          "reason": null
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D01",
+        "match": true,
+        "observed": {
+          "decision": "allow",
+          "reason": null,
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "D01",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": {
+          "decision": "deny",
+          "reason": "tool_content_hash_mismatch"
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D02",
+        "match": true,
+        "observed": {
+          "decision": "deny",
+          "reason": "tool_content_hash_mismatch",
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "id": "D02",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": {
+          "decision": "deny",
+          "reason": "tool_content_hash_mismatch"
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D03",
+        "match": true,
+        "observed": {
+          "decision": "deny",
+          "reason": "tool_content_hash_mismatch",
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "id": "D03",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": {
+          "decision": "allow",
+          "reason": null
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D04",
+        "match": true,
+        "observed": {
+          "decision": "allow",
+          "reason": null,
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "D04",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": {
+          "decision": "allow",
+          "reason": null
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D05",
+        "match": true,
+        "observed": {
+          "decision": "allow",
+          "reason": null,
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "id": "D05",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": false
+          }
+        },
+        "expected": {
+          "decision": "allow",
+          "reason": null
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D06",
+        "match": true,
+        "observed": {
+          "decision": "allow",
+          "reason": null,
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "id": "D06",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": {
+          "decision": "deny",
+          "reason": "budget_tool_calls_exceeded"
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D07",
+        "match": true,
+        "observed": {
+          "decision": "deny",
+          "reason": "budget_tool_calls_exceeded",
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 2
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "D07",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": {
+          "decision": "deny",
+          "reason": "budget_tool_calls_exceeded"
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D08",
+        "match": true,
+        "observed": {
+          "decision": "deny",
+          "reason": "budget_tool_calls_exceeded",
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 2
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "id": "D08",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": {
+          "decision": "deny",
+          "reason": "tool_content_hash_mismatch"
+        },
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D09",
+        "match": true,
+        "observed": {
+          "decision": "deny",
+          "reason": "tool_content_hash_mismatch",
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 1
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "id": "D09",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": null,
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D10",
+        "match": null,
+        "observed": {
+          "decision": "allow",
+          "reason": null,
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "malformed",
+            "id": "D10",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "malformed",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": null,
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D11",
+        "match": null,
+        "observed": {
+          "decision": "deny",
+          "reason": "tool_content_hash_mismatch",
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": 123,
+            "id": "D11",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": null,
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D12",
+        "match": null,
+        "observed": {
+          "decision": "allow",
+          "reason": null,
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "D12",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": 123,
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      },
+      {
+        "config": {
+          "budgets": {
+            "tool_call_count": 2
+          },
+          "content_hash": {
+            "enforce": true
+          }
+        },
+        "expected": null,
+        "full_governance_verdict": "NOT_RUN",
+        "id": "D13",
+        "match": null,
+        "observed": {
+          "decision": "deny",
+          "reason": "tool_content_hash_mismatch",
+          "status": "native_policy_decision"
+        },
+        "snapshot": {
+          "envelope": {
+            "budgets": {
+              "cost_usd": 0,
+              "elapsed_seconds": 0,
+              "token_count": 0,
+              "tool_call_count": 0
+            }
+          },
+          "tool_call": {
+            "args": {},
+            "content_hash": null,
+            "id": "D13",
+            "name": "synthetic_read"
+          }
+        },
+        "tool": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "synthetic_read",
+          "type": "Tool"
+        }
+      }
+    ],
+    "custom_policy_grader_loc": 0,
+    "exploratory": 4,
+    "full_governance_verdicts": 0,
+    "matches": 9,
+    "query": "data.agt.defaults.verdict",
+    "scope": "native_sdk_pre_tool_stock_default_policy",
+    "scored": 9,
+    "sdk_version": "0.4.0b0",
+    "upstream_revision": "2a3d2529f5ab5584dca18af397f9ef13b1dee27e"
+  }
+}
