@@ -1,52 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-26-schema-2026-12-10T00:44:53.338Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T00:44:53.338Z",
-  "expires_at": "2026-12-10T01:14:53.338Z",
-  "task": "AC-09 align v0.5 schema ID and digest boundaries with runtime",
-  "base_sha": "931e2ad3bcd6cb0531136d28df09e85c95791589",
-  "released_at": "2026-12-10T00:47:15.622Z",
-  "checkpoint_sha": "5fe55292b6b8034baf0b57f11109c84b4cc258e7",
-  "checkpoint_branch": "fix/ac09-schema-boundaries",
-  "checkpoint_pr": 21,
-  "observed_ci": {
-    "source_sha": "f5acf02279ab99f2e20ce511d32b49fc1eb4caec",
-    "package": {
-      "run_id": 48442617009,
-      "tests": 91,
-      "conclusion": "success"
-    },
-    "replay": {
-      "run_id": 48442617075,
-      "tests": 17,
-      "conclusion": "success"
-    },
-    "mcp": {
-      "run_id": 48442616954,
-      "tests": 20,
-      "conclusion": "success"
-    },
-    "checkpoint": [
-      {
-        "id": 48442797434,
-        "name": "Replay smoke",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48442797425,
-        "name": "MCP lab",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 48442797422,
-        "name": "Experimental package",
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ]
-  },
-  "next_action": "Verify final checkpoint CI, then distinct Inspect/AGT native component trial; FR-05 and bundle runtime remain review-gated."
+  "owner": "cycle-27-inspect-2026-12-10T01:43:17.317Z",
+  "status": "active",
+  "acquired_at": "2026-12-10T01:43:17.317Z",
+  "expires_at": "2026-12-10T02:13:17.317Z",
+  "task": "AC-11 Inspect native sequence-format component",
+  "base_sha": "5fe55292b6b8034baf0b57f11109c84b4cc258e7"
 }
