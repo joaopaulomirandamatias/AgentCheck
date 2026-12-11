@@ -18,7 +18,8 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12.16'
-      - run: python -m pip install --force-reinstall --require-hashes --only-binary=:all: --no-cache-dir -r .github/ci/bootstrap-py312-hashes.txt
+      - run: |
+          python -m pip install --force-reinstall --require-hashes --only-binary=:all: --no-cache-dir -r .github/ci/bootstrap-py312-hashes.txt
       - run: python -m pip --version
       - name: Test complete MCP dependency hash lock
         run: python .github/ci/test-mcp-hash-lock.py
