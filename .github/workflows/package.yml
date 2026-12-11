@@ -22,7 +22,14 @@ jobs:
           python-version: '3.12.16'
       - run: python -m pip install 'pip==26.3'
       - run: python -m pip --version
-      - run: python -m pip install --verbose --build-constraint .github/ci/build-py312.txt -r .github/ci/package-py312.txt '.[test]'
+      - name: Build twice from clean source snapshots and verify identical wheels
+        run: bash .github/ci/build-reproducible-wheel.sh "$RUNNER_TEMP/agentcheck-wheel" --verify-repeat
+      - name: Install the verified wheel and test dependencies
+        shell: bash
+        run: |
+          wheels=( "$RUNNER_TEMP/agentcheck-wheel/"*.whl )
+          test "${#wheels[@]}" -eq 1 && test -f "${wheels[0]}"
+          python -m pip install --build-constraint .github/ci/build-py312.txt -r .github/ci/package-py312.txt "${wheels[0]}[test]"
       - run: python -m pip check
       - run: python -m pip list --format=freeze
       - run: agentcheck --version
