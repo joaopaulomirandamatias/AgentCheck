@@ -15,6 +15,8 @@ jobs:
           persist-credentials: false
       - name: Verify checkout credentials are not persisted
         run: bash .github/ci/check-no-checkout-extraheader.sh
+      - name: Test checkout credential guard on synthetic Git configs
+        run: bash .github/ci/test-check-no-checkout-extraheader.sh
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12.16'
