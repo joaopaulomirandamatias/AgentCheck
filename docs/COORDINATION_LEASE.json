@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-71-url-boundary-11dec-1840-f2a9",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T18:40:00Z",
   "expires_at": "2026-12-11T19:10:00Z",
   "task": "AC-09 #2: strict CI wheel URL evidence",
-  "base_sha": "7587b37ac68c34b1856f724bf7058bfc84d6754d"
+  "base_sha": "7587b37ac68c34b1856f724bf7058bfc84d6754d",
+  "released_at": "2026-12-11T18:45:48.359Z",
+  "result_sha": "d607b8e3eb591072418adf1c3776a784bb9db9ce"
 }
