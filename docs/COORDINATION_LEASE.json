@@ -1,9 +1,12 @@
 {
   "version": 1,
   "owner": "cycle-63-wheel-repro-2026-12-11T10:44:56.605Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T10:44:56.605Z",
   "expires_at": "2026-12-11T11:14:56.605Z",
   "task": "AC-09 #2: deterministic core CI wheel build and reproducibility check",
-  "base_sha": "f88fcfc9ae7aafb00fcbb756f592d67b5ba3d5f3"
+  "base_sha": "f88fcfc9ae7aafb00fcbb756f592d67b5ba3d5f3",
+  "released_at": "2026-12-11T10:49:54.374Z",
+  "result_sha": "83b6f03c54c026dadec5000533c4f363c9636548",
+  "result_pr": 53
 }
