@@ -84,9 +84,19 @@ def validate(report, pins=None, wheel=None):
         if name in observed or name not in expected or version != expected[name]:
             raise ValueError("unexpected or duplicate distribution/version")
         info = item["download_info"]
-        digest = info["archive_info"]["hashes"]["sha256"]
+        archive = info["archive_info"]
+        hashes = archive["hashes"]
+        digest = hashes["sha256"]
         if not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise ValueError("missing or invalid SHA-256")
+        # The optional legacy hash must agree with the hashes mapping (PyPA).
+        if "hash" in archive:
+            legacy = archive["hash"]
+            if not isinstance(legacy, str) or not re.fullmatch(r"[a-z0-9_]+=[a-f0-9]+", legacy):
+                raise ValueError("invalid legacy archive hash")
+            algorithm, value = legacy.split("=", 1)
+            if hashes.get(algorithm) != value:
+                raise ValueError("inconsistent legacy archive hash")
         url = urlsplit(info["url"])
         if name == local_name:
             if (item["is_direct"] is not True or url.scheme != "file" or url.netloc
