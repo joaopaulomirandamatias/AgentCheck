@@ -244,3 +244,7 @@ Exact draft [PR #47](https://github.com/joaopaulomirandamatias/AgentCheck/pull/4
 
 ## Checkpoint 58 — AC-12 reference identity (2026-12-11 BRT)
 AC-12 reference identity gap resolved by GitHub tag-object/commit lookup, not signature authentication. Tag unsigned; independent standards review remains open. G0–G4 and FR-05/bundle gates unchanged. No external execution or new license grant.
+
+
+## Checkpoint 59 — AC-09 CI Node 24 pinned actions (2026-12-11 BRT)
+Node 20 deprecation warning resolved for three applicable workflows at source `04609c1a892ea1908075ddac6281684e0dc1bbaf`; historical experiment workflows not migrated. Three active workflows only: package.yml, replay.yml, mcp-lab.yml. Historical experiment workflows unchanged, so their old runtime warnings may remain if rerun. No product runtime, contract, tests, triggers, permissions, Python version, timeouts, runner, release or merge change. Internal review only, not an independent supply-chain audit; no full upstream code audit or local test run. G0–G4 remain open; FR-05 and bundle implementation require independent review. No gate closure or licensing approval.
