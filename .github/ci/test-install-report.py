@@ -266,5 +266,43 @@ class ReportTests(unittest.TestCase):
 
 
 
+
+    def test_wheel_url_boundary(self):
+        remote = self.remote["download_info"]["url"]
+        local = self.local["download_info"]["url"]
+        invalid = [
+            (0, "\x00" + remote),
+            (0, " " + remote),
+            (0, remote.replace("https", "ht\ttps")),
+            (0, remote.replace("example.invalid", "example.invalid:99999")),
+            (0, remote.replace("example.invalid", "example.invalid:abc")),
+            (0, remote.replace("example.invalid", "example.invalid:")),
+            (0, remote.replace("example.invalid", "example.invalid:0")),
+            (0, remote.replace("/example_pkg", "/bad%/example_pkg")),
+            (0, remote.replace("/example_pkg", "/bad\\/example_pkg")),
+            (1, local + "?synthetic-secret"),
+            (1, local + "#synthetic-secret"),
+            (1, local + "?"),
+            (1, local + "#"),
+            (1, local.replace("file", "fi\nle")),
+        ]
+        baseline = self.run_report(self.report)
+        self.assertEqual(baseline.returncode, 0, baseline.stderr)
+        for index, url in invalid:
+            with self.subTest(index=index, url=url):
+                report = copy.deepcopy(self.report)
+                report["install"][index]["download_info"]["url"] = url
+                self.assert_rejected_without_details(json.dumps(report))
+        for url in (remote.replace("example.invalid", "example.invalid:443"),
+                    remote.replace("example_pkg", "example%5Fpkg") + "?token=synthetic-secret"):
+            with self.subTest(url=url):
+                report = copy.deepcopy(self.report)
+                report["install"][0]["download_info"]["url"] = url
+                result = self.run_report(report)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, baseline.stdout)
+                self.assertEqual(result.stderr, "")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

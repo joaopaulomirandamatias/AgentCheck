@@ -127,14 +127,23 @@ def validate(report, pins=None, wheel=None):
             algorithm, value = legacy.split("=", 1)
             if hashes.get(algorithm) != value:
                 raise ValueError("inconsistent legacy archive hash")
-        url = urlsplit(info["url"])
+        raw_url = info["url"]
+        # urlsplit is a parser, not a validator: it silently removes some controls.
+        # CI wheel locations must be unambiguous, ASCII URI strings.
+        if (not isinstance(raw_url, str) or not raw_url
+                or re.search(r"[^\x21-\x7e]|\\|%(?![0-9A-Fa-f]{2})", raw_url)):
+            raise ValueError("invalid wheel URL syntax")
+        url = urlsplit(raw_url)
         if name == local_name:
             if (item["is_direct"] is not True or url.scheme != "file" or url.netloc
-                    or Path(unquote(url.path)).resolve() != wheel.resolve() or digest != local_digest):
+                    or not url.path.startswith("/") or "?" in raw_url or "#" in raw_url
+                    or Path(unquote(url.path, errors="strict")).resolve() != wheel.resolve()
+                    or digest != local_digest):
                 raise ValueError("local wheel identity mismatch")
         elif (item["is_direct"] is not False or url.scheme != "https" or not url.hostname
               or url.username is not None or url.password is not None
-              or wheel_identity(unquote(url.path.rsplit("/", 1)[-1])) != (name, version)):
+              or url.netloc.endswith(":") or url.port == 0
+              or wheel_identity(unquote(url.path.rsplit("/", 1)[-1], errors="strict")) != (name, version)):
             raise ValueError("dependency is not an indexed HTTPS wheel with matching identity")
         observed[name] = (version, digest)
     if observed.keys() != expected.keys():
