@@ -1,9 +1,12 @@
 {
   "version": 1,
   "owner": "cycle-60-ci-dependencies-2d80170f-ea6c-8323-810a-60eb22f911ba",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T07:44:59Z",
   "expires_at": "2026-12-11T08:14:59Z",
   "task": "AC-09 issue #2: pin observed Python test dependencies in core CI, validate installs and preserve historical experiment workflows",
-  "base_sha": "ed48f6cf3b7be00fdcd6318629d513ef18d2457a"
+  "base_sha": "ed48f6cf3b7be00fdcd6318629d513ef18d2457a",
+  "released_at": "2026-12-11T07:54:22.508Z",
+  "result_sha": "453aa3ca66183e9f474bf20a943ccd09b2d98374",
+  "result_pr": 50
 }
