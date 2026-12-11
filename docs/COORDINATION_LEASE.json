@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-66-strict-install-json-2026-12-11T13:43Z",
+  "owner": "cycle-67-archive-hash-consistency-95eb1581",
   "status": "active",
-  "acquired_at": "2026-12-11T13:43:00Z",
-  "expires_at": "2026-12-11T14:13:00Z",
-  "task": "AC-09 #2: reject ambiguous CI report JSON",
-  "base_sha": "7218e765fd732ae004fcdffe3d06e3ec2ddf41f7"
+  "acquired_at": "2026-12-11T14:37:57Z",
+  "expires_at": "2026-12-11T15:07:57Z",
+  "task": "AC-09 #2: reject inconsistent legacy archive hashes in CI evidence",
+  "base_sha": "273429b254e220c35ff25cb9fa2d5fcede25c7f2"
 }
