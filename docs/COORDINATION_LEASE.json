@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-54-g2-reproducible-artifact-check-2026-12-10T23:41:38Z",
-  "status": "released",
-  "acquired_at": "2026-12-10T23:41:38Z",
-  "expires_at": "2026-12-11T00:11:38Z",
-  "task": "Implement offline reproducible verification of already pinned G2 ZIP artifacts, no new native trial",
-  "base_sha": "05536786f33d954bb8cfb28dc61b701ca3fbe34e",
-  "released_at": "2026-12-10T23:46:49Z"
+  "owner": "cycle-55-g2-original-archive-validation-2026-12-11T00:48:00Z",
+  "status": "active",
+  "acquired_at": "2026-12-11T00:48:00Z",
+  "expires_at": "2026-12-11T01:18:00Z",
+  "task": "Record exact-source offline helper checks of original pinned archives; no new experiment",
+  "base_sha": "6ba6a1d3803496a67b35b141f35da45e18be872d"
 }
