@@ -1,12 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-59-ci-node24-e68abfa1-5648-8323-b561-79b41341f2bb",
-  "status": "released",
-  "acquired_at": "2026-12-11T05:45:30Z",
-  "expires_at": "2026-12-11T06:15:30Z",
-  "task": "AC-09 issue #2: migrate three currently applicable CI workflows off deprecated Node 20 actions; preserve tests, permissions, costs and historical experiments",
-  "base_sha": "1edd7a4d15c460f6519cbd52cf2ec75d910bb870",
-  "released_at": "2026-12-11T05:49:14Z",
-  "result_sha": "ed48f6cf3b7be00fdcd6318629d513ef18d2457a",
-  "result_pr": 49
+  "owner": "cycle-60-ci-dependencies-2d80170f-ea6c-8323-810a-60eb22f911ba",
+  "status": "active",
+  "acquired_at": "2026-12-11T07:44:59Z",
+  "expires_at": "2026-12-11T08:14:59Z",
+  "task": "AC-09 issue #2: pin observed Python test dependencies in core CI, validate installs and preserve historical experiment workflows",
+  "base_sha": "ed48f6cf3b7be00fdcd6318629d513ef18d2457a"
 }
