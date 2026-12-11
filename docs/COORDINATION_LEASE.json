@@ -1,9 +1,12 @@
 {
   "version": 1,
   "owner": "cycle-76-bootstrap-build-lock-b43dce51",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T23:43:51.920Z",
   "expires_at": "2026-12-12T00:13:51.920Z",
   "task": "AC-09 #2: bootstrap pip and isolated build wheel hash locks",
-  "base_sha": "c93013748b9d6b6bcb5f61863846d8181e60e0bd"
+  "base_sha": "c93013748b9d6b6bcb5f61863846d8181e60e0bd",
+  "released_at": "2026-12-11T23:51:39.888Z",
+  "result_sha": "36ba0f13734463974725e688f3505e62c67f3ca5",
+  "result_pr": 65
 }
