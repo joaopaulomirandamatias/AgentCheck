@@ -1,12 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-64-dependency-digests-2026-12-11T11:45Z",
-  "status": "released",
-  "acquired_at": "2026-12-11T11:46:07.315Z",
-  "expires_at": "2026-12-11T12:16:07.315Z",
-  "task": "AC-09 #2: record and validate CI dependency archive digests",
-  "base_sha": "83b6f03c54c026dadec5000533c4f363c9636548",
-  "released_at": "2026-12-11T11:54:48.322Z",
-  "result_sha": "a6d714b9d01c338689e2445ef0460efadb03913e",
-  "result_pr": 54
+  "owner": "cycle-65-report-hardening-2026-12-11T12:39Z",
+  "status": "active",
+  "acquired_at": "2026-12-11T12:39:20Z",
+  "expires_at": "2026-12-11T13:09:20Z",
+  "task": "AC-09 #2: harden install report validator and cleanup",
+  "base_sha": "a6d714b9d01c338689e2445ef0460efadb03913e"
 }
