@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-68-bounded-ci-report-bc6e831a",
-  "status": "released",
-  "acquired_at": "2026-12-11T15:43:00Z",
-  "expires_at": "2026-12-11T16:13:00Z",
-  "task": "AC-09 #2: bound CI report file reads and reject non-regular inputs",
-  "base_sha": "5fb48511e8741f3f7781add329b1cbad2aca1b9e",
-  "released_at": "2026-12-11T15:46:30Z",
-  "result_sha": "5625a9928a9841b927955471b8fdb197ebe0903f"
+  "owner": "cycle-69-bound-aux-input-7fa9de31",
+  "status": "active",
+  "acquired_at": "2026-12-11T16:49:00Z",
+  "expires_at": "2026-12-11T17:19:00Z",
+  "task": "AC-09 #2: bound CI pin and local wheel inputs",
+  "base_sha": "5625a9928a9841b927955471b8fdb197ebe0903f"
 }
