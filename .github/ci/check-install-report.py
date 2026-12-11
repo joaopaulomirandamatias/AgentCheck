@@ -34,25 +34,27 @@ def wheel_identity(filename):
 
 # CI-only limit, independent of the public replay contract's 1 MiB limit.
 MAX_REPORT_BYTES = 16 * 1024 * 1024
+MAX_PINS_BYTES = 64 * 1024
+MAX_WHEEL_BYTES = 16 * 1024 * 1024
 
 
-def read_report(path):
-    """Read a bounded regular file, rejecting FIFO/device inputs before parsing."""
+def read_bounded_file(path, limit):
+    """Read a bounded regular file, rejecting FIFO/device inputs before use."""
     if not stat.S_ISREG(path.stat().st_mode):
-        raise ValueError("report must be a regular file")
+        raise ValueError("input must be a regular file")
     flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
     fd = os.open(path, flags)
     try:
         info = os.fstat(fd)
-        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_REPORT_BYTES:
-            raise ValueError("invalid report file type or size")
+        if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
+            raise ValueError("invalid input file type or size")
         with os.fdopen(fd, "rb", closefd=False) as stream:
-            raw = stream.read(MAX_REPORT_BYTES + 1)
+            raw = stream.read(limit + 1)
     finally:
         os.close(fd)
-    if len(raw) > MAX_REPORT_BYTES:
-        raise ValueError("report size limit exceeded")
-    return raw.decode("utf-8")
+    if len(raw) > limit:
+        raise ValueError("input size limit exceeded")
+    return raw
 
 
 def unique_json_object(pairs):
@@ -83,7 +85,7 @@ def check_json_depth(value):
 def validate(report, pins=None, wheel=None):
     expected = {}
     if pins is not None:
-        for line in pins.read_text().splitlines():
+        for line in read_bounded_file(pins, MAX_PINS_BYTES).decode("utf-8").splitlines():
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
@@ -98,8 +100,7 @@ def validate(report, pins=None, wheel=None):
         if local_name != "agentcheck" or local_name in expected:
             raise ValueError("unexpected local wheel")
         expected[local_name] = version
-        with wheel.open("rb") as stream:
-            local_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        local_digest = hashlib.sha256(read_bounded_file(wheel, MAX_WHEEL_BYTES)).hexdigest()
     if not expected or report["version"] != "1" or not isinstance(report["install"], list):
         raise ValueError("unsupported report or empty inventory")
     observed = {}
@@ -144,7 +145,7 @@ def main():
     parser.add_argument("--wheel", type=Path)
     args = parser.parse_args()
     try:
-        report = json.loads(read_report(args.report),
+        report = json.loads(read_bounded_file(args.report, MAX_REPORT_BYTES).decode("utf-8"),
                             object_pairs_hook=unique_json_object,
                             parse_constant=reject_json_constant)
         check_json_depth(report)
