@@ -6,8 +6,10 @@ An observed digest is not a trusted pre-install hash lock or an attestation.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -28,6 +30,29 @@ def wheel_identity(filename):
     if match is None:
         raise ValueError("invalid wheel filename")
     return canonical(match.group(1)), match.group(2)
+
+
+# CI-only limit, independent of the public replay contract's 1 MiB limit.
+MAX_REPORT_BYTES = 16 * 1024 * 1024
+
+
+def read_report(path):
+    """Read a bounded regular file, rejecting FIFO/device inputs before parsing."""
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError("report must be a regular file")
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(path, flags)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_REPORT_BYTES:
+            raise ValueError("invalid report file type or size")
+        with os.fdopen(fd, "rb", closefd=False) as stream:
+            raw = stream.read(MAX_REPORT_BYTES + 1)
+    finally:
+        os.close(fd)
+    if len(raw) > MAX_REPORT_BYTES:
+        raise ValueError("report size limit exceeded")
+    return raw.decode("utf-8")
 
 
 def unique_json_object(pairs):
@@ -119,7 +144,7 @@ def main():
     parser.add_argument("--wheel", type=Path)
     args = parser.parse_args()
     try:
-        report = json.loads(args.report.read_text(encoding="utf-8"),
+        report = json.loads(read_report(args.report),
                             object_pairs_hook=unique_json_object,
                             parse_constant=reject_json_constant)
         check_json_depth(report)
