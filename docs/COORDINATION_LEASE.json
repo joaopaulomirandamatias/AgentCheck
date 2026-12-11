@@ -1,9 +1,12 @@
 {
   "version": 1,
   "owner": "cycle-58-ac12-reference-pin-2026-12-11T04:42:47Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T04:42:47Z",
   "expires_at": "2026-12-11T05:12:47Z",
   "task": "AC-12 issue #5: pin actual OWASP ACS release commit and documented reference identity; preserve existing mapping semantics and review gates",
-  "base_sha": "49261938cf1d9f920d53a11be57ea9c643910ef3"
+  "base_sha": "49261938cf1d9f920d53a11be57ea9c643910ef3",
+  "released_at": "2026-12-11T04:48:43Z",
+  "result_sha": "1edd7a4d15c460f6519cbd52cf2ec75d910bb870",
+  "result_pr": 48
 }
