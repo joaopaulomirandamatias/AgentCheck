@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-75-mcp-hash-lock-11dec-2245-9ad1",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T22:45:37Z",
   "expires_at": "2026-12-11T23:15:37Z",
   "task": "AC-09 #2: complete MCP pre-install wheel hash lock",
-  "base_sha": "9de3068b2fa19413c4d90b7f6b203ac686e1e491"
+  "base_sha": "9de3068b2fa19413c4d90b7f6b203ac686e1e491",
+  "released_at": "2026-12-11T22:51:00Z",
+  "result_sha": "c93013748b9d6b6bcb5f61863846d8181e60e0bd"
 }
