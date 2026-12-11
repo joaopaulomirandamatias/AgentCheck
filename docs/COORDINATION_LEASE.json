@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-73-wheel-fragment-11dec-2043-b09c",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T20:43:00Z",
   "expires_at": "2026-12-11T21:13:00Z",
   "task": "AC-09 #2: consistent indexed wheel URL digest fragments",
-  "base_sha": "d607b8e3eb591072418adf1c3776a784bb9db9ce"
+  "base_sha": "d607b8e3eb591072418adf1c3776a784bb9db9ce",
+  "released_at": "2026-12-11T20:44:45Z",
+  "result_sha": "738fb65a4c0a6fc4d8c8aaf9c1fc7923d6725275"
 }
