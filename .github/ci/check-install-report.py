@@ -18,6 +18,18 @@ def canonical(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
+def wheel_identity(filename):
+    """Conservative wheel filename identity for the exact CI pins (not a tag resolver)."""
+    match = re.fullmatch(
+        r"([A-Za-z0-9_]+)-([A-Za-z0-9.+!_]+)(?:-[0-9][A-Za-z0-9_]*)?"
+        r"-([A-Za-z0-9_.]+)-([A-Za-z0-9_.]+)-([A-Za-z0-9_.]+)\.whl",
+        filename,
+    )
+    if match is None:
+        raise ValueError("invalid wheel filename")
+    return canonical(match.group(1)), match.group(2)
+
+
 def validate(report, pins=None, wheel=None):
     expected = {}
     if pins is not None:
@@ -32,9 +44,8 @@ def validate(report, pins=None, wheel=None):
             expected[key] = version
     local_name = None
     if wheel is not None:
-        name, version, *_ = wheel.name.split("-")
-        local_name = canonical(name)
-        if local_name != "agentcheck" or local_name in expected or wheel.suffix != ".whl":
+        local_name, version = wheel_identity(wheel.name)
+        if local_name != "agentcheck" or local_name in expected:
             raise ValueError("unexpected local wheel")
         expected[local_name] = version
         with wheel.open("rb") as stream:
@@ -58,8 +69,8 @@ def validate(report, pins=None, wheel=None):
                 raise ValueError("local wheel identity mismatch")
         elif (item["is_direct"] is not False or url.scheme != "https" or not url.hostname
               or url.username is not None or url.password is not None
-              or not unquote(url.path).endswith(".whl")):
-            raise ValueError("dependency is not an indexed HTTPS wheel")
+              or wheel_identity(unquote(url.path.rsplit("/", 1)[-1])) != (name, version)):
+            raise ValueError("dependency is not an indexed HTTPS wheel with matching identity")
         observed[name] = (version, digest)
     if observed.keys() != expected.keys():
         raise ValueError("install inventory incomplete")

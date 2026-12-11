@@ -34,9 +34,10 @@ jobs:
           wheels=( "$RUNNER_TEMP/agentcheck-wheel/"*.whl )
           test "${#wheels[@]}" -eq 1
           test -f "${wheels[0]}"
-          python -m pip install --only-binary=:all: --report "$RUNNER_TEMP/package-install.json" --build-constraint .github/ci/build-py312.txt -r .github/ci/package-py312.txt "${wheels[0]}[test]"
-          python .github/ci/check-install-report.py "$RUNNER_TEMP/package-install.json" --pins .github/ci/package-py312.txt --wheel "${wheels[0]}"
-          rm -- "$RUNNER_TEMP/package-install.json"
+          report=$(mktemp "$RUNNER_TEMP/package-install.XXXXXX")
+          trap 'rm -f -- "$report"' EXIT
+          python -m pip install --only-binary=:all: --report "$report" --build-constraint .github/ci/build-py312.txt -r .github/ci/package-py312.txt "${wheels[0]}[test]"
+          python .github/ci/check-install-report.py "$report" --pins .github/ci/package-py312.txt --wheel "${wheels[0]}"
       - run: python -m pip check
       - run: python -m pip list --format=freeze
       - run: agentcheck --version

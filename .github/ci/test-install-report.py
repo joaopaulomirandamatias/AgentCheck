@@ -60,15 +60,39 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(result.stdout, "")
 
     def test_rejects_invalid_hash_source_and_direct_dependency(self):
-        for url, digest, direct in (("https://example.invalid/pkg.whl", "x", False),
-                ("http://example.invalid/pkg.whl", "a" * 64, False),
+        for url, digest, direct in (("https://example.invalid/example_pkg-1.2-py3-none-any.whl", "x", False),
+                ("http://example.invalid/example_pkg-1.2-py3-none-any.whl", "a" * 64, False),
                 ("https://example.invalid/pkg.tar.gz", "a" * 64, False),
-                ("https://synthetic-secret@example.invalid/pkg.whl", "a" * 64, False),
-                ("https://example.invalid/pkg.whl", "a" * 64, True)):
+                ("https://synthetic-secret@example.invalid/example_pkg-1.2-py3-none-any.whl", "a" * 64, False),
+                ("https://example.invalid/example_pkg-1.2-py3-none-any.whl", "a" * 64, True)):
             result = self.run_report({"version": "1", "install": [self.item("Example-Pkg", "1.2", url, digest, direct), self.local]})
             self.assertEqual(result.returncode, 1)
             self.assertEqual(result.stdout, "")
             self.assertNotIn("synthetic-secret", result.stderr)
+
+    def test_rejects_wheel_filename_identity_mismatch(self):
+        for filename in ("other_pkg-1.2-py3-none-any.whl",
+                         "example_pkg-9-py3-none-any.whl",
+                         "example_pkg-1.2.whl",
+                         "example_pkg-1.2-foo-py3-none-any.whl"):
+            with self.subTest(filename=filename):
+                item = copy.deepcopy(self.remote)
+                item["download_info"]["url"] = "https://example.invalid/" + filename
+                self.assertEqual(self.run_report(
+                    {"version": "1", "install": [item, self.local]}).returncode, 1)
+        # Correctly formed build tag and compressed platform tags are allowed.
+        item = copy.deepcopy(self.remote)
+        item["download_info"]["url"] = "https://example.invalid/example_pkg-1.2-1build-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        self.assertEqual(self.run_report(
+            {"version": "1", "install": [item, self.local]}).returncode, 0)
+        for filename in ("agentcheck-0.1.0a3.whl", "other-0.1.0a3-py3-none-any.whl"):
+            with self.subTest(filename=filename):
+                self.wheel = self.root / filename
+                self.wheel.write_bytes(b"synthetic wheel bytes")
+                local = copy.deepcopy(self.local)
+                local["download_info"]["url"] = self.wheel.as_uri()
+                self.assertEqual(self.run_report(
+                    {"version": "1", "install": [self.remote, local]}).returncode, 1)
 
     def test_rejects_local_digest_mismatch(self):
         self.wheel.write_bytes(b"changed")
