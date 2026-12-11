@@ -30,6 +30,31 @@ def wheel_identity(filename):
     return canonical(match.group(1)), match.group(2)
 
 
+def unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON member")
+        result[key] = value
+    return result
+
+
+def reject_json_constant(_value):
+    raise ValueError("invalid JSON constant")
+
+
+def check_json_depth(value):
+    pending = [(value, 1)]
+    while pending:
+        node, depth = pending.pop()
+        if depth > 64:
+            raise ValueError("JSON nesting limit exceeded")
+        if isinstance(node, dict):
+            pending.extend((child, depth + 1) for child in node.values())
+        elif isinstance(node, list):
+            pending.extend((child, depth + 1) for child in node)
+
+
 def validate(report, pins=None, wheel=None):
     expected = {}
     if pins is not None:
@@ -84,8 +109,12 @@ def main():
     parser.add_argument("--wheel", type=Path)
     args = parser.parse_args()
     try:
-        rows = validate(json.loads(args.report.read_text()), args.pins, args.wheel)
-    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        report = json.loads(args.report.read_text(encoding="utf-8"),
+                            object_pairs_hook=unique_json_object,
+                            parse_constant=reject_json_constant)
+        check_json_depth(report)
+        rows = validate(report, args.pins, args.wheel)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
         # Raw reports and URLs may contain sensitive metadata. Do not echo them.
         print("CI install report rejected", file=sys.stderr)
         return 1
