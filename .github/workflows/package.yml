@@ -24,6 +24,8 @@ jobs:
       - run: python -m pip --version
       - name: Test install report validator
         run: python .github/ci/test-install-report.py
+      - name: Test package dependency hash lock
+        run: python .github/ci/test-package-hash-lock.py
       - name: Test wheel builder on synthetic fixture outputs
         run: bash .github/ci/test-wheel-builder.sh
       - name: Build twice from clean source snapshots and verify identical wheels
@@ -34,10 +36,12 @@ jobs:
           wheels=( "$RUNNER_TEMP/agentcheck-wheel/"*.whl )
           test "${#wheels[@]}" -eq 1
           test -f "${wheels[0]}"
-          report=$(mktemp "$RUNNER_TEMP/package-install.XXXXXX")
-          trap 'rm -f -- "$report"' EXIT
-          python -m pip install --only-binary=:all: --report "$report" --build-constraint .github/ci/build-py312.txt -r .github/ci/package-py312.txt "${wheels[0]}[test]"
-          python .github/ci/check-install-report.py "$report" --pins .github/ci/package-py312.txt --wheel "${wheels[0]}"
+          report_dir=$(mktemp -d "$RUNNER_TEMP/package-install.XXXXXX")
+          trap 'rm -rf -- "$report_dir"' EXIT
+          python -m pip install --ignore-installed --require-hashes --only-binary=:all: --report "$report_dir/deps.json" -r .github/ci/package-py312-hashes.txt
+          python .github/ci/check-install-report.py "$report_dir/deps.json" --pins .github/ci/package-py312.txt
+          python -m pip install --no-index --no-deps --only-binary=:all: --report "$report_dir/local.json" "${wheels[0]}[test]"
+          python .github/ci/check-install-report.py "$report_dir/local.json" --wheel "${wheels[0]}"
       - run: python -m pip check
       - run: python -m pip list --format=freeze
       - run: agentcheck --version
