@@ -15,11 +15,17 @@ export SOURCE_DATE_EPOCH TZ=UTC PYTHONHASHSEED=0
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 shopt -s nullglob
+# Download only hash-locked build dependencies from the tracked revision.
+mkdir -- "$work/build-wheels"
+git show "$revision:.github/ci/build-py312-hashes.txt" > "$work/build-lock.txt"
+python -m pip download --require-hashes --only-binary=:all: --no-cache-dir --dest "$work/build-wheels" -r "$work/build-lock.txt"
+build_wheels=( "$work/build-wheels/"*.whl )
+[[ ${#build_wheels[@]} -eq 1 && -f "${build_wheels[0]}" ]]
 build() {
   local src="$work/source-$1" dst="$work/wheel-$1"
   mkdir -- "$src" "$dst"
   git archive "$revision" | tar -xf - -C "$src"
-  (cd "$src" && python -m pip wheel --no-deps --no-cache-dir --verbose --build-constraint .github/ci/build-py312.txt --wheel-dir "$dst" .)
+  (cd "$src" && python -m pip wheel --no-deps --no-cache-dir --no-index --find-links "$work/build-wheels" --only-binary=:all: --verbose --build-constraint .github/ci/build-py312.txt --wheel-dir "$dst" .)
 }
 echo "Wheel build source: $revision; SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
 build first
