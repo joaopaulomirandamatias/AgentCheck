@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-69-bound-aux-input-7fa9de31",
-  "status": "released",
-  "acquired_at": "2026-12-11T16:49:00Z",
-  "expires_at": "2026-12-11T17:19:00Z",
-  "task": "AC-09 #2: bound CI pin and local wheel inputs",
-  "base_sha": "5625a9928a9841b927955471b8fdb197ebe0903f",
-  "released_at": "2026-12-11T16:52:25Z",
-  "result_sha": "0b3a52f692adf438299b4343d55adf7d92158670"
+  "owner": "cycle-70-source-kind-11dec-1739-8b4c",
+  "status": "active",
+  "acquired_at": "2026-12-11T17:39:00Z",
+  "expires_at": "2026-12-11T18:09:00Z",
+  "task": "AC-09 #2: reject contradictory wheel source kinds",
+  "base_sha": "0b3a52f692adf438299b4343d55adf7d92158670"
 }
