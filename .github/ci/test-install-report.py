@@ -200,5 +200,60 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(result.stderr, "CI install report rejected\n")
 
 
+    def test_auxiliary_input_limits_inclusive(self):
+        baseline = self.run_report(self.report)
+        self.assertEqual(baseline.returncode, 0, baseline.stderr)
+        pins = self.pins.read_bytes()
+        self.pins.write_bytes(pins + b" " * (64 * 1024 - len(pins)))
+        at_limit = self.run_report(self.report)
+        self.assertEqual(at_limit.returncode, 0, at_limit.stderr)
+        self.assertEqual(at_limit.stdout, baseline.stdout)
+        self.pins.write_bytes(self.pins.read_bytes() + b" ")
+        self.assert_rejected_without_details(json.dumps(self.report))
+        self.pins.write_bytes(b"\xff")
+        self.assert_rejected_without_details(json.dumps(self.report))
+        self.pins.write_bytes(pins)
+        wheel_bytes = b"x" * (16 * 1024 * 1024)
+        for data, expected in ((wheel_bytes, 0), (wheel_bytes + b"x", 1)):
+            with self.subTest(size=len(data)):
+                self.wheel.write_bytes(data)
+                self.report["install"][1]["download_info"]["archive_info"]["hashes"]["sha256"] = hashlib.sha256(data).hexdigest()
+                result = self.run_report(self.report)
+                self.assertEqual(result.returncode, expected)
+                if expected:
+                    self.assertEqual(result.stdout, "")
+                    self.assertEqual(result.stderr, "CI install report rejected\n")
+
+    def test_auxiliary_nonregular_inputs_rejected_without_blocking(self):
+        report_path = self.root / "report.json"
+        report_path.write_text(json.dumps(self.report), encoding="utf-8")
+        for path in (self.pins, self.wheel):
+            original = path.read_bytes()
+            for kind in ("missing", "directory", "fifo"):
+                if kind == "fifo" and not hasattr(os, "mkfifo"):
+                    continue
+                with self.subTest(path=path.name, kind=kind):
+                    path.unlink()
+                    if kind == "directory":
+                        path.mkdir()
+                    elif kind == "fifo":
+                        os.mkfifo(path)
+                    try:
+                        result = subprocess.run(
+                            [sys.executable, str(Path(__file__).with_name("check-install-report.py")),
+                             str(report_path), "--pins", str(self.pins), "--wheel", str(self.wheel)],
+                            capture_output=True, text=True, check=False, timeout=10)
+                        self.assertEqual(result.returncode, 1)
+                        self.assertEqual(result.stdout, "")
+                        self.assertEqual(result.stderr, "CI install report rejected\n")
+                    finally:
+                        if kind == "directory":
+                            path.rmdir()
+                        elif kind == "fifo":
+                            path.unlink()
+                        path.write_bytes(original)
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
