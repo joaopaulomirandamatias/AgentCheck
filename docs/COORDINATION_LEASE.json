@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-70-source-kind-11dec-1739-8b4c",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T17:39:00Z",
   "expires_at": "2026-12-11T18:09:00Z",
   "task": "AC-09 #2: reject contradictory wheel source kinds",
-  "base_sha": "0b3a52f692adf438299b4343d55adf7d92158670"
+  "base_sha": "0b3a52f692adf438299b4343d55adf7d92158670",
+  "released_at": "2026-12-11T17:44:00Z",
+  "result_sha": "7587b37ac68c34b1856f724bf7058bfc84d6754d"
 }
