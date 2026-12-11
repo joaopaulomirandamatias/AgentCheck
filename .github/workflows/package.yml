@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12.16'
       - run: python -m pip install 'pip==26.3'
       - run: python -m pip --version
-      - run: python -m pip install --verbose -r .github/ci/package-py312.txt '.[test]'
+      - run: python -m pip install --verbose --build-constraint .github/ci/build-py312.txt -r .github/ci/package-py312.txt '.[test]'
       - run: python -m pip check
       - run: python -m pip list --format=freeze
       - run: agentcheck --version

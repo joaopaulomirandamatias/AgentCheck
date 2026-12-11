@@ -1,0 +1,3 @@
+# CI-only isolated build constraint; observed in both PR #51 jobs at 98c5f5cf.
+# Keep pyproject.toml's public/local build requirement unchanged.
+setuptools==84.2.1
