@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Check pip's CI install report and emit only a redacted digest inventory.
+
+An observed digest is not a trusted pre-install hash lock or an attestation.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+
+def canonical(name):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name):
+        raise ValueError("invalid distribution name")
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def validate(report, pins=None, wheel=None):
+    expected = {}
+    if pins is not None:
+        for line in pins.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            name, sep, version = line.partition("==")
+            key = canonical(name)
+            if not sep or not re.fullmatch(r"[A-Za-z0-9.+!_-]+", version) or key in expected:
+                raise ValueError("invalid or duplicate exact pin")
+            expected[key] = version
+    local_name = None
+    if wheel is not None:
+        name, version, *_ = wheel.name.split("-")
+        local_name = canonical(name)
+        if local_name != "agentcheck" or local_name in expected or wheel.suffix != ".whl":
+            raise ValueError("unexpected local wheel")
+        expected[local_name] = version
+        with wheel.open("rb") as stream:
+            local_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if not expected or report["version"] != "1" or not isinstance(report["install"], list):
+        raise ValueError("unsupported report or empty inventory")
+    observed = {}
+    for item in report["install"]:
+        name = canonical(item["metadata"]["name"])
+        version = item["metadata"]["version"]
+        if name in observed or name not in expected or version != expected[name]:
+            raise ValueError("unexpected or duplicate distribution/version")
+        info = item["download_info"]
+        digest = info["archive_info"]["hashes"]["sha256"]
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("missing or invalid SHA-256")
+        url = urlsplit(info["url"])
+        if name == local_name:
+            if (item["is_direct"] is not True or url.scheme != "file" or url.netloc
+                    or Path(unquote(url.path)).resolve() != wheel.resolve() or digest != local_digest):
+                raise ValueError("local wheel identity mismatch")
+        elif (item["is_direct"] is not False or url.scheme != "https" or not url.hostname
+              or url.username is not None or url.password is not None
+              or not unquote(url.path).endswith(".whl")):
+            raise ValueError("dependency is not an indexed HTTPS wheel")
+        observed[name] = (version, digest)
+    if observed.keys() != expected.keys():
+        raise ValueError("install inventory incomplete")
+    return [(name, *observed[name]) for name in sorted(observed)]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", type=Path)
+    parser.add_argument("--pins", type=Path)
+    parser.add_argument("--wheel", type=Path)
+    args = parser.parse_args()
+    try:
+        rows = validate(json.loads(args.report.read_text()), args.pins, args.wheel)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        # Raw reports and URLs may contain sensitive metadata. Do not echo them.
+        print("CI install report rejected", file=sys.stderr)
+        return 1
+    for name, version, digest in rows:
+        print(f"CI archive SHA-256 {name}=={version} {digest}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
