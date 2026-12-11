@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -170,6 +171,33 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(self.run_raw(nested(62)).returncode, 0)
         self.assert_rejected_without_details(nested(63))
         self.assert_rejected_without_details(nested(sys.getrecursionlimit() + 100))
+
+    def test_report_byte_limit_inclusive(self):
+        limit = 16 * 1024 * 1024
+        raw = json.dumps(self.report, ensure_ascii=True)
+        baseline = self.run_raw(raw)
+        self.assertEqual(baseline.returncode, 0)
+        boundary = raw + " " * (limit - len(raw))
+        accepted = self.run_raw(boundary)
+        self.assertEqual(accepted.returncode, 0)
+        self.assertEqual(accepted.stdout, baseline.stdout)
+        self.assert_rejected_without_details(boundary + " ")
+
+    def test_report_rejects_nonregular_paths_without_blocking(self):
+        paths = [self.root, self.root / "missing"]
+        if hasattr(os, "mkfifo"):
+            fifo = self.root / "fifo"
+            os.mkfifo(fifo)
+            paths.append(fifo)
+        for path in paths:
+            with self.subTest(path=path.name):
+                result = subprocess.run(
+                    [sys.executable, str(Path(__file__).with_name("check-install-report.py")),
+                     str(path), "--pins", str(self.pins), "--wheel", str(self.wheel)],
+                    capture_output=True, text=True, check=False, timeout=10)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, "")
+                self.assertEqual(result.stderr, "CI install report rejected\n")
 
 
 if __name__ == "__main__":
