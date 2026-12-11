@@ -130,6 +130,39 @@ class ReportTests(unittest.TestCase):
             with self.subTest(constant=constant):
                 self.assert_rejected_without_details(raw[:-1] + ', "unused": ' + constant + '}')
 
+
+    def test_legacy_archive_hash_optional_and_consistent(self):
+        baseline = self.run_report(self.report)
+        self.assertEqual(baseline.returncode, 0)
+        for index in (0, 1):
+            for algorithm in ("sha256", "sha512"):
+                with self.subTest(index=index, algorithm=algorithm):
+                    report = copy.deepcopy(self.report)
+                    archive = report["install"][index]["download_info"]["archive_info"]
+                    if algorithm == "sha512":
+                        archive["hashes"][algorithm] = "c" * 128
+                    archive["hash"] = algorithm + "=" + archive["hashes"][algorithm]
+                    result = self.run_report(report)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout, baseline.stdout)
+                    self.assertEqual(result.stderr, "")
+
+    def test_rejects_inconsistent_or_malformed_legacy_archive_hash(self):
+        for index in (0, 1):
+            for legacy in ("sha256=" + "b" * 64, "sha512=" + "c" * 128,
+                           "sha256=synthetic-secret", "sha256", "", None, 42,
+                           {"sha256": "a" * 64}):
+                with self.subTest(index=index, legacy=legacy):
+                    report = copy.deepcopy(self.report)
+                    archive = report["install"][index]["download_info"]["archive_info"]
+                    archive["hash"] = legacy
+                    self.assert_rejected_without_details(json.dumps(report))
+            report = copy.deepcopy(self.report)
+            archive = report["install"][index]["download_info"]["archive_info"]
+            archive["hashes"]["sha512"] = "d" * 128
+            archive["hash"] = "sha512=" + "c" * 128
+            self.assert_rejected_without_details(json.dumps(report))
+
     def test_rejects_excessive_nesting_without_traceback(self):
         raw = json.dumps(self.report)
         def nested(nesting):
