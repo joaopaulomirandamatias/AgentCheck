@@ -29,8 +29,11 @@ class ReportTests(unittest.TestCase):
                 "download_info": {"url": url, "archive_info": {"hashes": {"sha256": digest}}}}
 
     def run_report(self, report, pins=True, wheel=True):
+        return self.run_raw(json.dumps(report), pins, wheel)
+
+    def run_raw(self, raw, pins=True, wheel=True):
         path = self.root / "report.json"
-        path.write_text(json.dumps(report))
+        path.write_text(raw, encoding="utf-8")
         command = [sys.executable, str(Path(__file__).with_name("check-install-report.py")), str(path)]
         if pins:
             command += ["--pins", str(self.pins)]
@@ -102,6 +105,38 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(self.run_report({"version": "2", "install": [self.remote, self.local]}).returncode, 1)
         self.pins.write_text("Example_Pkg==1.2\nexample-pkg==1.2\n")
         self.assertEqual(self.run_report(self.report).returncode, 1)
+
+    def assert_rejected_without_details(self, raw):
+        result = self.run_raw(raw)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        self.assertEqual(result.stderr, "CI install report rejected\n")
+
+    def test_rejects_duplicate_json_members(self):
+        raw = json.dumps(self.report)
+        for label, old, new in (
+                ("version", '"version": "1"', '"version": "2", "version": "1"'),
+                ("inventory", '"install":', '"install": [], "install":'),
+                ("digest", '"sha256":', '"sha256": "synthetic-secret", "sha256":'),
+                ("escaped key", '"sha256":', r'"sha\u003256": "synthetic-secret", "sha256":'),
+                ("unused metadata", '"metadata": {', '"metadata": {"extra": 1, "extra": 2, ')):
+            with self.subTest(label=label):
+                self.assertIn(old, raw)
+                self.assert_rejected_without_details(raw.replace(old, new, 1))
+
+    def test_rejects_non_json_constants(self):
+        raw = json.dumps(self.report)
+        for constant in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(constant=constant):
+                self.assert_rejected_without_details(raw[:-1] + ', "unused": ' + constant + '}')
+
+    def test_rejects_excessive_nesting_without_traceback(self):
+        raw = json.dumps(self.report)
+        def nested(nesting):
+            return raw[:-1] + ', "unused": ' + '[' * nesting + '0' + ']' * nesting + '}'
+        self.assertEqual(self.run_raw(nested(62)).returncode, 0)
+        self.assert_rejected_without_details(nested(63))
+        self.assert_rejected_without_details(nested(sys.getrecursionlimit() + 100))
 
 
 if __name__ == "__main__":
