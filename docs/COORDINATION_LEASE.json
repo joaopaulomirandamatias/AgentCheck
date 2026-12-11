@@ -1,9 +1,10 @@
 {
   "version": 1,
   "owner": "cycle-56-g2-complete-cli-reproduction-2026-12-11T01:48Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T01:48:00Z",
   "expires_at": "2026-12-11T02:18:00Z",
   "task": "Reproduce full unmodified offline CLI with exact pinned source and original archives; no new experiment",
-  "base_sha": "1d8085b731def06f591a1aa8148e6e4ee5a4e607"
+  "base_sha": "1d8085b731def06f591a1aa8148e6e4ee5a4e607",
+  "released_at": "2026-12-11T01:52:19Z"
 }
