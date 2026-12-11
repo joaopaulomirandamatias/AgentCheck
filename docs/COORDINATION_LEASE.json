@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-67-archive-hash-consistency-95eb1581",
-  "status": "released",
-  "acquired_at": "2026-12-11T14:37:57Z",
-  "expires_at": "2026-12-11T15:07:57Z",
-  "task": "AC-09 #2: reject inconsistent legacy archive hashes in CI evidence",
-  "base_sha": "273429b254e220c35ff25cb9fa2d5fcede25c7f2",
-  "released_at": "2026-12-11T14:44:22Z",
-  "result_sha": "5fb48511e8741f3f7781add329b1cbad2aca1b9e"
+  "owner": "cycle-68-bounded-ci-report-bc6e831a",
+  "status": "active",
+  "acquired_at": "2026-12-11T15:43:00Z",
+  "expires_at": "2026-12-11T16:13:00Z",
+  "task": "AC-09 #2: bound CI report file reads and reject non-regular inputs",
+  "base_sha": "5fb48511e8741f3f7781add329b1cbad2aca1b9e"
 }
