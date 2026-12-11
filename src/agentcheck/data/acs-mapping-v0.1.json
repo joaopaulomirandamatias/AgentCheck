@@ -6,11 +6,12 @@
     "name": "OWASP GenAI Security Project Agent Control Standard",
     "release": "0.1.6",
     "checked_on": "2026-12-09",
-    "source_type": "published profile and trace documentation; Git tag SHA not verified",
+    "source_type": "Published profile and trace documentation consulted 2026-12-09; release tag v0.1.6 resolved 2026-12-11 to unsigned annotated tag 145bcd932be34b8d2bd93c99e5f67e306c0aba05 and commit 8eae5e395a30fae5ea106406bab9d16c9306b276; specification v0.1.0; source identity only, independent normative mapping review pending.",
     "sources": [
-      "https://owasp-genai-acs.org/docs/spec/conformance/",
-      "https://owaspacs.org/docs/spec/trace/",
-      "https://owaspacs.org/docs/spec/trace/events/"
+      "https://github.com/GenAI-Security-Project/agent-control-standard/blob/8eae5e395a30fae5ea106406bab9d16c9306b276/docs/spec/conformance.md",
+      "https://github.com/GenAI-Security-Project/agent-control-standard/blob/8eae5e395a30fae5ea106406bab9d16c9306b276/docs/spec/instrument/specification.md",
+      "https://github.com/GenAI-Security-Project/agent-control-standard/blob/8eae5e395a30fae5ea106406bab9d16c9306b276/docs/spec/trace/README.md",
+      "https://github.com/GenAI-Security-Project/agent-control-standard/blob/8eae5e395a30fae5ea106406bab9d16c9306b276/docs/spec/trace/events.md"
     ]
   },
   "scope": "Informational correspondence only; not an ACS implementation, conformance suite, attestation or certification.",
