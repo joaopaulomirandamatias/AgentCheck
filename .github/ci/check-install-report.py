@@ -110,6 +110,10 @@ def validate(report, pins=None, wheel=None):
         if name in observed or name not in expected or version != expected[name]:
             raise ValueError("unexpected or duplicate distribution/version")
         info = item["download_info"]
+        # A wheel report must describe an archive, not a directory or VCS source.
+        if (not isinstance(info, dict) or "dir_info" in info or "vcs_info" in info
+                or "subdirectory" in info):
+            raise ValueError("ambiguous or unsupported wheel source")
         archive = info["archive_info"]
         hashes = archive["hashes"]
         digest = hashes["sha256"]

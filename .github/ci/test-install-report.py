@@ -98,6 +98,17 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(self.run_report(
                     {"version": "1", "install": [self.remote, local]}).returncode, 1)
 
+    def test_rejects_contradictory_wheel_source_kinds(self):
+        for index in (0, 1):
+            for field, value in (("dir_info", {"editable": True}),
+                                 ("vcs_info", {"vcs": "git", "commit_id": "synthetic-secret"}),
+                                 ("subdirectory", "synthetic-secret"),
+                                 ("dir_info", None), ("vcs_info", None), ("subdirectory", None)):
+                with self.subTest(index=index, field=field, value=value):
+                    report = copy.deepcopy(self.report)
+                    report["install"][index]["download_info"][field] = value
+                    self.assert_rejected_without_details(json.dumps(report))
+
     def test_rejects_local_digest_mismatch(self):
         self.wheel.write_bytes(b"changed")
         self.assertEqual(self.run_report(self.report).returncode, 1)
