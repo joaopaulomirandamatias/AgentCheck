@@ -27,7 +27,8 @@ jobs:
         shell: bash
         run: |
           wheels=( "$RUNNER_TEMP/agentcheck-wheel/"*.whl )
-          test "${#wheels[@]}" -eq 1 && test -f "${wheels[0]}"
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
           python -m pip install --build-constraint .github/ci/build-py312.txt "${wheels[0]}"
       - run: python -m pip check
       - run: python -m pip list --format=freeze

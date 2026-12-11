@@ -12,7 +12,6 @@ revision=$(git rev-parse HEAD)
 SOURCE_DATE_EPOCH=$(git show -s --format=%ct "$revision")
 [[ "$SOURCE_DATE_EPOCH" =~ ^[0-9]+$ ]]
 export SOURCE_DATE_EPOCH TZ=UTC PYTHONHASHSEED=0
-constraint="$root/.github/ci/build-py312.txt"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 shopt -s nullglob
@@ -20,7 +19,7 @@ build() {
   local src="$work/source-$1" dst="$work/wheel-$1"
   mkdir -- "$src" "$dst"
   git archive "$revision" | tar -xf - -C "$src"
-  (cd "$src" && python -m pip wheel --no-deps --no-cache-dir --verbose --build-constraint "$constraint" --wheel-dir "$dst" .)
+  (cd "$src" && python -m pip wheel --no-deps --no-cache-dir --verbose --build-constraint .github/ci/build-py312.txt --wheel-dir "$dst" .)
 }
 echo "Wheel build source: $revision; SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
 build first
