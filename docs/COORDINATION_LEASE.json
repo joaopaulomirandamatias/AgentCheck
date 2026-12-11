@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-74-package-hash-lock-11dec-2142-72bd",
-  "status": "released",
-  "acquired_at": "2026-12-11T21:42:00Z",
-  "expires_at": "2026-12-11T22:12:00Z",
-  "task": "AC-09 #2: package-job pre-install SHA-256 wheel lock",
-  "base_sha": "738fb65a4c0a6fc4d8c8aaf9c1fc7923d6725275",
-  "released_at": "2026-12-11T21:44:45Z",
-  "result_sha": "9de3068b2fa19413c4d90b7f6b203ac686e1e491"
+  "owner": "cycle-75-mcp-hash-lock-11dec-2245-9ad1",
+  "status": "active",
+  "acquired_at": "2026-12-11T22:45:37Z",
+  "expires_at": "2026-12-11T23:15:37Z",
+  "task": "AC-09 #2: complete MCP pre-install wheel hash lock",
+  "base_sha": "9de3068b2fa19413c4d90b7f6b203ac686e1e491"
 }
