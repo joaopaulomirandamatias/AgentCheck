@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Synthetic tests for the CI-only report validator; no network or real secrets."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+class ReportTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.pins = self.root / "pins.txt"
+        self.pins.write_text("# synthetic\nExample_Pkg==1.2\n")
+        self.wheel = self.root / "agentcheck-0.1.0a3-py3-none-any.whl"
+        self.wheel.write_bytes(b"synthetic wheel bytes")
+        self.remote = self.item("Example-Pkg", "1.2", "https://example.invalid/example_pkg-1.2-py3-none-any.whl", "a" * 64, False)
+        self.local = self.item("agentcheck", "0.1.0a3", self.wheel.as_uri(), hashlib.sha256(self.wheel.read_bytes()).hexdigest(), True)
+        self.report = {"version": "1", "install": [self.remote, self.local]}
+
+    @staticmethod
+    def item(name, version, url, digest, direct):
+        return {"metadata": {"name": name, "version": version}, "is_direct": direct,
+                "download_info": {"url": url, "archive_info": {"hashes": {"sha256": digest}}}}
+
+    def run_report(self, report, pins=True, wheel=True):
+        path = self.root / "report.json"
+        path.write_text(json.dumps(report))
+        command = [sys.executable, str(Path(__file__).with_name("check-install-report.py")), str(path)]
+        if pins:
+            command += ["--pins", str(self.pins)]
+        if wheel:
+            command += ["--wheel", str(self.wheel)]
+        return subprocess.run(command, capture_output=True, text=True, check=False)
+
+    def test_valid_and_deterministic(self):
+        first = self.run_report(self.report)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual(len(first.stdout.splitlines()), 2)
+        self.assertIn("example-pkg==1.2 " + "a" * 64, first.stdout)
+        self.assertNotIn("example.invalid", first.stdout)
+        self.assertEqual(first.stdout, self.run_report({"version": "1", "install": [self.local, self.remote]}).stdout)
+        self.assertEqual(self.run_report({"version": "1", "install": [self.remote]}, wheel=False).returncode, 0)
+        self.assertEqual(self.run_report({"version": "1", "install": [self.local]}, pins=False).returncode, 0)
+
+    def test_rejects_missing_duplicate_unexpected_and_wrong_version(self):
+        wrong = copy.deepcopy(self.remote)
+        wrong["metadata"]["version"] = "9"
+        extra = copy.deepcopy(self.remote)
+        extra["metadata"]["name"] = "extra"
+        for items in ([self.local], [self.remote, self.local, self.remote], [self.local, wrong], [self.remote, self.local, extra]):
+            with self.subTest(items=len(items)):
+                result = self.run_report({"version": "1", "install": items})
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, "")
+
+    def test_rejects_invalid_hash_source_and_direct_dependency(self):
+        for url, digest, direct in (("https://example.invalid/pkg.whl", "x", False),
+                ("http://example.invalid/pkg.whl", "a" * 64, False),
+                ("https://example.invalid/pkg.tar.gz", "a" * 64, False),
+                ("https://synthetic-secret@example.invalid/pkg.whl", "a" * 64, False),
+                ("https://example.invalid/pkg.whl", "a" * 64, True)):
+            result = self.run_report({"version": "1", "install": [self.item("Example-Pkg", "1.2", url, digest, direct), self.local]})
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stdout, "")
+            self.assertNotIn("synthetic-secret", result.stderr)
+
+    def test_rejects_local_digest_mismatch(self):
+        self.wheel.write_bytes(b"changed")
+        self.assertEqual(self.run_report(self.report).returncode, 1)
+
+    def test_rejects_bad_report_version_and_duplicate_pin(self):
+        self.assertEqual(self.run_report({"version": "2", "install": [self.remote, self.local]}).returncode, 1)
+        self.pins.write_text("Example_Pkg==1.2\nexample-pkg==1.2\n")
+        self.assertEqual(self.run_report(self.report).returncode, 1)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
