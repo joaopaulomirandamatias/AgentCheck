@@ -1,12 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-65-report-hardening-2026-12-11T12:39Z",
-  "status": "released",
-  "acquired_at": "2026-12-11T12:39:20Z",
-  "expires_at": "2026-12-11T13:09:20Z",
-  "task": "AC-09 #2: harden install report validator and cleanup",
-  "base_sha": "a6d714b9d01c338689e2445ef0460efadb03913e",
-  "released_at": "2026-12-11T12:43:48.142Z",
-  "result_sha": "7218e765fd732ae004fcdffe3d06e3ec2ddf41f7",
-  "result_pr": 55
+  "owner": "cycle-66-strict-install-json-2026-12-11T13:43Z",
+  "status": "active",
+  "acquired_at": "2026-12-11T13:43:00Z",
+  "expires_at": "2026-12-11T14:13:00Z",
+  "task": "AC-09 #2: reject ambiguous CI report JSON",
+  "base_sha": "7218e765fd732ae004fcdffe3d06e3ec2ddf41f7"
 }
