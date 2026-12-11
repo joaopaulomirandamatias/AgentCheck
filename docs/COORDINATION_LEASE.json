@@ -1,10 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-55-g2-original-archive-validation-2026-12-11T00:48:00Z",
-  "status": "released",
-  "acquired_at": "2026-12-11T00:48:00Z",
-  "expires_at": "2026-12-11T01:18:00Z",
-  "task": "Record exact-source offline helper checks of original pinned archives; no new experiment",
-  "base_sha": "6ba6a1d3803496a67b35b141f35da45e18be872d",
-  "released_at": "2026-12-11T00:50:34Z"
+  "owner": "cycle-56-g2-complete-cli-reproduction-2026-12-11T01:48Z",
+  "status": "active",
+  "acquired_at": "2026-12-11T01:48:00Z",
+  "expires_at": "2026-12-11T02:18:00Z",
+  "task": "Reproduce full unmodified offline CLI with exact pinned source and original archives; no new experiment",
+  "base_sha": "1d8085b731def06f591a1aa8148e6e4ee5a4e607"
 }
