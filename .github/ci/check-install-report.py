@@ -134,6 +134,10 @@ def validate(report, pins=None, wheel=None):
                 or re.search(r"[^\x21-\x7e]|\\|%(?![0-9A-Fa-f]{2})", raw_url)):
             raise ValueError("invalid wheel URL syntax")
         url = urlsplit(raw_url)
+        # Indexed links may carry a hash fragment. If supplied, require the
+        # exact SHA-256 already recorded in the archive; reject ambiguity.
+        if name != local_name and "#" in raw_url and url.fragment != "sha256=" + digest:
+            raise ValueError("inconsistent or unsupported wheel URL hash fragment")
         if name == local_name:
             if (item["is_direct"] is not True or url.scheme != "file" or url.netloc
                     or not url.path.startswith("/") or "?" in raw_url or "#" in raw_url

@@ -303,6 +303,30 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(result.stdout, baseline.stdout)
                 self.assertEqual(result.stderr, "")
 
+    def test_indexed_wheel_url_hash_fragment(self):
+        remote = self.remote["download_info"]["url"]
+        digest = self.remote["download_info"]["archive_info"]["hashes"]["sha256"]
+        baseline = self.run_report(self.report)
+        self.assertEqual(baseline.returncode, 0, baseline.stderr)
+        for suffix in ("#sha256=" + digest,
+                       "?token=synthetic-secret#sha256=" + digest):
+            with self.subTest(suffix=suffix):
+                report = copy.deepcopy(self.report)
+                report["install"][0]["download_info"]["url"] = remote + suffix
+                result = self.run_report(report)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, baseline.stdout)
+                self.assertEqual(result.stderr, "")
+        for suffix in ("#sha256=" + "b" * 64, "#sha256=", "#",
+                       "#sha256=" + digest + "&sha256=" + "b" * 64,
+                       "#sha512=" + "c" * 128, "#sha256%3D" + digest,
+                       "#subdirectory=synthetic-secret",
+                       "#sha256=" + digest + "#extra"):
+            with self.subTest(suffix=suffix):
+                report = copy.deepcopy(self.report)
+                report["install"][0]["download_info"]["url"] = remote + suffix
+                self.assert_rejected_without_details(json.dumps(report))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
