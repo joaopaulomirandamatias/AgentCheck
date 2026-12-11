@@ -1,9 +1,10 @@
 {
   "version": 1,
   "owner": "cycle-57-review-handoff-2026-12-11T02:38:40Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-11T02:38:40Z",
   "expires_at": "2026-12-11T03:08:40Z",
   "task": "Record exact final CI and independent-review handoff in existing PR; no redundant source changes",
-  "base_sha": "49261938cf1d9f920d53a11be57ea9c643910ef3"
+  "base_sha": "49261938cf1d9f920d53a11be57ea9c643910ef3",
+  "released_at": "2026-12-11T02:41:07Z"
 }
