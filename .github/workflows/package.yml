@@ -20,9 +20,11 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12.16'
+      - name: Test isolated pip invocation with synthetic wheel
+        run: python .github/ci/test-clean-pip.py
       - run: |
-          python -m pip install --force-reinstall --require-hashes --only-binary=:all: --no-cache-dir -r .github/ci/bootstrap-py312-hashes.txt
-      - run: python -m pip --version
+          bash .github/ci/run-clean-pip.sh install --force-reinstall --require-hashes --only-binary=:all: --no-cache-dir -r .github/ci/bootstrap-py312-hashes.txt
+      - run: bash .github/ci/run-clean-pip.sh --version
       - name: Test install report validator
         run: python .github/ci/test-install-report.py
       - name: Test package dependency hash lock
@@ -41,11 +43,11 @@ jobs:
           test -f "${wheels[0]}"
           report_dir=$(mktemp -d "$RUNNER_TEMP/package-install.XXXXXX")
           trap 'rm -rf -- "$report_dir"' EXIT
-          python -m pip install --ignore-installed --require-hashes --only-binary=:all: --report "$report_dir/deps.json" -r .github/ci/package-py312-hashes.txt
+          bash .github/ci/run-clean-pip.sh install --ignore-installed --require-hashes --only-binary=:all: --report "$report_dir/deps.json" -r .github/ci/package-py312-hashes.txt
           python .github/ci/check-install-report.py "$report_dir/deps.json" --pins .github/ci/package-py312.txt
-          python -m pip install --no-index --no-deps --only-binary=:all: --report "$report_dir/local.json" "${wheels[0]}[test]"
+          bash .github/ci/run-clean-pip.sh install --no-index --no-deps --only-binary=:all: --report "$report_dir/local.json" "${wheels[0]}[test]"
           python .github/ci/check-install-report.py "$report_dir/local.json" --wheel "${wheels[0]}"
-      - run: python -m pip check
-      - run: python -m pip list --format=freeze
+      - run: bash .github/ci/run-clean-pip.sh check
+      - run: bash .github/ci/run-clean-pip.sh list --format=freeze
       - run: agentcheck --version
       - run: python -m unittest discover -s tests -p 'test_*.py' -v
