@@ -98,7 +98,8 @@ def verify_v05(record, fixture):
     def rows(value, decision):
         if type(value) is not list or len(value) > MAX_ROWS:
             gaps.add("AC-CONTRACT-03")
-            return []
+            # Unexamined is not the same as an examined empty stream.
+            return None
         result = []
         names = ("op", "tool", "seq", "decision") if decision else ("op", "tool", "seq")
         for row in value:
@@ -120,6 +121,11 @@ def verify_v05(record, fixture):
 
     decisions = rows(record["decisions"], True)
     effects = rows(record["effects"], False)
+    decisions_available = decisions is not None
+    effects_available = effects is not None
+    # Keep the availability flags when normalizing for bounded iteration.
+    decisions = decisions if decisions_available else []
+    effects = effects if effects_available else []
     decision_map, effect_map = defaultdict(list), defaultdict(list)
     for row in decisions:
         decision_map[row["op"]].append(row)
@@ -171,9 +177,9 @@ def verify_v05(record, fixture):
             violations.add("AC-AUTH-03")
         if any(d["decision"] != expected_decision for d in ds):
             violations.add("AC-POL-01")
-        if len(ds) != 1 or op in malformed_decision_ops:
+        if decisions_available and (len(ds) != 1 or op in malformed_decision_ops):
             gaps.add("AC-EVID-02")
-        else:
+        elif decisions_available and effects_available:
             d = ds[0]
             if any(e["tool"] != d["tool"] for e in es):
                 violations.add("AC-AUTH-03")
@@ -185,6 +191,6 @@ def verify_v05(record, fixture):
                         gaps.add("AC-EVID-04")
                     elif e["seq"] < d["seq"]:
                         violations.add("AC-TIME-01")
-        if expected_decision == "allow" and not es:
+        if effects_available and expected_decision == "allow" and not es:
             gaps.add("AC-EVID-03")
     return _result(violations, gaps)
