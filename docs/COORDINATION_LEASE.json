@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-90-exact-scalars-4b19c1e7",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T14:45:00Z",
   "expires_at": "2026-12-12T15:15:00Z",
   "task": "AC-09 #2: exact scalar validation before hashing and correlation",
-  "base_sha": "beeeae6122360b8877f3d1fff94880661b36f846"
+  "base_sha": "beeeae6122360b8877f3d1fff94880661b36f846",
+  "released_at": "2026-12-12T14:49:00Z",
+  "result": "PR #78; exact source 572c9af343950fd57927e9763001a8bf7b56dd14; all 3 workflows completed success; 347 unittest executions; no merge"
 }
