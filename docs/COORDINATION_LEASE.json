@@ -1,9 +1,13 @@
 {
   "version": 1,
   "owner": "cycle-83-evidence-basis-41168d49-reacquired",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T06:45:38Z",
   "expires_at": "2026-12-12T07:15:38Z",
   "task": "AC-09 #2: publish locally tested evidence basis and reporting correction",
-  "base_sha": "841c3bc271e547059a5866483704d6ef3d650f72"
+  "base_sha": "841c3bc271e547059a5866483704d6ef3d650f72",
+  "released_at": "2026-12-12T06:49:00Z",
+  "result_sha": "2d251c40f5e1d4011487346d23f9b825ed8cb76c",
+  "result_pr": 71,
+  "result": "three exact-source workflows success; 302 unittest executions"
 }
