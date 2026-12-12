@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-89-shape-bounds-008cc9f9",
-  "status": "released",
-  "acquired_at": "2026-12-12T13:39:30Z",
-  "expires_at": "2026-12-12T14:09:30Z",
-  "task": "AC-09 #2: bounded mapping shape validation",
-  "base_sha": "d0f0548265136af01f53e765d57f4bda266f8cf9",
-  "released_at": "2026-12-12T13:44:00Z",
-  "result": "PR #77; exact source beeeae6122360b8877f3d1fff94880661b36f846; all 3 workflows completed success; 340 unittest executions; no merge"
+  "owner": "cycle-90-exact-scalars-4b19c1e7",
+  "status": "active",
+  "acquired_at": "2026-12-12T14:45:00Z",
+  "expires_at": "2026-12-12T15:15:00Z",
+  "task": "AC-09 #2: exact scalar validation before hashing and correlation",
+  "base_sha": "beeeae6122360b8877f3d1fff94880661b36f846"
 }
