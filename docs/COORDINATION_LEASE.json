@@ -1,9 +1,12 @@
 {
   "version": 1,
   "owner": "cycle-80-wheel-digest-34cfef9b",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T03:47:00Z",
   "expires_at": "2026-12-12T04:17:00Z",
   "task": "AC-09 #2: bind local wheel install to build digest",
-  "base_sha": "50c73cd58b40a8ef124c86337e59f9f79f944b74"
+  "base_sha": "50c73cd58b40a8ef124c86337e59f9f79f944b74",
+  "released_at": "2026-12-12T03:49:58Z",
+  "result_sha": "b60d9efd60153db93f9f75bb69aab66840a10f83",
+  "result_pr": 68
 }
