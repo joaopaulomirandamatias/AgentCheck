@@ -1,9 +1,13 @@
 {
   "version": 1,
   "owner": "cycle-85-malformed-decision-2f03c52c",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T09:49:14Z",
   "expires_at": "2026-12-12T10:19:14Z",
   "task": "AC-09 #2: malformed competing decision claims",
-  "base_sha": "111dbaf0bda2b1cd7f1ad1182b0dbd3570d3f763"
+  "base_sha": "111dbaf0bda2b1cd7f1ad1182b0dbd3570d3f763",
+  "released_at": "2026-12-12T09:52:00Z",
+  "result_sha": "bb34221aa97a6762decdb2c32bad062b5a572991",
+  "result_pr": 73,
+  "result": "three exact-source workflows success; 314 unittest executions; CI links and logs recorded in PR #73"
 }
