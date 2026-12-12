@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-94-manifest-boundaries-9cd1ebdf",
-  "status": "released",
-  "acquired_at": "2026-12-12T18:47:14Z",
-  "expires_at": "2026-12-12T19:17:14Z",
-  "task": "AC-09 #2: candidate manifest shape and boundary review only",
-  "base_sha": "3052f4b3557fc8ad2bf8a6f45559f9de8434848b",
-  "released_at": "2026-12-12T18:53:45Z",
-  "result": "PR #82, source 1190337783646c85c8e44122fb7d816646bcfc61 all three successful, 367 executions; documentation b9b9b95f579a41b74d241372f2f4e6483c5441da 49012676403 completed/success; 49012676398 completed/success; 49012676388 completed/success; no merge"
+  "owner": "cycle-95-opaque-duplicate-95b73e5f",
+  "status": "active",
+  "acquired_at": "2026-12-12T19:38:47Z",
+  "expires_at": "2026-12-12T20:08:47Z",
+  "task": "AC-09 #2: opaque duplicate-key observation row correlation",
+  "base_sha": "b9b9b95f579a41b74d241372f2f4e6483c5441da"
 }
