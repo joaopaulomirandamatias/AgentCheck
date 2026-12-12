@@ -48,7 +48,12 @@ if [[ ${2:-} == --verify-repeat ]]; then
   fi
   echo 'Independent source snapshot wheel builds are byte-identical.'
 fi
+# Capture the digest before exporting the selected, verified archive.
+digest=$(sha256sum -- "${first[0]}")
+digest=${digest%% *}
+[[ "$digest" =~ ^[0-9a-f]{64}$ ]]
 # Never overwrite a pre-existing output directory.
 mkdir -- "$out"
 mv -- "${first[0]}" "$out/"
-(cd "$out" && sha256sum -- *.whl)
+printf '%s\n' "$digest" > "$out/wheel.sha256"
+printf '%s  %s\n' "$digest" "${first[0]##*/}"

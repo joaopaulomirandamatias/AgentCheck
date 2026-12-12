@@ -25,6 +25,8 @@ jobs:
       - run: |
           bash .github/ci/run-clean-pip.sh install --force-reinstall --require-hashes --only-binary=:all: --no-cache-dir -r .github/ci/bootstrap-py312-hashes.txt
       - run: bash .github/ci/run-clean-pip.sh --version
+      - name: Test pre-install wheel digest with real offline pip
+        run: python .github/ci/test-built-wheel.py -v
       - name: Test install report validator
         run: python .github/ci/test-install-report.py
       - name: Test package dependency hash lock
@@ -45,7 +47,7 @@ jobs:
           trap 'rm -rf -- "$report_dir"' EXIT
           bash .github/ci/run-clean-pip.sh install --ignore-installed --require-hashes --only-binary=:all: --report "$report_dir/deps.json" -r .github/ci/package-py312-hashes.txt
           python .github/ci/check-install-report.py "$report_dir/deps.json" --pins .github/ci/package-py312.txt
-          bash .github/ci/run-clean-pip.sh install --no-index --no-deps --only-binary=:all: --report "$report_dir/local.json" "${wheels[0]}[test]"
+          bash .github/ci/install-built-wheel.sh "$RUNNER_TEMP/agentcheck-wheel" "$report_dir/local.json" --test-extra
           python .github/ci/check-install-report.py "$report_dir/local.json" --wheel "${wheels[0]}"
       - run: bash .github/ci/run-clean-pip.sh check
       - run: bash .github/ci/run-clean-pip.sh list --format=freeze

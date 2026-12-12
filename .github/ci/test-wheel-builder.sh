@@ -78,6 +78,8 @@ export PIP_CONFIG_FILE="$work/pip.conf" PIP_FIND_LINKS=/synthetic/unlocked PIP_N
 bash "$builder" "$work/same" --verify-repeat
 [[ "$PIP_CONFIG_FILE" == "$work/pip.conf" && "$PIP_FIND_LINKS" == /synthetic/unlocked && "$PIP_NO_BUILD_ISOLATION" == 0 ]]
 [[ $(cat "$work/same/fixture.whl") == same ]]
+expected=$(printf same | sha256sum)
+[[ $(cat "$work/same/wheel.sha256") == "${expected%% *}" ]]
 for mode in mismatch missing multiple download-failure download-missing download-multiple; do
   status=0
   MOCK_MODE=$mode bash "$builder" "$work/$mode" --verify-repeat || status=$?
