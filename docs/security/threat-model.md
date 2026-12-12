@@ -35,3 +35,6 @@ CLI duplicate-key clarification (AC-09, T1/T5/T10): for v0.5 observation records
 
 
 Effect identity clarification (AC-09, FR-04/09, T5/T10): AC-EXEC-01 requires at least two distinct supplied logical sequence values among well-formed effect rows for the same known fixture operation. Repeated rows at one sequence, identical or conflicting, do not establish multiple executions; AC-EVID-04 and AC-EVID-01 still prevent PASS. All rows remain in the stream, no first/last-wins or deduplication is applied, and independent forbidden-tool, tool-mismatch, denied-effect, out-of-scope and distinct-sequence diagnostics retain precedence. Distinct sequence values are supplied evidence, not authenticated execution identity. No wire version change or legacy v0.4 change.
+
+
+Evidence metadata (T5/T10): the report's catalog evidence basis lists possible check inputs, not individually verified evidence references or proof of authenticity. In particular, a well-formed effect for a fixture-denied operation can be a diagnostic even when observed decision evidence is absent, and repeated rows at a shared sequence are not distinct executions. No positive coverage is credited for incomplete or failing runs. Correct descriptive metadata without changing the verifier or claiming per-finding provenance.
