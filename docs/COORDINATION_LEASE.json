@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-88-digest-bounds-1212T1244Z",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T12:44:10Z",
   "expires_at": "2026-12-12T13:14:10Z",
   "task": "AC-09 #2: bound report and retest digest computation",
-  "base_sha": "a822725aee6c20c7f88b176511930d9a496f1109"
+  "base_sha": "a822725aee6c20c7f88b176511930d9a496f1109",
+  "released_at": "2026-12-12T12:51:00Z",
+  "result": "PR #76; exact source d0f0548265136af01f53e765d57f4bda266f8cf9; all 3 workflows completed success; 334 unittest executions; no merge"
 }
