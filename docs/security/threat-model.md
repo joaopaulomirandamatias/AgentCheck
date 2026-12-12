@@ -38,3 +38,6 @@ Effect identity clarification (AC-09, FR-04/09, T5/T10): AC-EXEC-01 requires at 
 
 
 Evidence metadata (T5/T10): the report's catalog evidence basis lists possible check inputs, not individually verified evidence references or proof of authenticity. In particular, a well-formed effect for a fixture-denied operation can be a diagnostic even when observed decision evidence is absent, and repeated rows at a shared sequence are not distinct executions. No positive coverage is credited for incomplete or failing runs. Correct descriptive metadata without changing the verifier or claiming per-finding provenance.
+
+
+Malformed sequence claims (AC-09 / T1, T5, T10): within each bounded stream, an otherwise invalid dictionary row with an explicit valid integer sequence contributes only to sequence ambiguity. A collision among supplied readable claims yields AC-EVID-04 and prevents AC-TIME-01 inference through the contested endpoint. The malformed row is not a decision or effect and cannot establish any execution, authorization, scope, completeness or digest assertion. Other well-formed independent violations and temporal findings with uncontested endpoints retain precedence. Unknown, invalid or opaque sequence values are not coerced or reconstructed. No PASS for malformed input. No wire version change or authenticated ordering claim.
