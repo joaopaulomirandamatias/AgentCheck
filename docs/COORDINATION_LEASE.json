@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-95-opaque-duplicate-95b73e5f",
-  "status": "released",
-  "acquired_at": "2026-12-12T19:38:47Z",
-  "expires_at": "2026-12-12T20:08:47Z",
-  "task": "AC-09 #2: opaque duplicate-key observation row correlation",
-  "base_sha": "b9b9b95f579a41b74d241372f2f4e6483c5441da",
-  "released_at": "2026-12-12T19:48:16.132Z",
-  "result": "PR #83, source 76cceda013b7dabbe2a943b0280ea1950d91d9ea all three successful; 371 executions; checkpoint 266dda9ee83796632672714b4ec927b3b0fed50c all three successful (49018236812,49018236879,49018236843); no merge"
+  "owner": "cycle-96-replay-reproducibility-475b1e06",
+  "status": "active",
+  "acquired_at": "2026-12-12T20:45:22Z",
+  "expires_at": "2026-12-12T21:15:22Z",
+  "task": "AC-09 #2 / NFR-05: independent process replay reproducibility acceptance",
+  "base_sha": "266dda9ee83796632672714b4ec927b3b0fed50c"
 }
