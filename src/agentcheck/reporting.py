@@ -9,7 +9,8 @@ LIMITATIONS = [
     "Fixture and collector trust are assumptions; digests do not authenticate evidence.",
     "Positive coverage is credited only for complete passing runs and applicable checks.",
     "Diagnostic IDs identify findings, not individual operation-level evidence.",
-    "Evidence basis describes possible check inputs, not evidence verified for an individual finding."
+    "Evidence basis describes possible check inputs, not evidence verified for an individual finding.",
+    "Unexamined streams and opaque malformed mappings cannot establish event uniqueness; content digests do not establish evidence validity."
 ]
 COVERAGE_ORDER = ("PASS", "FAIL", "INCONCLUSIVE", "NOT_EVALUATED")
 DIGEST_ORDER = ("fixture_sha256", "record_sha256")
