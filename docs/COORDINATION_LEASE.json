@@ -1,13 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-83-evidence-basis-41168d49-reacquired",
-  "status": "released",
-  "acquired_at": "2026-12-12T06:45:38Z",
-  "expires_at": "2026-12-12T07:15:38Z",
-  "task": "AC-09 #2: publish locally tested evidence basis and reporting correction",
-  "base_sha": "841c3bc271e547059a5866483704d6ef3d650f72",
-  "released_at": "2026-12-12T06:49:00Z",
-  "result_sha": "2d251c40f5e1d4011487346d23f9b825ed8cb76c",
-  "result_pr": 71,
-  "result": "three exact-source workflows success; 302 unittest executions"
+  "owner": "cycle-84-malformed-sequence-097590c4",
+  "status": "active",
+  "acquired_at": "2026-12-12T07:44:45Z",
+  "expires_at": "2026-12-12T08:14:45Z",
+  "task": "AC-09 #2: malformed sequence claims and temporal diagnostic ambiguity",
+  "base_sha": "2d251c40f5e1d4011487346d23f9b825ed8cb76c"
 }
