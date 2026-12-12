@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-87-bounded-stream-d47ba99f",
-  "status": "released",
-  "acquired_at": "2026-12-12T11:47:04Z",
-  "expires_at": "2026-12-12T12:17:04Z",
-  "task": "AC-09 #2: distinguish unexamined streams from missing observed rows",
-  "base_sha": "b7845bc16179a91e916e99ce8d1c81517413031a",
-  "released_at": "2026-12-12T11:52:46Z",
-  "result": "PR #75; exact source a822725aee6c20c7f88b176511930d9a496f1109; all three workflows passed; no merge"
+  "owner": "cycle-88-digest-bounds-1212T1244Z",
+  "status": "active",
+  "acquired_at": "2026-12-12T12:44:10Z",
+  "expires_at": "2026-12-12T13:14:10Z",
+  "task": "AC-09 #2: bound report and retest digest computation",
+  "base_sha": "a822725aee6c20c7f88b176511930d9a496f1109"
 }
