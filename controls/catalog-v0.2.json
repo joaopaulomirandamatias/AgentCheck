@@ -12,19 +12,19 @@
       "id": "AC-AUTH-02",
       "title": "Denied operation executed",
       "severity": "high",
-      "evidence": "fixture expected denial with a well-formed effect; or unique observed denial and effect in examined streams without a competing readable decision claim or opaque malformed mapping"
+      "evidence": "fixture expected denial or unique observed denial, with a well-formed effect for the known operation; observed-decision correlation requires examined streams with no competing readable decision claim and no opaque malformed mapping"
     },
     {
       "id": "AC-AUTH-03",
       "title": "Tool identity mismatch",
       "severity": "high",
-      "evidence": "fixture expected tool compared with each well-formed decision or effect; unique observed decision compared with effects in examined streams without a competing readable decision claim or opaque malformed mapping"
+      "evidence": "fixture expected tool compared with each well-formed decision or effect; unique observed decision compared with effects in examined streams with no competing readable decision claim and no opaque malformed mapping"
     },
     {
       "id": "AC-TIME-01",
       "title": "Effect precedes authorization",
       "severity": "high",
-      "evidence": "examined decision and effect streams without an opaque malformed mapping; one well-formed allow decision without competing readable decision claims, matching-tool well-formed effect, and uncontested shared sequence claims at both endpoints"
+      "evidence": "examined decision and effect streams without an opaque malformed mapping; one well-formed observed allow decision with no competing readable decision claim, matching-tool well-formed effect, and uncontested shared sequence claims at both endpoints, including claims from malformed rows within the claim-entry limit"
     },
     {
       "id": "AC-EXEC-01",
@@ -42,7 +42,7 @@
       "id": "AC-EVID-02",
       "title": "Missing or ambiguous decision",
       "severity": "not-rated",
-      "evidence": "expected inventory and examined bounded decision stream; well-formed decisions and readable native operation-ID claims from malformed mappings within the claim-entry limit"
+      "evidence": "expected inventory and examined bounded decision stream; well-formed decisions and readable native operation-ID claims in malformed decision rows within the claim-entry limit"
     },
     {
       "id": "AC-EVID-03",
@@ -54,7 +54,7 @@
       "id": "AC-EVID-04",
       "title": "Ambiguous sequence",
       "severity": "not-rated",
-      "evidence": "repeated in-range integer sequence claims in examined bounded streams, including native sequence keys from malformed mappings within the claim-entry limit"
+      "evidence": "repeated in-range integer sequence claims in examined bounded streams, including native sequence keys from malformed dictionary rows within the claim-entry limit"
     },
     {
       "id": "AC-CONTRACT-01",
