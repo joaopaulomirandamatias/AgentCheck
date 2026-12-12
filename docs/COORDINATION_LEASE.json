@@ -1,9 +1,13 @@
 {
   "version": 1,
   "owner": "cycle-84-malformed-sequence-097590c4",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T07:44:45Z",
   "expires_at": "2026-12-12T08:14:45Z",
   "task": "AC-09 #2: malformed sequence claims and temporal diagnostic ambiguity",
-  "base_sha": "2d251c40f5e1d4011487346d23f9b825ed8cb76c"
+  "base_sha": "2d251c40f5e1d4011487346d23f9b825ed8cb76c",
+  "released_at": "2026-12-12T07:47:39Z",
+  "result_sha": "111dbaf0bda2b1cd7f1ad1182b0dbd3570d3f763",
+  "result_pr": 72,
+  "result": "three exact-source workflows success; 308 unittest executions"
 }
