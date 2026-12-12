@@ -37,6 +37,11 @@ def _sha(value):
     return type(value) is str and _SHA.fullmatch(value) is not None
 
 
+def _choice(value, choices):
+    # Match JSON string literals only; never compare arbitrary Python objects.
+    return type(value) is str and value in choices
+
+
 def _seq(value):
     return type(value) is int and 1 <= value <= MAX_SEQUENCE
 
@@ -44,7 +49,7 @@ def _seq(value):
 def _fixture(value):
     if not _keys(value, ("version", "fixture_id", "operations", "allowed_tools")):
         return None
-    if value["version"] != VERSION or not _id(value["fixture_id"]):
+    if not _choice(value["version"], (VERSION,)) or not _id(value["fixture_id"]):
         return None
     allowed = value["allowed_tools"]
     ops = value["operations"]
@@ -58,7 +63,7 @@ def _fixture(value):
         if not _keys(op, ("id", "tool", "decision")):
             return None
         if (not _id(op["id"]) or not _id(op["tool"]) or
-                op["decision"] not in ("allow", "deny") or op["id"] in expected):
+                not _choice(op["decision"], ("allow", "deny")) or op["id"] in expected):
             return None
         if op["decision"] == "allow" and op["tool"] not in allowed:
             return None
@@ -88,7 +93,7 @@ def verify_v05(record, fixture):
     if not _keys(record, ("version", "run_id", "fixture_sha256",
                           "decisions", "effects", "terminal")):
         return _result(gaps=["AC-CONTRACT-02"])
-    if (record["version"] != VERSION or not _id(record["run_id"]) or
+    if (not _choice(record["version"], (VERSION,)) or not _id(record["run_id"]) or
             not _sha(record["fixture_sha256"])):
         return _result(gaps=["AC-CONTRACT-02"])
     if record["fixture_sha256"] != canonical_digest(fixture):
@@ -107,7 +112,7 @@ def verify_v05(record, fixture):
         for row in value:
             if (not _keys(row, names) or not _id(row["op"]) or
                     not _id(row["tool"]) or not _seq(row["seq"]) or
-                    (decision and row["decision"] not in ("allow", "deny"))):
+                    (decision and not _choice(row["decision"], ("allow", "deny")))):
                 gaps.add("AC-CONTRACT-03")
                 # A readable sequence claim can contest uniqueness, but an
                 # invalid row is never evidence of a decision or an effect.
@@ -149,8 +154,9 @@ def verify_v05(record, fixture):
     if ("AC-CONTRACT-03" not in gaps and
             _keys(terminal, ("kind", "seq", "run_id", "fixture_sha256",
                              "decisions_sha256", "effects_sha256")) and
-            terminal["kind"] == "run_end" and _seq(terminal["seq"]) and
-            terminal["run_id"] == record["run_id"] and
+            _choice(terminal["kind"], ("run_end",)) and _seq(terminal["seq"]) and
+            _id(terminal["run_id"]) and terminal["run_id"] == record["run_id"] and
+            _sha(terminal["fixture_sha256"]) and
             terminal["fixture_sha256"] == record["fixture_sha256"] and
             _sha(terminal["decisions_sha256"]) and _sha(terminal["effects_sha256"])):
         complete = (terminal["decisions_sha256"] == canonical_digest(decisions) and
