@@ -236,3 +236,86 @@ class CLIInputTests(unittest.TestCase):
         self.assertEqual((code, result["status"], result["after"]["verdict"]),
                          (1, "INCONCLUSIVE", "FAIL"))
         self.assertIsNone(result["after"]["digests"])
+
+    def test_duplicate_row_preserves_separate_violation_across_cli(self):
+        bad = record(self.fixture)
+        bad["effects"][0]["tool"] = "forbidden"
+        seal(bad)
+        before = self.root / "before.json"
+        before.write_text(json.dumps(record(self.fixture)), encoding="utf-8")
+        for duplicate in ('"seq": 1, "seq": 1', '"seq": 2, "seq": 1',
+                          r'"seq": 1, "\u0073eq": 2'):
+            with self.subTest(duplicate=duplicate):
+                raw = json.dumps(bad).replace('"seq": 1', duplicate, 1)
+                self.r.write_text(raw, encoding="utf-8")
+                for command in ("verify", "report"):
+                    code, result = self.invoke(command, "--fixture", self.f,
+                                               "--record", self.r)
+                    self.assertEqual((code, result["verdict"]), (1, "FAIL"))
+                    self.assertIn("AC-AUTH-01", result["violations"])
+                    self.assertIn("AC-CONTRACT-03", result["gaps"])
+                    self.assertIn("AC-EVID-01", result["gaps"])
+                    if command == "report":
+                        self.assertIsNone(result["digests"])
+                        self.assertFalse(result["input_error"])
+                code, result = self.invoke("retest", "--before-fixture", self.f,
+                    "--before-record", before, "--after-fixture", self.f,
+                    "--after-record", self.r)
+                self.assertEqual((code, result["status"], result["after"]["verdict"]),
+                                 (1, "INCONCLUSIVE", "FAIL"))
+                self.assertIsNone(result["after"]["digests"])
+
+    def test_duplicate_effect_never_chooses_first_or_last_value(self):
+        for duplicate in ('"tool": "forbidden", "tool": "read"',
+                          '"tool": "read", "tool": "forbidden"',
+                          '"tool": "read", "tool": "read"'):
+            with self.subTest(duplicate=duplicate):
+                raw = json.dumps(record(self.fixture)).replace(
+                    '"effects": [{"op": "a", "tool": "read"',
+                    '"effects": [{"op": "a", ' + duplicate, 1)
+                self.r.write_text(raw, encoding="utf-8")
+                for command in ("verify", "report"):
+                    code, result = self.invoke(command, "--fixture", self.f,
+                                               "--record", self.r)
+                    self.assertEqual((code, result["verdict"]), (2, "INCONCLUSIVE"))
+                    self.assertEqual(result["violations"], [])
+                    self.assertIn("AC-CONTRACT-03", result["gaps"])
+                    if command == "report":
+                        self.assertIsNone(result["digests"])
+
+    def test_duplicate_terminal_is_gap_and_preserves_separate_violation(self):
+        for forbidden in (False, True):
+            with self.subTest(forbidden=forbidden):
+                value = record(self.fixture)
+                if forbidden:
+                    value["effects"][0]["tool"] = "forbidden"
+                    seal(value)
+                raw = json.dumps(value).replace('"kind": "run_end"',
+                    '"kind": "run_end", "kind": "run_end"', 1)
+                self.r.write_text(raw, encoding="utf-8")
+                code, result = self.verify(self.r)
+                self.assertEqual((code, result["verdict"]),
+                                 (1, "FAIL") if forbidden else (2, "INCONCLUSIVE"))
+                self.assertIn("AC-EVID-01", result["gaps"])
+
+    def test_duplicate_envelope_fixture_and_legacy_remain_strict(self):
+        raw = json.dumps(record(self.fixture)).replace('"version": "0.5"',
+            '"version": "0.5", "version": "0.5"', 1)
+        self.r.write_text(raw, encoding="utf-8")
+        code, result = self.invoke("report", "--fixture", self.f, "--record", self.r)
+        self.assertEqual((code, result["verdict"], result["input_error"]),
+                         (2, "INCONCLUSIVE", True))
+        self.r.write_text(json.dumps(record(self.fixture)).replace(
+            '"seq": 1', '"seq": 1, "seq": 1', 1), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            load_json(self.r)
+        code, result = self.invoke("verify", "--fixture", self.f, "--record", self.r,
+                                   "--legacy-v04")
+        self.assertEqual((code, result["verdict"], result["gaps"]),
+                         (2, "INCONCLUSIVE", ["invalid or unreadable input"]))
+        self.r.write_text(json.dumps(record(self.fixture)), encoding="utf-8")
+        self.f.write_text(json.dumps(self.fixture).replace('"id": "a"',
+            '"id": "a", "id": "a"', 1), encoding="utf-8")
+        code, result = self.invoke("report", "--fixture", self.f, "--record", self.r)
+        self.assertEqual((code, result["verdict"], result["input_error"]),
+                         (2, "INCONCLUSIVE", True))
