@@ -1,13 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-86-evidence-basis-8e3f8e4c",
-  "status": "released",
-  "acquired_at": "2026-12-12T10:42:00Z",
-  "expires_at": "2026-12-12T11:12:00Z",
-  "task": "AC-09 #2: reconcile report evidence basis for malformed claims",
-  "base_sha": "bb34221aa97a6762decdb2c32bad062b5a572991",
-  "released_at": "2026-12-12T10:48:38Z",
-  "result_sha": "b7845bc16179a91e916e99ce8d1c81517413031a",
-  "result_pr": 74,
-  "result": "three exact-source workflows success; 318 unittest executions; CI links and logs recorded in PR #74"
+  "owner": "cycle-87-bounded-stream-d47ba99f",
+  "status": "active",
+  "acquired_at": "2026-12-12T11:47:04Z",
+  "expires_at": "2026-12-12T12:17:04Z",
+  "task": "AC-09 #2: distinguish unexamined streams from missing observed rows",
+  "base_sha": "b7845bc16179a91e916e99ce8d1c81517413031a"
 }
