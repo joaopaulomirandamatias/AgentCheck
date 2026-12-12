@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-83-evidence-basis-41168d49",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T06:40:14Z",
   "expires_at": "2026-12-12T07:10:14Z",
   "task": "AC-09 #2: align evidence basis and diagnostic semantics",
-  "base_sha": "841c3bc271e547059a5866483704d6ef3d650f72"
+  "base_sha": "841c3bc271e547059a5866483704d6ef3d650f72",
+  "released_at": "2026-12-12T06:43:00Z",
+  "result": "tool call limit; no code changes"
 }
