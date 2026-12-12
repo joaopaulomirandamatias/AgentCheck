@@ -27,7 +27,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 32,
-      "pattern": "^[0-9][A-Za-z0-9.+-]*$",
+      "pattern": "^[0-9][A-Za-z0-9.+-]*(?![\\s\\S])",
       "not": {
         "pattern": "[^A-Za-z0-9.+-]"
       }
@@ -64,7 +64,7 @@
               "type": "string",
               "minLength": 64,
               "maxLength": 64,
-              "pattern": "^[a-f0-9]{64}$"
+              "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
             },
             "size_bytes": {
               "type": "integer",
@@ -85,7 +85,7 @@
               "type": "string",
               "minLength": 64,
               "maxLength": 64,
-              "pattern": "^[a-f0-9]{64}$"
+              "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
             },
             "size_bytes": {
               "type": "integer",
@@ -106,7 +106,7 @@
               "type": "string",
               "minLength": 64,
               "maxLength": 64,
-              "pattern": "^[a-f0-9]{64}$"
+              "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
             },
             "size_bytes": {
               "type": "integer",
