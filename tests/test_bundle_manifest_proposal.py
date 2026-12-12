@@ -98,6 +98,59 @@ class CandidateManifestShapeTests(unittest.TestCase):
             del x[key]
             self.reject(x)
 
+    def test_digest_boundaries_all_artifacts(self):
+        suffixes = ("\n", "\r", "\r\n", "\t", " ", "\x00", "\u0085", "\u2028", "\u2029")
+        for profile in ("report", "retest"):
+            for path in sample(profile)["artifacts"]:
+                for digest in ("0123456789abcdef" * 4, "0" * 64, "f" * 64):
+                    x = sample(profile)
+                    x["artifacts"][path]["sha256"] = digest
+                    with self.subTest(profile=profile, path=path, digest=digest):
+                        self.validator.validate(x)
+                for suffix in suffixes:
+                    for digest in ("a" * 64 + suffix, "a" * 63 + suffix, suffix + "a" * 64):
+                        x = sample(profile)
+                        x["artifacts"][path]["sha256"] = digest
+                        with self.subTest(profile=profile, path=path, digest=repr(digest)):
+                            self.reject(x)
+
+    def test_generator_full_boundaries(self):
+        for version in ("0", "1" * 32, "1.2.3-rc+local"):
+            x = sample()
+            x["generator_version"] = version
+            self.validator.validate(x)
+        for bad in ("", "1" * 33, "a1", "1\n", "1\r", "1\r\n", "1\t", "1 ",
+                    "1\x00", "1\u0085", "1\u2028", "1\u2029", "１.0", "1/2", "1_2"):
+            x = sample()
+            x["generator_version"] = bad
+            with self.subTest(version=repr(bad)):
+                self.reject(x)
+
+    def test_scalar_patterns_have_absolute_boundary(self):
+        # Defense in depth: the pattern alone should reject a terminal LF,
+        # even without the separate length or disallowed-character guards.
+        props = self.validator.schema["properties"]
+        fields = [(props["generator_version"], "1.0")]
+        for artifact in props["artifacts"]["properties"].values():
+            fields.append((artifact["properties"]["sha256"], "a" * 64))
+        for field, valid in fields:
+            pattern_only = Draft202012Validator({"type": "string", "pattern": field["pattern"]})
+            self.assertTrue(pattern_only.is_valid(valid))
+            for suffix in ("\n", "\r", "\r\n", "\u2028", "\u2029"):
+                with self.subTest(pattern=field["pattern"], suffix=repr(suffix)):
+                    self.assertFalse(pattern_only.is_valid(valid + suffix))
+
+    def test_shape_does_not_establish_runtime_validity(self):
+        # JSON Schema's mathematical integer admits integral floats. Raw byte
+        # lengths, aggregate package size and stored hashes need runtime checks.
+        x = sample("retest")
+        x["artifacts"]["report.json"]["size_bytes"] = 32.0
+        self.validator.validate(x)
+        for path, cap in (("report.json", 1048576), ("report.html", 2097152), ("retest.json", 1048576)):
+            x["artifacts"][path]["size_bytes"] = cap
+        self.validator.validate(x)
+        self.assertEqual(sum(a["size_bytes"] for a in x["artifacts"].values()), 4194304)
+
 
 if __name__ == "__main__":
     unittest.main()
