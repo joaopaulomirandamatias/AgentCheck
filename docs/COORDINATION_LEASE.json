@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-92-report-retest-79c8b991",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T16:48:00Z",
   "expires_at": "2026-12-12T17:18:00Z",
   "task": "AC-09 #2: report/retest regression and evidence basis",
-  "base_sha": "cd4c4d5d10f767f3f01a97ffd099d77b049063be"
+  "base_sha": "cd4c4d5d10f767f3f01a97ffd099d77b049063be",
+  "released_at": "2026-12-12T16:54:30Z",
+  "result": "PR #80; exact implementation e22f6b3c6d1cfbd01750e9d8fd1b3b2b6de9a576 three workflows successful, 359 executions; checkpoint 689736f85a733ffdb7564d6a97a5d4c09d6568f2 [MCP lab](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/49000371002): completed/success; [Replay smoke](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/49000371022): completed/success; [Experimental package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/49000371026): completed/success; no merge"
 }
