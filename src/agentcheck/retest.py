@@ -1,5 +1,6 @@
 """Fixture-scoped retests of v0.5 synthetic records, not attestation."""
 from .contract_v05 import verify_v05, canonical_digest
+from .record_digest import bounded_record_digest
 
 VERSION = "0.1"
 UNBOUND = {"AC-CONTRACT-01", "AC-CONTRACT-02", "AC-EVID-05"}
@@ -16,7 +17,7 @@ def _summary(record, fixture):
     if not UNBOUND.intersection(result["gaps"]):
         try:
             digests = {"fixture_sha256": canonical_digest(fixture),
-                       "record_sha256": canonical_digest(record)}
+                       "record_sha256": bounded_record_digest(record)}
         except (TypeError, ValueError, RecursionError):
             # A malformed extra row must not erase a known violation.
             result = {**result, "gaps": sorted(set(result["gaps"]) | {"invalid canonical input"}),

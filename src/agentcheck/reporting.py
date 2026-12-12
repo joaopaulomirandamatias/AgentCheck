@@ -2,6 +2,7 @@
 from html import escape
 from .catalog import control_catalog
 from .contract_v05 import VERSION, canonical_digest, verify_v05
+from .record_digest import bounded_record_digest
 
 LIMITATIONS = [
     "Synthetic fixture only; no production security or standards conformance claim.",
@@ -56,7 +57,7 @@ def _summarize(result, fixture, record, input_error=False):
     if not input_error and not gaps.intersection({"AC-CONTRACT-01", "AC-CONTRACT-02", "AC-EVID-05"}):
         try:
             digests = {"fixture_sha256": canonical_digest(fixture),
-                       "record_sha256": canonical_digest(record)}
+                       "record_sha256": bounded_record_digest(record)}
         except (TypeError, ValueError, RecursionError):
             pass
     return {"report_version": "0.1", "contract_version": VERSION,
