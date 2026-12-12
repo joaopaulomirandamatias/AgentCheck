@@ -1,12 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-82-effect-identity-f7304e5a",
-  "status": "released",
-  "acquired_at": "2026-12-12T05:47:20Z",
-  "expires_at": "2026-12-12T06:17:20Z",
-  "task": "AC-09 #2: distinguish same-sequence duplicate rows from distinct observed effects",
-  "base_sha": "d5e57dc2687f7c46e77e740ba65898ff5a7082bc",
-  "released_at": "2026-12-12T05:50:16.340Z",
-  "result_sha": "841c3bc271e547059a5866483704d6ef3d650f72",
-  "result_pr": 70
+  "owner": "cycle-83-evidence-basis-41168d49",
+  "status": "active",
+  "acquired_at": "2026-12-12T06:40:14Z",
+  "expires_at": "2026-12-12T07:10:14Z",
+  "task": "AC-09 #2: align evidence basis and diagnostic semantics",
+  "base_sha": "841c3bc271e547059a5866483704d6ef3d650f72"
 }
