@@ -1,9 +1,12 @@
 {
   "version": 1,
   "owner": "cycle-77-pip-config-boundary-6d615e7b",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T00:48:08Z",
   "expires_at": "2026-12-12T01:18:08Z",
   "task": "AC-09 #2: isolate pip build configuration",
-  "base_sha": "36ba0f13734463974725e688f3505e62c67f3ca5"
+  "base_sha": "36ba0f13734463974725e688f3505e62c67f3ca5",
+  "released_at": "2026-12-12T00:51:28Z",
+  "result_sha": "adc681a8d49a359d90262430a1248b622123d658",
+  "result_pr": 66
 }
