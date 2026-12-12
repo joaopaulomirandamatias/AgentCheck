@@ -1,12 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-79-clean-pip-173a5905",
-  "status": "released",
-  "acquired_at": "2026-12-12T02:47:00Z",
-  "expires_at": "2026-12-12T03:17:00Z",
-  "task": "AC-09 #2: isolate remaining CI pip invocations",
-  "base_sha": "adc681a8d49a359d90262430a1248b622123d658",
-  "released_at": "2026-12-12T02:49:28Z",
-  "result_sha": "50c73cd58b40a8ef124c86337e59f9f79f944b74",
-  "result_pr": 67
+  "owner": "cycle-80-wheel-digest-34cfef9b",
+  "status": "active",
+  "acquired_at": "2026-12-12T03:47:00Z",
+  "expires_at": "2026-12-12T04:17:00Z",
+  "task": "AC-09 #2: bind local wheel install to build digest",
+  "base_sha": "50c73cd58b40a8ef124c86337e59f9f79f944b74"
 }
