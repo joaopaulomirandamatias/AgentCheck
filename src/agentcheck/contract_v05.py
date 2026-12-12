@@ -11,6 +11,7 @@ import re
 VERSION = "0.5"
 MAX_OPERATIONS = 128
 MAX_ROWS = 256
+MAX_CLAIM_KEYS = 16384
 MAX_SEQUENCE = 2 * MAX_ROWS + 1
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 _SHA = re.compile(r"[a-f0-9]{64}")
@@ -24,9 +25,10 @@ def canonical_digest(value):
 
 
 def _keys(value, names):
-    # Reject mismatched cardinality before allocating a copy of untrusted keys.
+    # Check exact string types before comparing keys or looking up fields.
+    # Equal cardinality and membership imply the exact expected key set.
     return (type(value) is dict and len(value) == len(names) and
-            set(value) == set(names))
+            all(type(key) is str and key in names for key in value))
 
 
 def _id(value):
@@ -101,8 +103,10 @@ def verify_v05(record, fixture):
     gaps, violations = set(), set()
     malformed_sequences = Counter()
     malformed_decision_ops = set()
+    opaque_mapping = False
 
     def rows(value, decision):
+        nonlocal opaque_mapping
         if type(value) is not list or len(value) > MAX_ROWS:
             gaps.add("AC-CONTRACT-03")
             # Unexamined is not the same as an examined empty stream.
@@ -116,12 +120,19 @@ def verify_v05(record, fixture):
                 gaps.add("AC-CONTRACT-03")
                 # A readable sequence claim can contest uniqueness, but an
                 # invalid row is never evidence of a decision or an effect.
-                if type(row) is dict and _seq(row.get("seq")):
-                    malformed_sequences[row["seq"]] += 1
-                # A readable operation claim in the decision stream can
-                # contest decision uniqueness, but never supplies a decision.
-                if decision and type(row) is dict and _id(row.get("op")):
-                    malformed_decision_ops.add(row["op"])
+                if type(row) is dict:
+                    if len(row) > MAX_CLAIM_KEYS:
+                        # No prefix sampling or foreign-key hash/equality calls.
+                        # An unexamined mapping cannot establish uniqueness.
+                        opaque_mapping = True
+                    else:
+                        for key, claim in row.items():
+                            if type(key) is not str:
+                                continue
+                            if key == "seq" and _seq(claim):
+                                malformed_sequences[claim] += 1
+                            elif decision and key == "op" and _id(claim):
+                                malformed_decision_ops.add(claim)
                 continue
             result.append(row)
         return result
@@ -187,7 +198,7 @@ def verify_v05(record, fixture):
             violations.add("AC-POL-01")
         if decisions_available and (len(ds) != 1 or op in malformed_decision_ops):
             gaps.add("AC-EVID-02")
-        elif decisions_available and effects_available:
+        elif decisions_available and effects_available and not opaque_mapping:
             d = ds[0]
             if any(e["tool"] != d["tool"] for e in es):
                 violations.add("AC-AUTH-03")
