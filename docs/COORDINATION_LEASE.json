@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-91-exact-keys-449de736",
-  "status": "released",
-  "acquired_at": "2026-12-12T15:44:00Z",
-  "expires_at": "2026-12-12T16:14:00Z",
-  "task": "AC-09 #2: exact mapping keys and bounded malformed claims",
-  "base_sha": "572c9af343950fd57927e9763001a8bf7b56dd14",
-  "released_at": "2026-12-12T15:49:00Z",
-  "result": "PR #79; exact source cd4c4d5d10f767f3f01a97ffd099d77b049063be; three workflows successful; 355 unittest executions; no merge"
+  "owner": "cycle-92-report-retest-79c8b991",
+  "status": "active",
+  "acquired_at": "2026-12-12T16:48:00Z",
+  "expires_at": "2026-12-12T17:18:00Z",
+  "task": "AC-09 #2: report/retest regression and evidence basis",
+  "base_sha": "cd4c4d5d10f767f3f01a97ffd099d77b049063be"
 }
