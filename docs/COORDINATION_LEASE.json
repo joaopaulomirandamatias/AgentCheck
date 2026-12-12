@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-96-replay-reproducibility-475b1e06",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T20:45:22Z",
   "expires_at": "2026-12-12T21:15:22Z",
   "task": "AC-09 #2 / NFR-05: independent process replay reproducibility acceptance",
-  "base_sha": "266dda9ee83796632672714b4ec927b3b0fed50c"
+  "base_sha": "266dda9ee83796632672714b4ec927b3b0fed50c",
+  "released_at": "2026-12-12T20:50:33.467Z",
+  "result": "PR #84; implementation and documentation checkpoint CI 3/3 success; no merge"
 }
