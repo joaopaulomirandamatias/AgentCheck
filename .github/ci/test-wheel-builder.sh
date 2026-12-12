@@ -20,6 +20,10 @@ cat > "$work/bin/python" <<'STUB'
 #!/usr/bin/env bash
 set -euo pipefail
 [[ "$1 $2" == "-m pip" && "${SOURCE_DATE_EPOCH:-}" =~ ^[0-9]+$ && ${TZ:-} == UTC && ${PYTHONHASHSEED:-} == 0 ]]
+[[ ${PIP_CONFIG_FILE:-} == /dev/null ]]
+for name in "${!PIP_@}"; do
+  [[ "$name" == PIP_CONFIG_FILE ]] || exit 2
+done
 if [[ $3 == download ]]; then
   shift 3
   dst= lock= hash= binary= no_cache=
@@ -69,7 +73,10 @@ esac
 STUB
 chmod +x "$work/bin/python"
 export PATH="$work/bin:$PATH"
+printf "[global]\nfind-links = /synthetic/unlocked\n" > "$work/pip.conf"
+export PIP_CONFIG_FILE="$work/pip.conf" PIP_FIND_LINKS=/synthetic/unlocked PIP_NO_BUILD_ISOLATION=0 PIP_INDEX_URL=https://example.invalid/simple PIP_REQUIREMENT=/synthetic/unlocked.txt
 bash "$builder" "$work/same" --verify-repeat
+[[ "$PIP_CONFIG_FILE" == "$work/pip.conf" && "$PIP_FIND_LINKS" == /synthetic/unlocked && "$PIP_NO_BUILD_ISOLATION" == 0 ]]
 [[ $(cat "$work/same/fixture.whl") == same ]]
 for mode in mismatch missing multiple download-failure download-missing download-multiple; do
   status=0

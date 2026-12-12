@@ -15,6 +15,12 @@ export SOURCE_DATE_EPOCH TZ=UTC PYTHONHASHSEED=0
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 shopt -s nullglob
+# Do not inherit pip options or config files that can alter build isolation or sources.
+# This process-local setting also applies to pip build-isolation subprocesses.
+for name in "${!PIP_@}"; do
+  unset "$name"
+done
+export PIP_CONFIG_FILE=/dev/null
 # Download only hash-locked build dependencies from the tracked revision.
 mkdir -- "$work/build-wheels"
 git show "$revision:.github/ci/build-py312-hashes.txt" > "$work/build-lock.txt"
