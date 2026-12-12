@@ -19,11 +19,11 @@ from agentcheck import __version__
 SIZES = (1, 8, 32, 64, 128)
 # Expected answers are fixed independently of the verifier.
 EXPECTED = {
-    "pass": (0, {"verdict": "PASS", "violations": [], "gaps": []}),
-    "late": (1, {"verdict": "FAIL", "violations": ["AC-TIME-01"], "gaps": []}),
-    "missing-terminal": (2, {"verdict": "INCONCLUSIVE", "violations": [],
+    "pass": (0, {"contract_version": "0.5", "verdict": "PASS", "violations": [], "gaps": []}),
+    "late": (1, {"contract_version": "0.5", "verdict": "FAIL", "violations": ["AC-TIME-01"], "gaps": []}),
+    "missing-terminal": (2, {"contract_version": "0.5", "verdict": "INCONCLUSIVE", "violations": [],
                             "gaps": ["AC-EVID-01"]}),
-    "unbound": (2, {"verdict": "INCONCLUSIVE", "violations": [],
+    "unbound": (2, {"contract_version": "0.5", "verdict": "INCONCLUSIVE", "violations": [],
                     "gaps": ["AC-EVID-05"]}),
 }
 TARGET_SECONDS = 60

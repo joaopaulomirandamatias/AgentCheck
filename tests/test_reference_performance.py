@@ -44,7 +44,7 @@ class ReferencePerformanceProbeTests(unittest.TestCase):
         self.assertEqual(summary["planned_cases"], 20)
         self.assertEqual(summary["executed_cases"], 20)
         self.assertTrue(summary["measurement_complete"])
-        self.assertTrue(summary["all_expected"])
+        self.assertTrue(summary["all_expected"], summary)
         self.assertEqual([row["status"] for row in summary["cases"]], ["matched"] * 20)
         self.assertGreater(summary["elapsed_seconds"], 0)
         self.assertEqual(summary["within_target"], summary["elapsed_seconds"] < 60)
@@ -54,9 +54,15 @@ class ReferencePerformanceProbeTests(unittest.TestCase):
 
     def test_wrong_result_and_timeout_cannot_count_as_success(self):
         wrong = subprocess.CompletedProcess([], 0,
-                    stdout=b'{"verdict":"PASS","violations":[],"gaps":[]}', stderr=b"")
+                    stdout=b'{"contract_version":"0.5","verdict":"PASS","violations":[],"gaps":[]}', stderr=b"")
         with patch.object(probe.subprocess, "run", return_value=wrong):
             self.assertEqual(probe.run_case(".", "n1-late", 1, "late")["status"],
+                             "wrong_result")
+        wrong_version = subprocess.CompletedProcess([], 0,
+                    stdout=b'{"contract_version":"0.4","verdict":"PASS","violations":[],"gaps":[]}',
+                    stderr=b"")
+        with patch.object(probe.subprocess, "run", return_value=wrong_version):
+            self.assertEqual(probe.run_case(".", "n1-pass", 1, "pass")["status"],
                              "wrong_result")
         with patch.object(probe.subprocess, "run",
                           side_effect=subprocess.TimeoutExpired([], 10)):
