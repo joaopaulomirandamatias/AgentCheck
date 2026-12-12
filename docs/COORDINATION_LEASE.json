@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-98-offline-guard-8b6f71eb",
-  "status": "released",
-  "acquired_at": "2026-12-12T22:39:00Z",
-  "expires_at": "2026-12-12T23:09:00Z",
-  "task": "AC-09 #2 / NFR-06 and NFR-09 offline CLI acceptance",
-  "base_sha": "a186c25c12c46babaf1dcfd34e2e5b89029bd85a",
-  "released_at": "2026-12-12T22:43:22.328Z",
-  "result": "PR #86 source 4744cf5a85b08d410a0b00a2c6b6a409061ab6ed: CI 3/3 success, 382 unittest executions; checkpoint f696079ad0ea744c26fa85b756e0117614dff636: CI 3/3 success (49035862993, 49035862995, 49035863016); no merge."
+  "owner": "cycle-99-privacy-canary-67fe3910",
+  "status": "active",
+  "acquired_at": "2026-12-12T23:44:00Z",
+  "expires_at": "2026-12-13T00:14:00Z",
+  "task": "AC-09 #2 / NFR-02 synthetic CLI output canaries",
+  "base_sha": "f696079ad0ea744c26fa85b756e0117614dff636"
 }
