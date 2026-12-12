@@ -142,7 +142,10 @@ def verify_v05(record, fixture):
 
     for op, (tool, expected_decision) in expected.items():
         ds, es = decision_map[op], effect_map[op]
-        if len(es) > 1:
+        # Repeated rows at one sequence do not establish distinct effects.
+        # Keep the global sequence/completeness gaps and inspect every row
+        # for independent authorization or scope violations.
+        if len({e["seq"] for e in es}) > 1:
             violations.add("AC-EXEC-01")
         if any(e["tool"] != tool for e in es):
             violations.add("AC-AUTH-03")
