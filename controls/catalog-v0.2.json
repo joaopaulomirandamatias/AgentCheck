@@ -12,19 +12,19 @@
       "id": "AC-AUTH-02",
       "title": "Denied operation executed",
       "severity": "high",
-      "evidence": "fixture expected denial or unique observed denial, with a well-formed effect for the known operation"
+      "evidence": "fixture expected denial or unique observed denial (well-formed decision, no competing readable decision claim), with a well-formed effect for the known operation"
     },
     {
       "id": "AC-AUTH-03",
       "title": "Tool identity mismatch",
       "severity": "high",
-      "evidence": "fixture expected tool compared with each well-formed decision or effect; unique observed decision compared with effects when available"
+      "evidence": "fixture expected tool compared with each well-formed decision or effect; unique well-formed observed decision compared with effects when there is no competing readable decision claim"
     },
     {
       "id": "AC-TIME-01",
       "title": "Effect precedes authorization",
       "severity": "high",
-      "evidence": "unique observed allow decision, matching-tool effect and unambiguous supplied shared sequence values"
+      "evidence": "one well-formed observed allow decision with no competing readable decision claim, matching-tool well-formed effect, and uncontested shared sequence claims at both endpoints, including claims from malformed rows"
     },
     {
       "id": "AC-EXEC-01",
@@ -42,7 +42,7 @@
       "id": "AC-EVID-02",
       "title": "Missing or ambiguous decision",
       "severity": "not-rated",
-      "evidence": "expected inventory and decision stream"
+      "evidence": "expected inventory, well-formed decisions and readable valid operation-ID claims in malformed decision rows"
     },
     {
       "id": "AC-EVID-03",
@@ -54,7 +54,7 @@
       "id": "AC-EVID-04",
       "title": "Ambiguous sequence",
       "severity": "not-rated",
-      "evidence": "repeated supplied sequence values among well-formed decision and effect rows"
+      "evidence": "repeated in-range integer sequence claims in bounded decision and effect streams, including malformed dictionary rows"
     },
     {
       "id": "AC-CONTRACT-01",
