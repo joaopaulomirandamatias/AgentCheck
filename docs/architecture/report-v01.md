@@ -17,3 +17,7 @@ Optional record-digest budget (AC-09 / FR-08): before canonical serialization of
 
 
 Exact-key and opaque-claim report clarification (AC-09 / FR-08): catalog evidence bases distinguish examined bounded streams from unavailable streams and native readable claims from opaque malformed mappings beyond the per-row claim-entry ceiling. The JSON and HTML limitations explicitly state that unexamined streams and opaque mappings cannot establish uniqueness and that content digests do not establish evidence validity. Independent violations remain FAIL; no positive coverage or temporal finding is inferred through opaque mappings. Existing catalog/report versions, identifiers, severities, schemas and verifier semantics are unchanged. Direct report/retest regression tests exercise foreign keys without invoking their hash/equality callbacks; this is not an arbitrary Python-object sandbox or independent audit.
+
+
+## Checkpoint 93 — report schema string boundaries (2026-12-12)
+Report schema boundary correction (AC-09): machine identifiers and lowercase SHA-256 strings require absolute end-of-string via `(?![\\s\\S])`, matching replay v0.5 shape schemas. A trailing line terminator or other suffix is not part of a valid ID/digest. Descriptive text remains unrestricted by this pattern. Valid generated reports, null digests, coverage, verdicts, version and runtime behavior are unchanged. Shape validation is not semantic consistency, authenticity, or independent assurance.
