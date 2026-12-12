@@ -19,12 +19,18 @@ _OUT_OF_RANGE_NUMBER = object()
 # Use a fixed ceiling, independent of PYTHONINTMAXSTRDIGITS, and well above
 # every valid v0.5 sequence. Do not change the process-wide interpreter limit.
 MAX_INTEGER_DIGITS = 640
+# A duplicate-bearing object is ambiguous, not a first- or last-wins mapping.
+# For v0.5 observation records only, retain a non-serializable marker so other
+# unambiguous rows can still establish a diagnostic violation.
+_AMBIGUOUS_OBJECT = object()
 
-def load_json(path):
+def load_json(path, *, observation=False):
     def unique(pairs):
         result = {}
         for key, value in pairs:
             if key in result:
+                if observation:
+                    return _AMBIGUOUS_OBJECT
                 raise ValueError("duplicate JSON key")
             result[key] = value
         return result
@@ -55,8 +61,11 @@ def load_json(path):
         os.close(fd)
     if len(raw) > MAX_BYTES:
         raise ValueError("input exceeds 1 MiB")
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_constant,
-                      parse_float=finite_float, parse_int=bounded_int)
+    decoded = json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_constant,
+                         parse_float=finite_float, parse_int=bounded_int)
+    if decoded is _AMBIGUOUS_OBJECT:
+        raise ValueError("duplicate JSON key in record envelope")
+    return decoded
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="agentcheck")
@@ -80,24 +89,25 @@ def main(argv=None):
         print(json.dumps(acs_mapping() if args.mapping else control_catalog(), sort_keys=True))
         return 0
     if args.command == "retest":
-        def safe_load(path):
+        def safe_load(path, *, observation=False):
             try:
-                return load_json(path)
+                return load_json(path, observation=observation)
             except (OSError, ValueError, TypeError, RecursionError):
                 return None
-        result = compare_retest(safe_load(args.before_record), safe_load(args.before_fixture),
-                                safe_load(args.after_record), safe_load(args.after_fixture))
+        result = compare_retest(safe_load(args.before_record, observation=True), safe_load(args.before_fixture),
+                                safe_load(args.after_record, observation=True), safe_load(args.after_fixture))
         print(json.dumps(result, sort_keys=True))
         return retest_exit_code(result)
     if args.command == "report":
         try:
-            result = create_report(load_json(args.record), load_json(args.fixture))
+            result = create_report(load_json(args.record, observation=True), load_json(args.fixture))
         except (OSError, ValueError, TypeError, RecursionError):
             result = invalid_input_report()
         print(render_html(result) if args.format == "html" else json.dumps(result, sort_keys=True))
         return {"PASS":0,"FAIL":1,"INCONCLUSIVE":2}[result["verdict"]]
     try:
-        record, fixture = load_json(args.record), load_json(args.fixture)
+        record = load_json(args.record, observation=not args.legacy_v04)
+        fixture = load_json(args.fixture)
         result = evaluate(record, fixture) if args.legacy_v04 else verify_v05(record, fixture)
     except (OSError, ValueError, TypeError, RecursionError):
         result = {"verdict":"INCONCLUSIVE","violations":[],"gaps":["invalid or unreadable input"]}
