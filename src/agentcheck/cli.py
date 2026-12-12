@@ -6,6 +6,7 @@ import os
 import stat
 import sys
 from . import evaluate, verify_v05, __version__
+from .contract_v05 import _AMBIGUOUS_OBJECT
 from .catalog import control_catalog, acs_mapping
 from .reporting import create_report, invalid_input_report, render_html
 from .retest import compare_retest, retest_exit_code
@@ -22,7 +23,6 @@ MAX_INTEGER_DIGITS = 640
 # A duplicate-bearing object is ambiguous, not a first- or last-wins mapping.
 # For v0.5 observation records only, retain a non-serializable marker so other
 # unambiguous rows can still establish a diagnostic violation.
-_AMBIGUOUS_OBJECT = object()
 
 def load_json(path, *, observation=False):
     def unique(pairs):
