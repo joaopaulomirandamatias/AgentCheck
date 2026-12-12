@@ -72,7 +72,7 @@
       "id": "AC-CONTRACT-03",
       "title": "Malformed or unavailable stream",
       "severity": "not-rated",
-      "evidence": "bounded structured rows with exact native string keys; unexamined streams or opaque malformed mappings above the claim-entry limit cannot establish completeness"
+      "evidence": "bounded structured rows with exact native string keys; unexamined streams or opaque malformed mappings above the claim-entry limit cannot establish completeness; duplicate-bearing opaque rows also cannot establish uniqueness or completeness"
     },
     {
       "id": "AC-EVID-05",

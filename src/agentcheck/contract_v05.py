@@ -13,6 +13,9 @@ MAX_OPERATIONS = 128
 MAX_ROWS = 256
 MAX_CLAIM_KEYS = 16384
 MAX_SEQUENCE = 2 * MAX_ROWS + 1
+# Shared with the observation-only JSON decoder. No duplicate-bearing object
+# is ever interpreted as a mapping or canonical JSON.
+_AMBIGUOUS_OBJECT = object()
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 _SHA = re.compile(r"[a-f0-9]{64}")
 
@@ -120,7 +123,11 @@ def verify_v05(record, fixture):
                 gaps.add("AC-CONTRACT-03")
                 # A readable sequence claim can contest uniqueness, but an
                 # invalid row is never evidence of a decision or an effect.
-                if type(row) is dict:
+                if row is _AMBIGUOUS_OBJECT:
+                    # The decoder discarded an ambiguous whole object. Its
+                    # operation/sequence claims cannot establish uniqueness.
+                    opaque_mapping = True
+                elif type(row) is dict:
                     if len(row) > MAX_CLAIM_KEYS:
                         # No prefix sampling or foreign-key hash/equality calls.
                         # An unexamined mapping cannot establish uniqueness.

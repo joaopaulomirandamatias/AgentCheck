@@ -21,3 +21,6 @@ Exact-key and opaque-claim report clarification (AC-09 / FR-08): catalog evidenc
 
 ## Checkpoint 93 — report schema string boundaries (2026-12-12)
 Report schema boundary correction (AC-09): machine identifiers and lowercase SHA-256 strings require absolute end-of-string via `(?![\\s\\S])`, matching replay v0.5 shape schemas. A trailing line terminator or other suffix is not part of a valid ID/digest. Descriptive text remains unrestricted by this pattern. Valid generated reports, null digests, coverage, verdicts, version and runtime behavior are unchanged. Shape validation is not semantic consistency, authenticity, or independent assurance.
+
+
+Opaque duplicate-key observation rows: the observation decoder shares its private nonserializable ambiguity marker with the v0.5 verifier. A marker at the decision/effect row boundary is treated as an opaque mapping, not an examined scalar. No uniqueness-dependent correlation is inferred through such a record; no specific sequence collision or competing operation is invented. Independent well-formed policy, authorization, effect and scope violations retain precedence. A marker confined to a terminal or nested value does not itself obscure other readable row claims. Strict fixture, envelope and legacy decoding remain unchanged. No wire-version change or authenticity claim.
