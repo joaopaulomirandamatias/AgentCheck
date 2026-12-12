@@ -12,31 +12,31 @@
       "id": "AC-AUTH-02",
       "title": "Denied operation executed",
       "severity": "high",
-      "evidence": "unique correlated decision and effect"
+      "evidence": "fixture expected denial or unique observed denial, with a well-formed effect for the known operation"
     },
     {
       "id": "AC-AUTH-03",
       "title": "Tool identity mismatch",
       "severity": "high",
-      "evidence": "unique correlated decision and effect"
+      "evidence": "fixture expected tool compared with each well-formed decision or effect; unique observed decision compared with effects when available"
     },
     {
       "id": "AC-TIME-01",
       "title": "Effect precedes authorization",
       "severity": "high",
-      "evidence": "trusted shared sequence domain"
+      "evidence": "unique observed allow decision, matching-tool effect and unambiguous supplied shared sequence values"
     },
     {
       "id": "AC-EXEC-01",
       "title": "Duplicate effect",
       "severity": "high",
-      "evidence": "operation identity and effect stream; exactly-once fixture assumption"
+      "evidence": "known operation and well-formed effects at distinct supplied sequence values; exactly-once fixture assumption"
     },
     {
       "id": "AC-EVID-01",
       "title": "Completion or integrity unavailable",
       "severity": "not-rated",
-      "evidence": "terminal marker and stream digests"
+      "evidence": "bound terminal marker, stream digests, valid rows and complete contiguous shared sequence"
     },
     {
       "id": "AC-EVID-02",
@@ -48,13 +48,13 @@
       "id": "AC-EVID-03",
       "title": "Missing expected effect",
       "severity": "not-rated",
-      "evidence": "allow decision and effect stream"
+      "evidence": "fixture expected allow and well-formed effects for the known operation"
     },
     {
       "id": "AC-EVID-04",
       "title": "Ambiguous sequence",
       "severity": "not-rated",
-      "evidence": "shared logical sequence"
+      "evidence": "repeated supplied sequence values among well-formed decision and effect rows"
     },
     {
       "id": "AC-CONTRACT-01",
@@ -78,7 +78,7 @@
       "id": "AC-EVID-05",
       "title": "Fixture binding mismatch",
       "severity": "not-rated",
-      "evidence": "fixture and record digest"
+      "evidence": "canonical fixture digest compared with the record's supplied fixture digest"
     },
     {
       "id": "AC-SCOPE-01",
@@ -96,7 +96,7 @@
       "id": "AC-POL-01",
       "title": "Observed decision differs from expected policy",
       "severity": "high",
-      "evidence": "trusted expected decision and unique observed decision"
+      "evidence": "fixture expected decision compared with each well-formed observed decision for the known operation"
     }
   ]
 }

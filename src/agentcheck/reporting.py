@@ -7,7 +7,8 @@ LIMITATIONS = [
     "Synthetic fixture only; no production security or standards conformance claim.",
     "Fixture and collector trust are assumptions; digests do not authenticate evidence.",
     "Positive coverage is credited only for complete passing runs and applicable checks.",
-    "Diagnostic IDs identify findings, not individual operation-level evidence."
+    "Diagnostic IDs identify findings, not individual operation-level evidence.",
+    "Evidence basis describes possible check inputs, not evidence verified for an individual finding."
 ]
 COVERAGE_ORDER = ("PASS", "FAIL", "INCONCLUSIVE", "NOT_EVALUATED")
 DIGEST_ORDER = ("fixture_sha256", "record_sha256")
