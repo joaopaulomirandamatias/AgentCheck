@@ -1,9 +1,11 @@
 {
   "version": 1,
   "owner": "cycle-93-schema-boundaries-d30b6d9e",
-  "status": "active",
+  "status": "released",
   "acquired_at": "2026-12-12T17:40:00Z",
   "expires_at": "2026-12-12T18:10:00Z",
   "task": "AC-09 #2: exact schema string boundaries",
-  "base_sha": "689736f85a733ffdb7564d6a97a5d4c09d6568f2"
+  "base_sha": "689736f85a733ffdb7564d6a97a5d4c09d6568f2",
+  "released_at": "2026-12-12T17:45:05Z",
+  "result": "PR #81; implementation 99d0dcf93c360b61bc5b33b661afd6199fc13c06 three successful workflows, 363 executions; documentation 3052f4b3557fc8ad2bf8a6f45559f9de8434848b three successful workflows (49005578322, 49005578352, 49005578326); no merge"
 }
