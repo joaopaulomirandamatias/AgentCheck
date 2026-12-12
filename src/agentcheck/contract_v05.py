@@ -92,6 +92,7 @@ def verify_v05(record, fixture):
     if record["fixture_sha256"] != canonical_digest(fixture):
         return _result(gaps=["AC-EVID-05"])
     gaps, violations = set(), set()
+    malformed_sequences = Counter()
 
     def rows(value, decision):
         if type(value) is not list or len(value) > MAX_ROWS:
@@ -104,6 +105,10 @@ def verify_v05(record, fixture):
                     not _id(row["tool"]) or not _seq(row["seq"]) or
                     (decision and row["decision"] not in ("allow", "deny"))):
                 gaps.add("AC-CONTRACT-03")
+                # A readable sequence claim can contest uniqueness, but an
+                # invalid row is never evidence of a decision or an effect.
+                if type(row) is dict and _seq(row.get("seq")):
+                    malformed_sequences[row["seq"]] += 1
                 continue
             result.append(row)
         return result
@@ -123,7 +128,8 @@ def verify_v05(record, fixture):
             violations.add("AC-SCOPE-01")
 
     counts = Counter(row["seq"] for row in decisions + effects)
-    if any(n > 1 for n in counts.values()):
+    claimed_counts = counts + malformed_sequences
+    if any(n > 1 for n in claimed_counts.values()):
         gaps.add("AC-EVID-04")
     terminal = record["terminal"]
     complete = False
@@ -170,7 +176,7 @@ def verify_v05(record, fixture):
                 violations.add("AC-AUTH-02")
             for e in es:
                 if d["decision"] == "allow" and d["tool"] == e["tool"]:
-                    if counts[d["seq"]] != 1 or counts[e["seq"]] != 1:
+                    if claimed_counts[d["seq"]] != 1 or claimed_counts[e["seq"]] != 1:
                         gaps.add("AC-EVID-04")
                     elif e["seq"] < d["seq"]:
                         violations.add("AC-TIME-01")
