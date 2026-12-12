@@ -24,7 +24,9 @@ def canonical_digest(value):
 
 
 def _keys(value, names):
-    return type(value) is dict and set(value) == set(names)
+    # Reject mismatched cardinality before allocating a copy of untrusted keys.
+    return (type(value) is dict and len(value) == len(names) and
+            set(value) == set(names))
 
 
 def _id(value):
