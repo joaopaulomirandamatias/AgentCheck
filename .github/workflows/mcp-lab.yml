@@ -23,6 +23,8 @@ jobs:
       - run: |
           bash .github/ci/run-clean-pip.sh install --force-reinstall --require-hashes --only-binary=:all: --no-cache-dir -r .github/ci/bootstrap-py312-hashes.txt
       - run: bash .github/ci/run-clean-pip.sh --version
+      - name: Test pre-install wheel digest with real offline pip
+        run: python .github/ci/test-built-wheel.py -v
       - name: Test complete MCP dependency hash lock
         run: python .github/ci/test-mcp-hash-lock.py
       - name: Install pinned MCP dependencies and verify archive inventory
@@ -42,7 +44,7 @@ jobs:
           test -f "${wheels[0]}"
           report=$(mktemp "$RUNNER_TEMP/mcp-wheel.XXXXXX")
           trap 'rm -f -- "$report"' EXIT
-          bash .github/ci/run-clean-pip.sh install --no-index --no-deps --only-binary=:all: --report "$report" "${wheels[0]}"
+          bash .github/ci/install-built-wheel.sh "$RUNNER_TEMP/agentcheck-wheel" "$report"
           python .github/ci/check-install-report.py "$report" --wheel "${wheels[0]}"
       - run: bash .github/ci/run-clean-pip.sh check
       - run: bash .github/ci/run-clean-pip.sh list --format=freeze
