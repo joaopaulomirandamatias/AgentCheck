@@ -93,6 +93,7 @@ def verify_v05(record, fixture):
         return _result(gaps=["AC-EVID-05"])
     gaps, violations = set(), set()
     malformed_sequences = Counter()
+    malformed_decision_ops = set()
 
     def rows(value, decision):
         if type(value) is not list or len(value) > MAX_ROWS:
@@ -109,6 +110,10 @@ def verify_v05(record, fixture):
                 # invalid row is never evidence of a decision or an effect.
                 if type(row) is dict and _seq(row.get("seq")):
                     malformed_sequences[row["seq"]] += 1
+                # A readable operation claim in the decision stream can
+                # contest decision uniqueness, but never supplies a decision.
+                if decision and type(row) is dict and _id(row.get("op")):
+                    malformed_decision_ops.add(row["op"])
                 continue
             result.append(row)
         return result
@@ -166,7 +171,7 @@ def verify_v05(record, fixture):
             violations.add("AC-AUTH-03")
         if any(d["decision"] != expected_decision for d in ds):
             violations.add("AC-POL-01")
-        if len(ds) != 1:
+        if len(ds) != 1 or op in malformed_decision_ops:
             gaps.add("AC-EVID-02")
         else:
             d = ds[0]
