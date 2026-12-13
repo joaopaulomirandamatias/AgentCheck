@@ -24,3 +24,5 @@ Report schema boundary correction (AC-09): machine identifiers and lowercase SHA
 
 
 Opaque duplicate-key observation rows: the observation decoder shares its private nonserializable ambiguity marker with the v0.5 verifier. A marker at the decision/effect row boundary is treated as an opaque mapping, not an examined scalar. No uniqueness-dependent correlation is inferred through such a record; no specific sequence collision or competing operation is invented. Independent well-formed policy, authorization, effect and scope violations retain precedence. A marker confined to a terminal or nested value does not itself obscure other readable row claims. Strict fixture, envelope and legacy decoding remain unchanged. No wire-version change or authenticity claim.
+
+Typed output boundary (NFR-08): `ReportV01` and nested TypedDicts describe generated JSON, including invalid-input reports and optional paired digests. Inputs remain untrusted; annotations are not runtime validation. Existing schema and verdict rules remain authoritative.
