@@ -1,0 +1,30 @@
+name: AC-11 mock effect collector
+on:
+  pull_request:
+    paths: ['experiments/ac11-mock-effect-collector/**', 'tests/test_ac11_mock_effect_collector.py', '.github/workflows/ac11-mock-effect-collector.yml']
+permissions:
+  contents: read
+jobs:
+  mock-effect-collector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run focused tests and frozen component cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_ac11_mock_effect_collector.py' -v
+          python experiments/ac11-mock-effect-collector/trial.py | tee matrix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ac11-mock-effect-collector
+          path: matrix.json
+          if-no-files-found: warn
+          retention-days: 7

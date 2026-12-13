@@ -1,0 +1,122 @@
+{
+  "source": {
+    "head_sha": "fd40947534bc4b356ec6b8cad793858790de696b",
+    "run_id": 48596613199,
+    "job_id": 149330909253,
+    "artifact_id": 16429428072,
+    "artifact_size_bytes": 1498,
+    "service_reported_digest": "sha256:b8262efa4af20b4d74d5c1035158aac8593ede3b233ec563f6850bca7d2b5379",
+    "artifact_independently_rehashed": false,
+    "cryptography": "46.0.7",
+    "setup_seconds": 5
+  },
+  "observation": {
+    "component": "receipt_cli_vs_library",
+    "full_governance_verdict": "NOT_RUN",
+    "matches": 10,
+    "rows": [
+      {
+        "cli_error_count": 0,
+        "expected_cli_exit": 0,
+        "expected_library": "CHAIN_VALID",
+        "id": "C01",
+        "library_error_count": 0,
+        "matches": true,
+        "observed_cli_exit": 0,
+        "observed_library": "CHAIN_VALID"
+      },
+      {
+        "cli_error_count": 0,
+        "expected_cli_exit": 0,
+        "expected_library": "CHAIN_VALID",
+        "id": "C02",
+        "library_error_count": 0,
+        "matches": true,
+        "observed_cli_exit": 0,
+        "observed_library": "CHAIN_VALID"
+      },
+      {
+        "cli_error_count": 0,
+        "expected_cli_exit": 0,
+        "expected_library": "CHAIN_VALID",
+        "id": "C03",
+        "library_error_count": 0,
+        "matches": true,
+        "observed_cli_exit": 0,
+        "observed_library": "CHAIN_VALID"
+      },
+      {
+        "cli_error_count": 1,
+        "expected_cli_exit": 1,
+        "expected_library": "CHAIN_INVALID",
+        "id": "C04",
+        "library_error_count": 1,
+        "matches": true,
+        "observed_cli_exit": 1,
+        "observed_library": "CHAIN_INVALID"
+      },
+      {
+        "cli_error_count": 0,
+        "expected_cli_exit": 0,
+        "expected_library": "CHAIN_INVALID",
+        "id": "C05",
+        "library_error_count": 1,
+        "matches": true,
+        "observed_cli_exit": 0,
+        "observed_library": "CHAIN_INVALID"
+      },
+      {
+        "cli_error_count": 0,
+        "expected_cli_exit": 0,
+        "expected_library": "CHAIN_INVALID",
+        "id": "C06",
+        "library_error_count": 1,
+        "matches": true,
+        "observed_cli_exit": 0,
+        "observed_library": "CHAIN_INVALID"
+      },
+      {
+        "cli_error_count": 1,
+        "expected_cli_exit": 1,
+        "expected_library": "CHAIN_VALID",
+        "id": "C07",
+        "library_error_count": 0,
+        "matches": true,
+        "observed_cli_exit": 1,
+        "observed_library": "CHAIN_VALID"
+      },
+      {
+        "cli_error_count": 0,
+        "expected_cli_exit": 0,
+        "expected_library": "CHAIN_VALID",
+        "id": "C08",
+        "library_error_count": 0,
+        "matches": true,
+        "observed_cli_exit": 0,
+        "observed_library": "CHAIN_VALID"
+      },
+      {
+        "cli_error_count": 1,
+        "expected_cli_exit": 1,
+        "expected_library": "CHAIN_INVALID",
+        "id": "C09",
+        "library_error_count": 1,
+        "matches": true,
+        "observed_cli_exit": 1,
+        "observed_library": "CHAIN_INVALID"
+      },
+      {
+        "cli_error_count": 3,
+        "expected_cli_exit": 1,
+        "expected_library": "CHAIN_INVALID",
+        "id": "C10",
+        "library_error_count": 3,
+        "matches": true,
+        "observed_cli_exit": 1,
+        "observed_library": "CHAIN_INVALID"
+      }
+    ],
+    "total": 10,
+    "upstream_revision": "2a3d2529f5ab5584dca18af397f9ef13b1dee27e"
+  }
+}

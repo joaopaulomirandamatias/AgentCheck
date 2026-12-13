@@ -1,0 +1,30 @@
+name: AC-11 Inspect native sequence format
+on:
+  pull_request:
+    paths: ['experiments/ac11-inspect-sequence/**','tests/test_inspect_sequence.py','.github/workflows/ac11-inspect-sequence.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          start=$SECONDS
+          python -m pip install -r spikes/benchmark/requirements.txt
+          echo "Inspect setup seconds: $((SECONDS-start))"
+          python -m pip freeze > inspect-dependencies.txt
+      - run: python experiments/ac11-inspect-sequence/trial.py inspect-sequence-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inspect-native-sequence
+          path: |
+            inspect-sequence-results/
+            inspect-dependencies.txt

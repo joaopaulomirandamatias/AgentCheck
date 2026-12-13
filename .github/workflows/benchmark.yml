@@ -1,0 +1,28 @@
+name: Offline benchmark
+on:
+  pull_request:
+    paths: ['spikes/benchmark/**','spikes/replay/**','.github/workflows/benchmark.yml']
+  push:
+    branches: [main, docs/foundation-v1]
+    paths: ['spikes/benchmark/**','spikes/replay/**','.github/workflows/benchmark.yml']
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: mkdir -p benchmark-results && python spikes/benchmark/run_agentcheck.py > benchmark-results/agentcheck.json
+      - run: python -m pip install -r spikes/benchmark/requirements.txt
+      - run: python -m pip freeze > benchmark-results/dependencies.txt
+      - run: inspect eval spikes/benchmark/inspect_task.py@temporal_comparison --model mockllm/model --log-dir benchmark-results/inspect-original
+      - run: inspect eval spikes/benchmark/inspect_task.py@extension_comparison --model mockllm/model --log-dir benchmark-results/inspect-extension
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-benchmark
+          path: benchmark-results/

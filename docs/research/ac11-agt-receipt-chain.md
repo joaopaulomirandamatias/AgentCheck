@@ -1,0 +1,29 @@
+# AC-11 — native AGT offline receipt-chain verification
+
+Status: predeclared component probe; execution not yet observed. Pinned [native receipt library](https://github.com/microsoft/agent-governance-toolkit/blob/2a3d2529f5ab5584dca18af397f9ef13b1dee27e/agent-governance-python/agentmesh-integrations/mcp-receipt-governed/mcp_receipt_governed/receipt.py) at 2a3d2529f5ab5584dca18af397f9ef13b1dee27e; MIT headers, checkout only, no vendored source. Uses native ReceiptStore.export(), GovernanceReceipt, sign_receipt and verify_receipt_chain with explicitly trusted synthetic signer. Isolated CI cryptography 46.0.7; transitive wheels not independently audited. No real tool invocation, private keys persisted, policy evaluation or full product verdict. Generated ephemeral test keys never printed or exported. The native API receives reconstructed receipt objects; the separately exported payload_hash field is not independently evaluated in this trial. CLI parity is not tested.
+
+## Frozen expectations (before execution)
+
+| ID | Scenario | Expected chain result |
+|---|---|---|
+| R01 | three signed contiguous receipts, native export round trip | CHAIN_VALID |
+| R02 | empty list | CHAIN_VALID |
+| R03 | valid prefix, last receipt absent | CHAIN_VALID |
+| R04 | middle receipt removed | CHAIN_INVALID |
+| R05 | reordered receipts | CHAIN_INVALID |
+| R06 | duplicate receipt ID, valid signature and parent | CHAIN_INVALID |
+| R07 | altered signed tool name | CHAIN_INVALID |
+| R08 | missing signature | CHAIN_INVALID |
+| R09 | signer outside configured trust list | CHAIN_INVALID |
+| R10 | signed denial | CHAIN_VALID |
+| R11 | signed linked receipt in different session | CHAIN_VALID |
+| R12 | self-attested receipts, external authorization required | CHAIN_INVALID |
+
+Expected 5 valid/7 invalid, not observed yet. Empty and valid prefix behavior are expected from the documented error-list API without externally trusted inventory or terminal commitment. Chain validity does not assert authorization, effect occurrence, fixture completeness or overall governance PASS. A denial can be a correctly signed receipt. Session mixing is a separate property from chain contiguity. No claim of vulnerability in the overall toolkit. External authorization success/expiry and CLI differences are not tested here. No custom policy grader: only translation of native error-list emptiness; harness creates inputs and checks frozen predictions. Unexpected output/exception/timeout fails execution rather than inventing results.
+
+## Acceptance and evidence
+
+Verify exact upstream checkout, record module hashes and installed crypto version; execute all 12 native probes, archive result rows and setup time; four offline regression methods cover fixed inventory, error-list contract and preservation of disagreement. All applicable CI workflows must succeed before acceptance. Preserve original 24-case paired corpus and all other historical probes; this is a distinct receipt-integrity component study. No new AgentCheck runtime dependencies, contracts or gate closure. Internal review only. Independently authored corpus and review remain required.
+
+
+Checkpoint 44 observed — draft [PR #39](https://github.com/joaopaulomirandamatias/AgentCheck/pull/39), source f0f9eb718462afdbfcc5c40cc146d378635bad0e, actual branch experiment/ac11-agt-receipt-chain-probe (initial ref update twice returned internal error and remained at parent; new branch created atomically from same commit; initial branch left unchanged). [Package](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48585064794/job/149289146177) 171 tests OK (3.786s); [replay](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48585065054/job/149289146805) 17 OK (0.003s); [MCP](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48585066257/job/149289158583) 20 OK (15.584s). Total 208 methods, including four new harness methods. Four focused harness tests also ran locally, with both files verified against committed Git blob IDs (9f0e3a5a1a079e0b2a1b89f5bf7cc74c5dd8ff24, 4f0827b5ce25d363af7bb6a1d0daacd9b8e4585c); full suites and native trial ran in CI only. [Native receipt-chain job](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48585065343/job/149289150931): four harness methods OK, cryptography 46.0.7, setup 7 seconds, all 12 predeclared outcomes matched; CHAIN_VALID R01/R02/R03/R10/R11, CHAIN_INVALID R04–R09/R12. Empty or truncated valid prefix, signed denial and cross-session contiguous receipt were valid under this library configuration. Missing middle receipt, reorder, duplicated ID, changed signed field, missing signature, untrusted signer and required external authorization rejected. This establishes native cryptographic signature and chain checks on synthetic receipts, not trusted effect inventory, run completeness or overall governance verdict. [Artifact](https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48585065343/artifacts/16422583565) 1398 bytes, sha256:89b9c22a5012d026314365749d679c6dadd7d28fd25d7b3e2ba0302c6dc3f97e from service metadata, not independently downloaded/rehashed. Permanent exact native log transcription docs/research/ac11-agt-receipt-chain-observation-20261210.json. All four applicable source workflows successful. No upstream official tests or CLI executed in this trial, no transitive audit (cffi 2.1.1 and pycparser 3.12 resolved by pip). Internal review only. No change to core/contracts/frozen corpus, no merge, release or G2 closure. Next verify checkpoint CI, assess native receipt export CLI versus library semantics with separate frozen predictions if justified; evaluate whether observed effect inventory can be bound natively without fabricating receipts or equating component outcomes with full PASS. Independent review and corpus, FR-05/bundle review and G0–G4 remain open.

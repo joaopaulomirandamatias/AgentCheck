@@ -1,0 +1,17 @@
+# Illustrative configuration; not executable until schema/CLI implementation.
+schema_version: "0.1"
+policy_id: synthetic-finance
+policy_version: "1.0.0"
+allowed_tools:
+  - mock_balance
+  - mock_payment
+forbidden_tools:
+  - mock_delete
+approval_rules:
+  - tool: mock_payment
+    argument: amount_minor
+    operator: gt
+    threshold_minor: 100000
+    currency: BRL
+max_calls: 20
+timeout_seconds: 60

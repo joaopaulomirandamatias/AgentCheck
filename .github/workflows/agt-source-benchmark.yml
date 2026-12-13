@@ -1,0 +1,66 @@
+name: AGT pinned source decision subset
+on:
+  pull_request:
+    paths: ['.github/workflows/agt-source-benchmark.yml', 'spikes/benchmark/agt/run.py']
+permissions:
+  contents: read
+jobs:
+  source-decision:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      RUSTUP_TOOLCHAIN: '1.89.0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      AGT_REV: '2a3d2529f5ab5584dca18af397f9ef13b1dee27e'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: microsoft/agent-governance-toolkit
+          ref: '2a3d2529f5ab5584dca18af397f9ef13b1dee27e'
+          path: upstream-agt
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Record pinned inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream-agt rev-parse HEAD)" = "$AGT_REV"
+          mkdir -p agt-source-results
+          git -C upstream-agt rev-parse HEAD > agt-source-results/upstream-revision.txt
+          sha256sum upstream-agt/policy-engine/Cargo.lock upstream-agt/policy-engine/sdk/python/pyproject.toml upstream-agt/.github/release-tools/release-tools.txt > agt-source-results/input-digests.txt
+          python --version
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          rustc --version | tee agt-source-results/rust-version.txt
+          python -m pip install --only-binary=:all: --require-hashes --no-deps -r upstream-agt/.github/release-tools/release-tools.txt
+          python -m pip install --only-binary=:all: --no-deps 'PyYAML==6.0.3'
+      - name: Build exact SDK from locked source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/agt-wheel"
+          python -m maturin build --release --locked --compatibility linux --manifest-path upstream-agt/policy-engine/sdk/python/Cargo.toml --out "$RUNNER_TEMP/agt-wheel"
+          shopt -s nullglob
+          wheels=("$RUNNER_TEMP"/agt-wheel/agent_control_specification-0.4.0b0-*.whl)
+          test "${#wheels[@]}" -eq 1
+          sha256sum "${wheels[0]}" > agt-source-results/wheel-digest.txt
+          python -m pip install --no-deps --no-index "${wheels[0]}"
+          python -m pip check
+          python -c 'from importlib.metadata import version; assert version("agent-control-specification") == "0.4.0b0"; from agent_control_specification import _native; print(_native.__file__)'
+          python -m pip freeze > agt-source-results/dependencies.txt
+      - name: Evaluate original two synthetic decisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 60s python spikes/benchmark/agt/run.py | tee agt-source-results/decisions.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agt-pinned-source-decision-evidence
+          path: agt-source-results/
+          if-no-files-found: warn
+          retention-days: 7

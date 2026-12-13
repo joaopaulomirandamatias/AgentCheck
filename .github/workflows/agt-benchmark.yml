@@ -1,0 +1,30 @@
+name: AGT decision subset
+on:
+  pull_request:
+    paths: ['spikes/benchmark/agt/**','.github/workflows/agt-benchmark.yml']
+  push:
+    branches: [main, docs/foundation-v1]
+    paths: ['spikes/benchmark/agt/**','.github/workflows/agt-benchmark.yml']
+permissions:
+  contents: read
+jobs:
+  decision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: -r spikes/benchmark/agt/requirements.txt
+      - run: mkdir -p agt-results && python -m pip freeze > agt-results/dependencies.txt
+      - run: |
+          set -o pipefail
+          python spikes/benchmark/agt/run.py | tee agt-results/decisions.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agt-decision-subset
+          path: agt-results/

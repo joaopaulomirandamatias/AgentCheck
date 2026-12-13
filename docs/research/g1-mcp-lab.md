@@ -1,0 +1,4 @@
+# G1 initial MCP lab
+Prior v0.3 CI confirmed successful at 183a635640b88fe59b73f9839789bf26b5b4d1d1: https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48221840057 and https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48221833688.
+G0 remains open: independent review and temporal assertions not completed.
+AC-10 exploratory slice: official SDK v2.2.0 pinned, fixed stdio tools, server-side temporary effect journal, caller-side decision stream, five integration cases. Source reference: https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.2.0 and https://py.sdk.modelcontextprotocol.io/migration/. No execution result claimed at publication. G1 requires CI, real agent instrumentation, cancellation handling, stronger provenance and review. Transitive dependency lock remains pending.

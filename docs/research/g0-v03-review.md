@@ -1,0 +1,4 @@
+# G0 v0.3 review
+Confirmed two successful GitHub Actions runs at dc1f3f7f909fdbf24cf4129068a5838bf7fd85ed: https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48219199895 and https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48219198456.
+New experimental wrapper separates trusted fixture policy/inventory from observed record and requires explicit terminal event with stream digests for PASS. Eight new test methods cover completeness, tampering, empty streams, policy override, missing streams and violation precedence.
+Digests are consistency checks, not signatures or independent attestation. A forged seal remains possible; fixture trust is external. FAIL with a mismatched seal is a diagnostic on supplied synthetic data, not authenticated proof. No real MCP integration. New CI result pending at publication. G0 remains open pending exact-revision CI and review.

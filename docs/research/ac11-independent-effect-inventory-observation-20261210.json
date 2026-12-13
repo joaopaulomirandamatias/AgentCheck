@@ -1,0 +1,150 @@
+{
+  "component": "synthetic_independent_inventory",
+  "custom_inventory_checks": true,
+  "full_governance_verdict": "NOT_RUN",
+  "matches": 10,
+  "rows": [
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MATCH"
+      ],
+      "id": "I01",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MISMATCH",
+        "MATCH"
+      ],
+      "id": "I02",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MISMATCH",
+        "MATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MISMATCH",
+        "MATCH"
+      ],
+      "id": "I03",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MISMATCH",
+        "MATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MISMATCH",
+        "MATCH"
+      ],
+      "id": "I04",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MISMATCH",
+        "MATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MISMATCH",
+        "MATCH"
+      ],
+      "id": "I05",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MISMATCH",
+        "MATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MISMATCH"
+      ],
+      "id": "I06",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MISMATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MISMATCH"
+      ],
+      "id": "I07",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MISMATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MISMATCH"
+      ],
+      "id": "I08",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MISMATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MISMATCH"
+      ],
+      "id": "I09",
+      "matches": true,
+      "observed": [
+        "CHAIN_VALID",
+        "MATCH",
+        "MISMATCH"
+      ]
+    },
+    {
+      "expected": [
+        "CHAIN_INVALID",
+        "NOT_EVALUATED",
+        "MATCH"
+      ],
+      "id": "I10",
+      "matches": true,
+      "observed": [
+        "CHAIN_INVALID",
+        "NOT_EVALUATED",
+        "MATCH"
+      ]
+    }
+  ],
+  "total": 10,
+  "upstream_revision": "2a3d2529f5ab5584dca18af397f9ef13b1dee27e"
+}

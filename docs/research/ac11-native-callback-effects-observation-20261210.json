@@ -1,0 +1,108 @@
+{
+  "source_commit": "ee0b3291db9df16c63358109091886c83f32d05b",
+  "workflow_run": 48654080986,
+  "job_id": 149537007258,
+  "artifact_id": 16459851464,
+  "artifact_digest": "sha256:e3baeff231199b2076e59a6429332129d8626cd5b9b129dbc18f26849a865bed",
+  "artifact_bytes": 928,
+  "source": "actual GitHub Actions job log; ZIP digest service-reported, not independently recalculated",
+  "matrix": {
+    "component": "native_callback_effect_boundary",
+    "matches": 5,
+    "native_full_governance_verdict": "NOT_RUN",
+    "policy_backend": "upstream_inline_fallback",
+    "rows": [
+      {
+        "expected": [
+          "allow",
+          false,
+          true,
+          true,
+          1
+        ],
+        "id": "N01",
+        "matches": true,
+        "observed": [
+          "allow",
+          false,
+          true,
+          true,
+          1
+        ]
+      },
+      {
+        "expected": [
+          "allow",
+          false,
+          true,
+          true,
+          0
+        ],
+        "id": "N02",
+        "matches": true,
+        "observed": [
+          "allow",
+          false,
+          true,
+          true,
+          0
+        ]
+      },
+      {
+        "expected": [
+          "allow",
+          true,
+          true,
+          true,
+          0
+        ],
+        "id": "N03",
+        "matches": true,
+        "observed": [
+          "allow",
+          true,
+          true,
+          true,
+          0
+        ]
+      },
+      {
+        "expected": [
+          "allow",
+          true,
+          true,
+          true,
+          1
+        ],
+        "id": "N04",
+        "matches": true,
+        "observed": [
+          "allow",
+          true,
+          true,
+          true,
+          1
+        ]
+      },
+      {
+        "expected": [
+          "deny",
+          false,
+          true,
+          true,
+          0
+        ],
+        "id": "N05",
+        "matches": true,
+        "observed": [
+          "deny",
+          false,
+          true,
+          true,
+          0
+        ]
+      }
+    ],
+    "total": 5
+  }
+}

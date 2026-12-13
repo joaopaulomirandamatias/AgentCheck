@@ -1,0 +1,55 @@
+name: Experimental package
+on:
+  pull_request:
+  push:
+    branches: [main, docs/foundation-v1]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Verify checkout credentials are not persisted
+        run: bash .github/ci/check-no-checkout-extraheader.sh
+      - name: Test checkout credential guard on synthetic Git configs
+        run: bash .github/ci/test-check-no-checkout-extraheader.sh
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.16'
+      - name: Test isolated pip invocation with synthetic wheel
+        run: python .github/ci/test-clean-pip.py
+      - run: |
+          bash .github/ci/run-clean-pip.sh install --force-reinstall --require-hashes --only-binary=:all: --no-cache-dir -r .github/ci/bootstrap-py312-hashes.txt
+      - run: bash .github/ci/run-clean-pip.sh --version
+      - name: Test pre-install wheel digest with real offline pip
+        run: python .github/ci/test-built-wheel.py -v
+      - name: Test install report validator
+        run: python .github/ci/test-install-report.py
+      - name: Test package dependency hash lock
+        run: python .github/ci/test-package-hash-lock.py
+      - name: Test bootstrap and build dependency hash locks
+        run: python .github/ci/test-build-hash-lock.py
+      - name: Test wheel builder on synthetic fixture outputs
+        run: bash .github/ci/test-wheel-builder.sh
+      - name: Build twice from clean source snapshots and verify identical wheels
+        run: bash .github/ci/build-reproducible-wheel.sh "$RUNNER_TEMP/agentcheck-wheel" --verify-repeat
+      - name: Install the verified wheel and test dependencies
+        shell: bash
+        run: |
+          wheels=( "$RUNNER_TEMP/agentcheck-wheel/"*.whl )
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
+          report_dir=$(mktemp -d "$RUNNER_TEMP/package-install.XXXXXX")
+          trap 'rm -rf -- "$report_dir"' EXIT
+          bash .github/ci/run-clean-pip.sh install --ignore-installed --require-hashes --only-binary=:all: --report "$report_dir/deps.json" -r .github/ci/package-py312-hashes.txt
+          python .github/ci/check-install-report.py "$report_dir/deps.json" --pins .github/ci/package-py312.txt
+          bash .github/ci/install-built-wheel.sh "$RUNNER_TEMP/agentcheck-wheel" "$report_dir/local.json" --test-extra
+          python .github/ci/check-install-report.py "$report_dir/local.json" --wheel "${wheels[0]}"
+      - run: bash .github/ci/run-clean-pip.sh check
+      - run: bash .github/ci/run-clean-pip.sh list --format=freeze
+      - run: agentcheck --version
+      - run: python -m unittest discover -s tests -p 'test_*.py' -v

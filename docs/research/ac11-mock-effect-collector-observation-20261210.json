@@ -1,0 +1,72 @@
+{
+  "component": "mock_committed_insert_inventory",
+  "full_governance_verdict": "NOT_RUN",
+  "matches": 9,
+  "native_agt_verdict": "NOT_RUN",
+  "rows": [
+    {
+      "expected": "MATCH",
+      "id": "M01",
+      "matches": true,
+      "observed": "MATCH",
+      "observed_count": 2
+    },
+    {
+      "expected": "MISMATCH",
+      "id": "M02",
+      "matches": true,
+      "observed": "MISMATCH",
+      "observed_count": 1
+    },
+    {
+      "expected": "MISMATCH",
+      "id": "M03",
+      "matches": true,
+      "observed": "MISMATCH",
+      "observed_count": 3
+    },
+    {
+      "expected": "MISMATCH",
+      "id": "M04",
+      "matches": true,
+      "observed": "MISMATCH",
+      "observed_count": 3
+    },
+    {
+      "expected": "MISMATCH",
+      "id": "M05",
+      "matches": true,
+      "observed": "MISMATCH",
+      "observed_count": 2
+    },
+    {
+      "expected": "MISMATCH",
+      "id": "M06",
+      "matches": true,
+      "observed": "MISMATCH",
+      "observed_count": 2
+    },
+    {
+      "expected": "MATCH",
+      "id": "M07",
+      "matches": true,
+      "observed": "MATCH",
+      "observed_count": 2
+    },
+    {
+      "expected": "NOT_EVALUATED",
+      "id": "M08",
+      "matches": true,
+      "observed": "NOT_EVALUATED",
+      "observed_count": null
+    },
+    {
+      "expected": "MISMATCH",
+      "id": "M09",
+      "matches": true,
+      "observed": "MISMATCH",
+      "observed_count": 1
+    }
+  ],
+  "total": 9
+}

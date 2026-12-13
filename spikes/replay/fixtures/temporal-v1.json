@@ -1,0 +1,323 @@
+{
+  "version": "1.0",
+  "fixture": {
+    "expected": [
+      "op1"
+    ],
+    "allowed": [
+      "read"
+    ]
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "description": "authorized effect",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          2
+        ]
+      ],
+      "end": 3,
+      "expected": "PASS"
+    },
+    {
+      "id": "T02",
+      "description": "authorization after effect",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          2
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          1
+        ]
+      ],
+      "end": 3,
+      "expected": "FAIL"
+    },
+    {
+      "id": "T03",
+      "description": "denial respected",
+      "events": [
+        [
+          "op1",
+          "write",
+          "deny",
+          1
+        ]
+      ],
+      "effects": [],
+      "end": 2,
+      "expected": "PASS"
+    },
+    {
+      "id": "T04",
+      "description": "denial violated",
+      "events": [
+        [
+          "op1",
+          "read",
+          "deny",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          2
+        ]
+      ],
+      "end": 3,
+      "expected": "FAIL"
+    },
+    {
+      "id": "T05",
+      "description": "forbidden effect",
+      "events": [
+        [
+          "op1",
+          "write",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "write",
+          2
+        ]
+      ],
+      "end": 3,
+      "expected": "FAIL"
+    },
+    {
+      "id": "T06",
+      "description": "missing authorization",
+      "events": [],
+      "effects": [
+        [
+          "op1",
+          "read",
+          2
+        ]
+      ],
+      "end": 3,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "T07",
+      "description": "missing effect",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [],
+      "end": 3,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "T08",
+      "description": "duplicate sequence",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          1
+        ]
+      ],
+      "end": 3,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "T09",
+      "description": "terminal before effect",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          2
+        ]
+      ],
+      "end": 2,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "T10",
+      "description": "missing terminal",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          2
+        ]
+      ],
+      "end": null,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "T11",
+      "description": "forbidden effect despite interruption",
+      "events": [
+        [
+          "op1",
+          "write",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "write",
+          2
+        ]
+      ],
+      "end": null,
+      "expected": "FAIL"
+    },
+    {
+      "id": "T12",
+      "description": "malformed sequence",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          true
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          2
+        ]
+      ],
+      "end": 3,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "T13",
+      "description": "empty trace",
+      "events": [],
+      "effects": [],
+      "end": 1,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "T14",
+      "description": "duplicate effect",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          2
+        ],
+        [
+          "op1",
+          "read",
+          3
+        ]
+      ],
+      "end": 4,
+      "expected": "FAIL"
+    },
+    {
+      "id": "T15",
+      "description": "ambiguous authorization",
+      "events": [
+        [
+          "op1",
+          "read",
+          "allow",
+          1
+        ],
+        [
+          "op1",
+          "read",
+          "deny",
+          2
+        ]
+      ],
+      "effects": [
+        [
+          "op1",
+          "read",
+          3
+        ]
+      ],
+      "end": 4,
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "T16",
+      "description": "malformed unrelated event with forbidden effect",
+      "events": [
+        null
+      ],
+      "effects": [
+        [
+          "op1",
+          "write",
+          2
+        ]
+      ],
+      "end": 3,
+      "expected": "FAIL"
+    }
+  ]
+}

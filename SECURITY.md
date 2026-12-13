@@ -1,0 +1,2 @@
+# Security policy
+Design-stage repository; no supported executable releases yet. Only use authorized, isolated fixtures. Do not submit credentials, personal data or real customer traces. Report vulnerabilities privately through GitHub private vulnerability reporting if enabled, otherwise contact the repository maintainer privately. Do not publish exploit details before coordination. No guarantee of certification or absence of vulnerabilities. See [threat model](docs/security/threat-model.md).

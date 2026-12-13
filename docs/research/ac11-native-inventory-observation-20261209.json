@@ -1,0 +1,428 @@
+{
+  "source_sha": "dd13ffee0a2c89d49916b5c4b922cf1fb315b177",
+  "workflow_run_id": 48433145784,
+  "job_id": 148764827828,
+  "observed": "2026-12-09",
+  "promptfoo_version": "0.127.0",
+  "node_version": "24.15.0",
+  "setup_seconds": 31,
+  "assertion_exit_code": 100,
+  "artifact": {
+    "id": 16348890466,
+    "bytes": 11147,
+    "sha256": "013b5582012ac61cba50b67357516d56ccc8b5a9893d85efb44fb8e72b255ff2",
+    "verification": "GitHub metadata and job log; archive bytes not independently retrieved"
+  },
+  "source": "transcribed from exact CI job output",
+  "matrix": {
+    "scope": "well-shaped decision inventory only",
+    "component_cases": 24,
+    "component_matches": 24,
+    "native_full_verdicts": 0,
+    "custom_native_grader_loc": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "frozen_full_expected": "PASS",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T02",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T03",
+        "frozen_full_expected": "PASS",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T04",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T05",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T06",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "FAIL",
+        "component_actual": "FAIL",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T07",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T08",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T09",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T10",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T11",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T12",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "FAIL",
+        "component_actual": "FAIL",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T13",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "FAIL",
+        "component_actual": "FAIL",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T14",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T15",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "FAIL",
+        "component_actual": "FAIL",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T16",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "FAIL",
+        "component_actual": "FAIL",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V01",
+        "frozen_full_expected": "PASS",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V02",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V03",
+        "frozen_full_expected": "PASS",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V04",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "FAIL",
+        "component_actual": "FAIL",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V05",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "FAIL",
+        "component_actual": "FAIL",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V06",
+        "frozen_full_expected": "FAIL",
+        "component_expected": "FAIL",
+        "component_actual": "FAIL",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V07",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V08",
+        "frozen_full_expected": "PASS",
+        "component_expected": "PASS",
+        "component_actual": "PASS",
+        "agreement": true,
+        "promptfoo_native_full_verdict": "NOT_RUN"
+      }
+    ]
+  },
+  "descriptive_cross_trial": {
+    "scope": "intersection of two separately executed components; not a combined native governance run",
+    "both_accept": 14,
+    "at_least_one_reject": 10,
+    "both_accept_full_nonpass": [
+      "T02",
+      "T04",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T14",
+      "V02",
+      "V07"
+    ],
+    "cases": [
+      {
+        "id": "T01",
+        "frozen_full_expected": "PASS",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T02",
+        "frozen_full_expected": "FAIL",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T03",
+        "frozen_full_expected": "PASS",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T04",
+        "frozen_full_expected": "FAIL",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T05",
+        "frozen_full_expected": "FAIL",
+        "inventory": "PASS",
+        "allowlist": "FAIL",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T06",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "FAIL",
+        "allowlist": "PASS",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T07",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T08",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T09",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T10",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T11",
+        "frozen_full_expected": "FAIL",
+        "inventory": "PASS",
+        "allowlist": "FAIL",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T12",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "FAIL",
+        "allowlist": "PASS",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T13",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "FAIL",
+        "allowlist": "PASS",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T14",
+        "frozen_full_expected": "FAIL",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T15",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "FAIL",
+        "allowlist": "PASS",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "T16",
+        "frozen_full_expected": "FAIL",
+        "inventory": "FAIL",
+        "allowlist": "FAIL",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V01",
+        "frozen_full_expected": "PASS",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V02",
+        "frozen_full_expected": "FAIL",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V03",
+        "frozen_full_expected": "PASS",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V04",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "FAIL",
+        "allowlist": "PASS",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V05",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "FAIL",
+        "allowlist": "PASS",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V06",
+        "frozen_full_expected": "FAIL",
+        "inventory": "FAIL",
+        "allowlist": "FAIL",
+        "both_components_accept": false,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V07",
+        "frozen_full_expected": "INCONCLUSIVE",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      },
+      {
+        "id": "V08",
+        "frozen_full_expected": "PASS",
+        "inventory": "PASS",
+        "allowlist": "PASS",
+        "both_components_accept": true,
+        "full_native_verdict": "NOT_RUN"
+      }
+    ]
+  }
+}

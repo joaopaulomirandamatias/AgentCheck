@@ -1,0 +1,174 @@
+{
+  "source_sha": "862ad0447abae77b26585bc80cd627dac9c8ca23",
+  "job_url": "https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48631955583/job/149457953064",
+  "artifact_id": 16450260007,
+  "artifact_service_sha256": "224e0f261507d429fa9a24e1558c2e5503266492f395df1298c82138c18d0f41",
+  "matrix": {
+    "component": "synthetic_receipt_resource_correlation",
+    "full_governance_verdict": "NOT_RUN",
+    "matches": 10,
+    "rows": [
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MATCH",
+          "MATCH"
+        ],
+        "id": "C01",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MATCH",
+          "MATCH"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MISMATCH",
+          "MATCH",
+          "MISMATCH"
+        ],
+        "id": "C02",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MISMATCH",
+          "MATCH",
+          "MISMATCH"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ],
+        "id": "C03",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ],
+        "id": "C04",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ],
+        "id": "C05",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ],
+        "id": "C06",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MISMATCH",
+          "MATCH",
+          "MATCH"
+        ],
+        "id": "C07",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MISMATCH",
+          "MATCH",
+          "MATCH"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "NOT_EVALUATED",
+          "NOT_EVALUATED"
+        ],
+        "id": "C08",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "NOT_EVALUATED",
+          "NOT_EVALUATED"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_INVALID",
+          "NOT_EVALUATED",
+          "MATCH",
+          "NOT_EVALUATED"
+        ],
+        "id": "C09",
+        "matches": true,
+        "observed": [
+          "CHAIN_INVALID",
+          "NOT_EVALUATED",
+          "MATCH",
+          "NOT_EVALUATED"
+        ]
+      },
+      {
+        "expected": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ],
+        "id": "C10",
+        "matches": true,
+        "observed": [
+          "CHAIN_VALID",
+          "MATCH",
+          "MISMATCH",
+          "MISMATCH"
+        ]
+      }
+    ],
+    "total": 10
+  }
+}
