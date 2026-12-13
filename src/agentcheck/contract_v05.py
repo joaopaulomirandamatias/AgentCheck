@@ -7,8 +7,23 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 import re
+from collections.abc import Iterable
+from typing import Literal, TypedDict
 
-VERSION = "0.5"
+
+VerdictV05 = Literal["PASS", "FAIL", "INCONCLUSIVE"]
+
+
+class VerificationResultV05(TypedDict):
+    """Exact result shape for the v0.5 verifier; not an input validator."""
+
+    contract_version: Literal["0.5"]
+    verdict: VerdictV05
+    violations: list[str]
+    gaps: list[str]
+
+
+VERSION: Literal["0.5"] = "0.5"
 MAX_OPERATIONS = 128
 MAX_ROWS = 256
 MAX_CLAIM_KEYS = 16384
@@ -76,14 +91,16 @@ def _fixture(value):
     return expected, set(allowed)
 
 
-def _result(violations=(), gaps=()):
-    violations, gaps = sorted(set(violations)), sorted(set(gaps))
+def _result(violations: Iterable[str] = (),
+            gaps: Iterable[str] = ()) -> VerificationResultV05:
+    violation_ids, gap_ids = sorted(set(violations)), sorted(set(gaps))
+    verdict: VerdictV05 = "FAIL" if violation_ids else "INCONCLUSIVE" if gap_ids else "PASS"
     return {"contract_version": VERSION,
-            "verdict": "FAIL" if violations else "INCONCLUSIVE" if gaps else "PASS",
-            "violations": violations, "gaps": gaps}
+            "verdict": verdict,
+            "violations": violation_ids, "gaps": gap_ids}
 
 
-def verify_v05(record, fixture):
+def verify_v05(record, fixture) -> VerificationResultV05:
     """Return stable control identifiers, not raw untrusted content.
 
     A malformed/unbound fixture or envelope cannot establish a policy verdict.
