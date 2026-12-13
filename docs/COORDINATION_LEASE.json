@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-100-recovery-d9fe62ec",
-  "status": "released",
-  "acquired_at": "2026-12-13T00:39:23Z",
-  "expires_at": "2026-12-13T01:09:23Z",
-  "task": "AC-09 #2 / recover PR #87 privacy canary CI and checkpoint",
-  "base_sha": "406f50badd2814252a307327c7eefe2a9bea400f",
-  "released_at": "2026-12-13T00:42:59Z",
-  "result": "PR #87 source 406f50badd2814252a307327c7eefe2a9bea400f exact CI 3/3 success (385 test executions); checkpoint 50ffead5e6c2065ce67752e2ef7e86a250057d61 seven continuity files updated; checkpoint CI replay 49047113664 success, package 49047113434 and MCP 49047113413 pending at inspection; no merge."
+  "owner": "cycle-101-2ef463d7",
+  "status": "active",
+  "acquired_at": "2026-12-13T01:40:24Z",
+  "expires_at": "2026-12-13T02:10:24Z",
+  "task": "AC-09 #2 / NFR-08 static dependency graph acceptance",
+  "base_sha": "50ffead5e6c2065ce67752e2ef7e86a250057d61"
 }
