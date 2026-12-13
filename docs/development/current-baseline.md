@@ -45,22 +45,16 @@ Four CI runs verified green at c4aacdebc5f23f347fc1c9e2b4ed2d9ffd2819d0. Added e
 Prior exact commit fe403add1d56e5a2b565a8d36dccdd0f22065b95 passed four workflows, including the 16 temporal cases (https://github.com/joaopaulomirandamatias/AgentCheck/actions/runs/48239220627). Added case-level exporter and Inspect AI custom-scorer comparator with artifact CI. New execution not yet verified; no competitive conclusion. G0/G1/G2 remain open. MCP temporal migration deferred in favor of first parity experiment. No paid API or infrastructure provisioned.
 
 ## Cycle 10
-Inspect custom scorer 16/16 confirmed in CI log, AgentCheck exporter 16/16 confirmed by successful exit. Added Promptfoo custom assertion workflow; execution pending. AGT native comparison scoped but not implemented. See [observed results](../research/benchmark-cycle10.md). No gate closed; framework-neutral control pack is a working hypothesis, not a final product decision.
+Inspect custom scorer 16/16 confirmed in CI log, AgentCheck exporter 16/16 confirmed by successful exit. Added Promptfoo custom assertion workflow; execution pending. AGT native comparison scoped but not implemented. See [observed results](https://github.com/joaopaulomirandamatias/AgentCheck/blob/archive/stack-2026-12-13/docs/research/benchmark-cycle10.md). No gate closed; framework-neutral control pack is a working hypothesis, not a final product decision.
 
 ## Cycle 11
-Eight CI runs green at 28af924f18e0bc431b1a6bd34b5973b0e71b8d6a; Promptfoo 16/16 confirmed in logs. Added AGT native host decision subset and eight new multi-operation replay cases. New CI pending. See [cycle 11](../research/benchmark-cycle11.md). No gate closed or paid infrastructure provisioned.
+Eight CI runs green at 28af924f18e0bc431b1a6bd34b5973b0e71b8d6a; Promptfoo 16/16 confirmed in logs. Added AGT native host decision subset and eight new multi-operation replay cases. New CI pending. See [cycle 11](https://github.com/joaopaulomirandamatias/AgentCheck/blob/archive/stack-2026-12-13/docs/research/benchmark-cycle11.md). No gate closed or paid infrastructure provisioned.
 
 ## Cycle 12
-Previous eight workflows passed, AGT workflow failed before jobs. Original and extension replay cases confirmed (24/24). Fixed likely YAML syntax error, extended Inspect and Promptfoo dataset loaders without changing classifiers, and exported all 24 AgentCheck results. New CI pending. See [cycle 12](../research/benchmark-cycle12.md). G0–G4 remain open.
+Previous eight workflows passed, AGT workflow failed before jobs. Original and extension replay cases confirmed (24/24). Fixed likely YAML syntax error, extended Inspect and Promptfoo dataset loaders without changing classifiers, and exported all 24 AgentCheck results. New CI pending. See [cycle 12](https://github.com/joaopaulomirandamatias/AgentCheck/blob/archive/stack-2026-12-13/docs/research/benchmark-cycle12.md). G0–G4 remain open.
 
 ## Cycle 13
-24/24 confirmed for all three custom-rule implementations. AGT blocked at unavailable SDK wheel. Experimental package and control catalog added; package CI pending. See [cycle 13](../research/benchmark-cycle13.md) and [Control Pack](../product/control-pack.md). No commercial release or gate closure.
+24/24 confirmed for all three custom-rule implementations. AGT blocked at unavailable SDK wheel. Experimental package and control catalog added; package CI pending. See [cycle 13](https://github.com/joaopaulomirandamatias/AgentCheck/blob/archive/stack-2026-12-13/docs/research/benchmark-cycle13.md) and [Control Pack](../product/control-pack.md). No commercial release or gate closure.
 
-## Checkpoint 14 (2026-12-09)
-For current operational status use ../../ROADMAP.md and ../IMPLEMENTATION_STATUS.md, ../NEXT_ACTION.md and ../EVIDENCE_REGISTRY.md. These supersede older statements above. PR #8 is stacked on PR #1; v0.5 initial CI confirmed (24 package,17 replay,9 MCP methods). No gate closed. See coordination protocol before writes.
-
-## Checkpoint 15
-PR #9 stacked on #8. #8 consolidation/demo five applicable workflows green; #9 v0.5 resource-backed MCP lab twenty methods green. No gates closed. See ../EVIDENCE_REGISTRY.md and ../NEXT_ACTION.md for authoritative operational state.
-
-## Checkpoint 16
-PR #10 stacked on #9; packaged informational ACS mapping and catalog CLI alpha.3 verified. Exact code head 2a9c843d115a766cd8265bbc933ef09657c7e03a; 29 package, 17 replay, 20 MCP methods. See operational continuity documents; next eligible FR-08. No gate closed.
+## Consolidation (2026-12-13)
+Checkpoints 14 onward were recorded as stacked PRs and append-only status logs. They were consolidated into a single branch; the full history, experiments and logs are preserved at tag `archive/stack-2026-12-13`. Current state: [STATUS.md](../../STATUS.md).

@@ -4,7 +4,7 @@
 
 Independent, local-first governance regression verification for tool-using AI agents. AgentCheck compares trusted expected decisions with observed effects in authorized synthetic fixtures.
 
-**Status:** experimental alpha, not a production security boundary or certification. See [implementation status](docs/IMPLEMENTATION_STATUS.md), [roadmap](ROADMAP.md) and [next action](docs/NEXT_ACTION.md). No commercial release or proven competitive advantage.
+**Status:** experimental alpha, not a production security boundary or certification. See [current status](STATUS.md). No commercial release or proven competitive advantage.
 
 ## Run the local demonstration
 
@@ -30,9 +30,7 @@ Expected exit codes: 0 PASS, 1 FAIL, 2 INCONCLUSIVE. Use a new output directory.
 ## Documentation
 - [Documentation hub](docs/README.md)
 - [Architecture and ADRs](docs/adr/README.md)
-- [Evidence registry](docs/EVIDENCE_REGISTRY.md)
-- [Execution log](docs/EXECUTION_LOG.md)
-- [Blockers](docs/BLOCKERS.md)
+- [Current status](STATUS.md)
 - [Control pack](docs/product/control-pack.md)
 - [Feasibility and decision gates](docs/research/feasibility.md)
 - [Research benchmark](docs/research/competitive-benchmark.md)
@@ -42,8 +40,10 @@ Expected exit codes: 0 PASS, 1 FAIL, 2 INCONCLUSIVE. Use a new output directory.
 python -m pip install '.[test]'
 python -m unittest discover -s tests -p 'test_*.py' -v
 python -m unittest discover -s spikes/replay -p 'test_*.py' -v
+python -m pip install -r spikes/mcp_lab/requirements.txt
+python -m unittest discover -s spikes/mcp_lab -p 'test_*.py' -v
 ```
-MCP and competitor experiments have separate dependencies and workflows. No required runtime dependencies for local replay.
+Install the package before running `tests/`: several tests invoke the `agentcheck` CLI in a subprocess and fail against an uninstalled checkout. The MCP lab needs its own pinned dependency; local replay has no runtime dependencies. Competitor (AC-11) experiments are archived at tag `archive/stack-2026-12-13`.
 
 ## Responsible use and license
 Authorized synthetic fixtures only; no production side effects, real secrets or unrestricted network access. Passing tests do not prove absence of vulnerabilities. Public visibility is not a license grant; licensing decision remains pending. No private or third-party source redistribution without permission.

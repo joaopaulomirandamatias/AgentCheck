@@ -2,6 +2,8 @@
 
 Data: 2026-12-13 · Base analisada: `feat/ac09-typed-report-retest` @ `7a9fcf4` (ponta da pilha, CI verde)
 
+> **Progresso:** Fase 2 executada no branch `claude/friendly-pasteur-atmi25` (snapshot podado + ajustes de docs + `STATUS.md`). Pendentes: Fase 0 (pausar a automação), Fase 1 (criar as tags de arquivo, referenciadas pelos links da documentação), Fases 3 a 5.
+
 ## 1. Diagnóstico em uma linha
 
 O `main` tem só o README. Todo o trabalho está em **84 PRs abertos, empilhados linearmente** (do PR 1 ao PR 90, cada um com base no anterior), sem nenhuma review. A pilha mistura núcleo do produto, hardening de CI, experimentos competitivos (AC-11) e logs de status de ~230 KB. **Nenhum PR pode ser mergeado isoladamente sem arrastar os anteriores**, então mergear PR por PR não é viável.
