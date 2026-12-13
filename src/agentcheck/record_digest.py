@@ -1,7 +1,14 @@
 """Bound optional report/retest hashing of untrusted observation objects."""
 import math
+from typing import TypedDict
 
 from .contract_v05 import canonical_digest
+
+class ContentDigests(TypedDict):
+    """Optional paired content digests, not authenticity evidence."""
+    fixture_sha256: str
+    record_sha256: str
+
 
 # Conservative upper bound: one Unicode code point can require two escaped
 # UTF-16 code units (12 ASCII bytes). A 1 MiB CLI input may expand in JSON.
@@ -11,7 +18,7 @@ MAX_DIGEST_DEPTH = 128
 MAX_INTEGER_BITS = 2127  # upper bound for the CLI's 640 decimal digits
 
 
-def bounded_record_digest(record):
+def bounded_record_digest(record) -> str:
     """Return the usual digest, or raise ValueError for unsupported work.
 
     Preflight exact JSON builtin types before sorting or serializing. Count

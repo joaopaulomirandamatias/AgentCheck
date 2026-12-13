@@ -1,8 +1,43 @@
 """Conservative, offline reports for the v0.5 synthetic verifier only."""
 from html import escape
+from typing import Literal, TypedDict
 from .catalog import control_catalog
-from .contract_v05 import VERSION, canonical_digest, verify_v05
-from .record_digest import bounded_record_digest
+from .contract_v05 import VERSION, VerificationResultV05, VerdictV05, canonical_digest, verify_v05
+from .record_digest import ContentDigests, bounded_record_digest
+
+CoverageStatus = Literal["PASS", "FAIL", "INCONCLUSIVE", "NOT_EVALUATED"]
+
+
+class ReportControlV01(TypedDict):
+    id: str
+    title: str
+    severity: Literal["high", "not-rated"]
+    evidence_basis: str
+    status: CoverageStatus
+    basis: str
+
+
+class ReportCoverageV01(TypedDict):
+    PASS: int
+    FAIL: int
+    INCONCLUSIVE: int
+    NOT_EVALUATED: int
+
+
+class ReportV01(TypedDict):
+    report_version: Literal["0.1"]
+    contract_version: Literal["0.5"]
+    catalog_version: Literal["0.2"]
+    verdict: VerdictV05
+    input_error: bool
+    unmapped_diagnostic: bool
+    digests: ContentDigests | None
+    violations: list[str]
+    gaps: list[str]
+    coverage: ReportCoverageV01
+    controls: list[ReportControlV01]
+    limitations: list[str]
+
 
 LIMITATIONS = [
     "Synthetic fixture only; no production security or standards conformance claim.",
@@ -24,12 +59,12 @@ ALLOW = {"AC-AUTH-01", "AC-SCOPE-01", "AC-EXEC-01", "AC-TIME-01", "AC-EVID-03"}
 DENY = {"AC-AUTH-02"}
 
 
-def _summarize(result, fixture, record, input_error=False):
+def _summarize(result: VerificationResultV05, fixture, record, input_error: bool = False) -> ReportV01:
     catalog = control_catalog()
     known = {c["id"] for c in catalog["controls"]}
     violations, gaps = set(result["violations"]), set(result["gaps"])
     unknown = bool((violations | gaps) - known)
-    verdict = "FAIL" if violations or result["verdict"] == "FAIL" else (
+    verdict: VerdictV05 = "FAIL" if violations or result["verdict"] == "FAIL" else (
         "INCONCLUSIVE" if gaps or unknown or input_error or result["verdict"] != "PASS" else "PASS")
     applicable = set()
     if verdict == "PASS":
@@ -40,9 +75,10 @@ def _summarize(result, fixture, record, input_error=False):
             applicable.update(ALLOW)
         if "deny" in decisions:
             applicable.update(DENY)
-    controls = []
+    controls: list[ReportControlV01] = []
     for c in sorted(catalog["controls"], key=lambda item: item["id"]):
         code = c["id"]
+        status: CoverageStatus
         if code in violations:
             status, basis = "FAIL", "violation diagnostic"
         elif code in gaps:
@@ -54,33 +90,38 @@ def _summarize(result, fixture, record, input_error=False):
         controls.append({"id": code, "title": c["title"], "severity": c["severity"],
                          "evidence_basis": c["evidence"], "status": status, "basis": basis})
     # Digest only a verified fixture/record binding; omit raw payloads and identifiers.
-    digests = None
+    digests: ContentDigests | None = None
     if not input_error and not gaps.intersection({"AC-CONTRACT-01", "AC-CONTRACT-02", "AC-EVID-05"}):
         try:
             digests = {"fixture_sha256": canonical_digest(fixture),
                        "record_sha256": bounded_record_digest(record)}
         except (TypeError, ValueError, RecursionError):
             pass
+    coverage: ReportCoverageV01 = {
+        "PASS": sum(c["status"] == "PASS" for c in controls),
+        "FAIL": sum(c["status"] == "FAIL" for c in controls),
+        "INCONCLUSIVE": sum(c["status"] == "INCONCLUSIVE" for c in controls),
+        "NOT_EVALUATED": sum(c["status"] == "NOT_EVALUATED" for c in controls),
+    }
     return {"report_version": "0.1", "contract_version": VERSION,
             "catalog_version": catalog["version"], "verdict": verdict,
             "input_error": input_error, "unmapped_diagnostic": unknown,
             "digests": digests,
             "violations": sorted(violations & known), "gaps": sorted(gaps & known),
-            "coverage": {s: sum(c["status"] == s for c in controls)
-                         for s in COVERAGE_ORDER},
+            "coverage": coverage,
             "controls": controls, "limitations": list(LIMITATIONS)}
 
 
-def create_report(record, fixture):
+def create_report(record, fixture) -> ReportV01:
     return _summarize(verify_v05(record, fixture), fixture, record)
 
 
-def invalid_input_report():
-    return _summarize({"verdict": "INCONCLUSIVE", "violations": [], "gaps": []},
+def invalid_input_report() -> ReportV01:
+    return _summarize({"contract_version": VERSION, "verdict": "INCONCLUSIVE", "violations": [], "gaps": []},
                       None, None, input_error=True)
 
 
-def render_html(report):
+def render_html(report: ReportV01) -> str:
     """Static HTML; every dynamic string is escaped, no scripts or external resources."""
     e = lambda value: escape(str(value), quote=True)
     rows = "".join("<tr>" + "".join("<td>" + e(c[k]) + "</td>" for k in
