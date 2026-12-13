@@ -1,0 +1,51 @@
+name: MCP lab
+on:
+  pull_request:
+  push:
+    branches: [main, docs/foundation-v1]
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Verify checkout credentials are not persisted
+        run: bash .github/ci/check-no-checkout-extraheader.sh
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.16'
+      - name: Test isolated pip invocation with synthetic wheel
+        run: python .github/ci/test-clean-pip.py
+      - run: |
+          bash .github/ci/run-clean-pip.sh install --force-reinstall --require-hashes --only-binary=:all: --no-cache-dir -r .github/ci/bootstrap-py312-hashes.txt
+      - run: bash .github/ci/run-clean-pip.sh --version
+      - name: Test pre-install wheel digest with real offline pip
+        run: python .github/ci/test-built-wheel.py -v
+      - name: Test complete MCP dependency hash lock
+        run: python .github/ci/test-mcp-hash-lock.py
+      - name: Install pinned MCP dependencies and verify archive inventory
+        shell: bash
+        run: |
+          report=$(mktemp "$RUNNER_TEMP/mcp-dependencies.XXXXXX")
+          trap 'rm -f -- "$report"' EXIT
+          bash .github/ci/run-clean-pip.sh install --ignore-installed --require-hashes --only-binary=:all: --report "$report" -r .github/ci/mcp-py312-hashes.txt
+          python .github/ci/check-install-report.py "$report" --pins .github/ci/mcp-py312.txt
+      - name: Build the wheel from a clean source snapshot
+        run: bash .github/ci/build-reproducible-wheel.sh "$RUNNER_TEMP/agentcheck-wheel"
+      - name: Install the built wheel
+        shell: bash
+        run: |
+          wheels=( "$RUNNER_TEMP/agentcheck-wheel/"*.whl )
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
+          report=$(mktemp "$RUNNER_TEMP/mcp-wheel.XXXXXX")
+          trap 'rm -f -- "$report"' EXIT
+          bash .github/ci/install-built-wheel.sh "$RUNNER_TEMP/agentcheck-wheel" "$report"
+          python .github/ci/check-install-report.py "$report" --wheel "${wheels[0]}"
+      - run: bash .github/ci/run-clean-pip.sh check
+      - run: bash .github/ci/run-clean-pip.sh list --format=freeze
+      - run: python -m unittest discover -s spikes/mcp_lab -p 'test_*.py' -v
