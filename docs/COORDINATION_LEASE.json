@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-102-218dc8aa",
-  "status": "released",
-  "acquired_at": "2026-12-13T02:44:20Z",
-  "expires_at": "2026-12-13T03:14:20Z",
-  "task": "AC-09 #2 / NFR-08 typed v0.5 verification result",
-  "base_sha": "b9eb2840bf3eb132ed90e42fe498a957bd0cda19",
-  "released_at": "2026-12-13T02:48:32Z",
-  "result": "PR #89 source c26073096b71bc42814bb9ad1c190698f9e32858, exact source CI 3/3 success: 394 executions / 392 distinct methods, including four new typed-result regressions. Checkpoint b6e66128d69eceec86737e82e78c3a3a913d3eff seven continuity files, exact CI 3/3 success (49058184646 package, 49058184643 replay, 49058184647 MCP). No merge. Next: assess report/retest typed results only if distinct coverage, or independent eligible criteria."
+  "owner": "cycle-103-68c29897",
+  "status": "active",
+  "acquired_at": "2026-12-13T03:39:00Z",
+  "expires_at": "2026-12-13T04:09:00Z",
+  "task": "AC-09 #2 / NFR-08 report and retest typed outputs",
+  "base_sha": "b6e66128d69eceec86737e82e78c3a3a913d3eff"
 }
