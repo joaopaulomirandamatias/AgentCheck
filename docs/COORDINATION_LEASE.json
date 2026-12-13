@@ -1,11 +1,9 @@
 {
   "version": 1,
-  "owner": "cycle-101-2ef463d7",
-  "status": "released",
-  "acquired_at": "2026-12-13T01:40:24Z",
-  "expires_at": "2026-12-13T02:10:24Z",
-  "task": "AC-09 #2 / NFR-08 static dependency graph acceptance",
-  "base_sha": "50ffead5e6c2065ce67752e2ef7e86a250057d61",
-  "released_at": "2026-12-13T01:48:21Z",
-  "result": "PR #88 source 0ca509f26ce95cbcfbc0b88c8545c5ed1f3c7d76 CI 3/3 success (390 executions / 388 distinct methods), checked-out merge 60dd0ee321a311f0445c3b8da2a8934e75c6578a tree identical to source. Checkpoint b9eb2840bf3eb132ed90e42fe498a957bd0cda19 seven continuity files updated, CI 3/3 success: 49052960096 package, 49052960118 replay, 49052960134 MCP. No merge. Next: typed contract coverage if eligible."
+  "owner": "cycle-102-218dc8aa",
+  "status": "active",
+  "acquired_at": "2026-12-13T02:44:20Z",
+  "expires_at": "2026-12-13T03:14:20Z",
+  "task": "AC-09 #2 / NFR-08 typed v0.5 verification result",
+  "base_sha": "b9eb2840bf3eb132ed90e42fe498a957bd0cda19"
 }
